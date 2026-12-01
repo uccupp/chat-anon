@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Anonymous Chat - Obrolan Acak ala Telegram</title>
+    <title>Ucup Messenger - Private & Group Chat</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -21,20 +21,19 @@
                     },
                     colors: {
                         tg: {
-                            // Telegram Dark Theme Colors
                             darkBg: '#0e1621',
                             darkHeader: '#17212b',
-                            darkInput: '#17212b',
+                            darkSidebar: '#17212b',
+                            darkInput: '#242f3d',
                             darkBubbleSent: '#2b5278',
                             darkBubbleRecv: '#182533',
                             darkHover: '#202b36',
+                            darkActive: '#2b5278',
                             darkBorder: '#0b121b',
-                            // Telegram Light Theme Colors
-                            lightBg: '#99ba92', // Classic fallback
+                            lightBg: '#99ba92',
                             lightHeader: '#ffffff',
                             lightBubbleSent: '#eeffde',
                             lightBubbleRecv: '#ffffff',
-                            // Accents
                             accent: '#5288c1',
                             accentHover: '#4677ab',
                             online: '#4dcd5e',
@@ -47,22 +46,11 @@
     </script>
 
     <style>
-        /* Custom Scrollbar ala Telegram */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(130, 145, 160, 0.3);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(130, 145, 160, 0.5);
-        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(130, 145, 160, 0.3); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(130, 145, 160, 0.5); }
 
-        /* Pola Wallpaper Khas Telegram (SVG Data URI halus) */
         .tg-wallpaper-dark {
             background-color: #0e1621;
             background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -79,40 +67,12 @@
             background-position: 0 0, 16px 16px;
         }
 
-        /* Animasi Radar Pencarian Partner */
-        @keyframes pulse-ring {
-            0% {
-                transform: scale(0.8);
-                opacity: 0.8;
-            }
-            100% {
-                transform: scale(2.2);
-                opacity: 0;
-            }
-        }
-        .radar-ring {
-            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-        }
-        .radar-ring-delay {
-            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite 0.7s;
-        }
-
-        /* Animasi Pesan Masuk */
         @keyframes msgPop {
-            0% {
-                opacity: 0;
-                transform: translateY(10px) scale(0.97);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .msg-animate {
-            animation: msgPop 0.2s ease-out forwards;
-        }
+        .msg-animate { animation: msgPop 0.18s ease-out forwards; }
 
-        /* Titik Mengetik (Typing Dots) */
         @keyframes typingBounce {
             0%, 60%, 100% { transform: translateY(0); }
             30% { transform: translateY(-4px); }
@@ -124,307 +84,364 @@
 </head>
 <body class="bg-gray-100 dark:bg-[#090e15] text-gray-900 dark:text-gray-100 font-sans antialiased selection:bg-tg-accent selection:text-white overflow-hidden h-screen flex items-center justify-center">
 
-    <!-- Main Container: Fullscreen di Mobile, Centered Card di Desktop -->
-    <div id="app-container" class="w-full h-full md:max-w-4xl md:h-[92vh] md:rounded-2xl md:shadow-2xl overflow-hidden flex flex-col bg-white dark:bg-tg-darkBg border-0 md:border border-gray-200 dark:border-gray-800 relative transition-colors duration-200">
+    <!-- ==================== VIEW 1: LOGIN & REGISTER SCREEN ==================== -->
+    <div id="auth-view" class="w-full h-full flex items-center justify-center p-4 tg-wallpaper-light dark:tg-wallpaper-dark">
+        <div class="max-w-md w-full bg-white/95 dark:bg-tg-darkHeader/95 backdrop-blur-md p-7 sm:p-8 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br from-[#5288c1] to-[#2b5278] flex items-center justify-center shadow-lg shadow-tg-accent/25">
+                <svg class="w-8 h-8 text-white translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+            </div>
 
-        <!-- ==================== TOP NAVIGATION BAR ==================== -->
-        <header class="h-16 px-4 bg-white dark:bg-tg-darkHeader border-b border-gray-200 dark:border-tg-darkBorder flex items-center justify-between shrink-0 z-20 transition-colors duration-200">
+            <h1 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-1">Ucup Messenger</h1>
+            <p class="text-xs text-center text-gray-500 dark:text-[#8696a7] mb-6">
+                Masuk atau daftar akun baru dengan username &amp; password
+            </p>
+
+            <!-- Tab Switcher Login / Daftar -->
+            <div class="grid grid-cols-2 p-1 rounded-2xl bg-gray-100 dark:bg-tg-darkBg mb-5">
+                <button type="button" id="tab-login-btn" class="py-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all">
+                    Masuk (Login)
+                </button>
+                <button type="button" id="tab-register-btn" class="py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all">
+                    Daftar Baru
+                </button>
+            </div>
+
+            <form id="auth-form" class="space-y-4">
+                <div id="register-name-group" class="hidden">
+                    <label class="block text-xs font-medium text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Tampilan</label>
+                    <input type="text" id="auth-displayname" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 dark:text-[#8696a7] mb-1.5">Username</label>
+                    <div class="relative flex items-center">
+                        <span class="absolute left-3.5 text-sm font-semibold text-gray-400">@</span>
+                        <input type="text" id="auth-username" required autocomplete="username" placeholder="username_kamu" class="w-full pl-8 pr-4 py-3 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none transition-colors lowercase">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 dark:text-[#8696a7] mb-1.5">Password</label>
+                    <input type="password" id="auth-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none transition-colors">
+                </div>
+
+                <div id="auth-error-box" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-medium"></div>
+
+                <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-tg-accent hover:bg-tg-accentHover active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-tg-accent/25 transition-all">
+                    Masuk ke Akun
+                </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs text-gray-500 dark:text-[#708499]">
+                <div class="flex items-center gap-1.5">
+                    <span id="auth-server-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="auth-server-text">Menyambung server...</span>
+                </div>
+                <button type="button" id="auth-theme-btn" class="text-tg-accent hover:underline font-medium">Ganti Tema</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 2: MAIN TELEGRAM WORKSPACE ==================== -->
+    <div id="messenger-view" class="hidden w-full h-full md:max-w-6xl md:h-[94vh] md:rounded-2xl md:shadow-2xl overflow-hidden flex bg-white dark:bg-tg-darkBg border-0 md:border border-gray-200 dark:border-gray-800 relative">
+
+        <!-- ========== LEFT SIDEBAR: SEARCH USERNAME, CREATE GROUP & HISTORY CHAT ========== -->
+        <aside id="sidebar-panel" class="w-full md:w-[340px] lg:w-[370px] h-full bg-white dark:bg-tg-darkSidebar border-r border-gray-200 dark:border-tg-darkBorder flex flex-col shrink-0 z-10">
             
-            <!-- Kiri: Info Brand (Lobby/Searching) atau Info Partner (Active Chat) -->
-            <div class="flex items-center gap-3 min-w-0">
-                <!-- Avatar -->
-                <div id="header-avatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] flex items-center justify-center text-white font-bold shadow-sm shrink-0 relative">
-                    <!-- Icon Topeng / Anonim -->
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-                    </svg>
-                    <span id="online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkHeader rounded-full"></span>
-                </div>
-
-                <!-- Judul & Subjudul -->
-                <div class="truncate">
-                    <div class="flex items-center gap-2">
-                        <h1 id="header-title" class="font-semibold text-base text-gray-900 dark:text-white truncate">Anonymous Chat ID</h1>
-                        <span id="partner-tag-badge" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full bg-tg-accent/20 text-tg-accent"></span>
+            <!-- Top Sidebar Profile & Actions -->
+            <div class="h-16 px-4 border-b border-gray-200 dark:border-tg-darkBorder flex items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="my-avatar-badge" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                        U
                     </div>
-                    <p id="header-subtitle" class="text-xs text-gray-500 dark:text-[#708499] truncate flex items-center gap-1.5">
-                        <span id="server-status-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-                        <span id="online-count-text">Menghubungkan ke server...</span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Kanan: Action Buttons -->
-            <div class="flex items-center gap-2 shrink-0">
-                <!-- Tombol Toggle Dark / Light Mode -->
-                <button id="theme-toggle-btn" title="Ganti Tema Gelap/Terang" class="p-2.5 rounded-full text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
-                    <!-- Sun Icon (muncul saat dark mode) -->
-                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                    </svg>
-                    <!-- Moon Icon (muncul saat light mode) -->
-                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                    </svg>
-                </button>
-
-                <!-- Tombol Akhiri / Cari Baru (Hanya muncul saat Chat Aktif) -->
-                <button id="stop-chat-btn" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 font-medium text-xs sm:text-sm transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                    </svg>
-                    <span>Akhiri</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- ==================== VIEW 1: WELCOME / LOBBY SCREEN ==================== -->
-        <main id="lobby-view" class="flex-1 overflow-y-auto tg-wallpaper-light dark:tg-wallpaper-dark flex flex-col items-center justify-center p-6 text-center transition-colors duration-200">
-            <div class="max-w-md w-full bg-white/95 dark:bg-tg-darkHeader/95 backdrop-blur-md p-6 sm:p-8 rounded-3xl shadow-xl border border-gray-200/80 dark:border-gray-800">
-                
-                <!-- Ilustrasi Avatar Telegram -->
-                <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-[#5288c1] to-[#2b5278] flex items-center justify-center shadow-lg shadow-tg-accent/20">
-                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                    </svg>
-                </div>
-
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Ngobrol Tanpa Identitas</h2>
-                <p class="text-sm text-gray-600 dark:text-[#8696a7] mb-6 leading-relaxed">
-                    Terhubung secara acak dengan teman baru di seluruh Indonesia. Privasi terjaga, tanpa registrasi, 100% anonim.
-                </p>
-
-                <!-- Pilihan Minat (Optional Interest Tags) -->
-                <div class="mb-6 text-left">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <label class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499]">Pilih Minat (Opsional)</label>
-                        <span id="selected-tag-label" class="text-xs text-tg-accent font-medium">Acak (Semua)</span>
-                    </div>
-                    <div id="interest-tags-container" class="flex flex-wrap gap-2">
-                        <button type="button" data-tag="Santai" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Santai</button>
-                        <button type="button" data-tag="Curhat" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Curhat</button>
-                        <button type="button" data-tag="Gaming" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Gaming</button>
-                        <button type="button" data-tag="Musik" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Musik</button>
-                        <button type="button" data-tag="K-Pop" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">K-Pop</button>
-                        <button type="button" data-tag="Film" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Film</button>
-                        <button type="button" data-tag="Coding" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Coding</button>
+                    <div class="truncate">
+                        <div id="my-display-name" class="text-sm font-semibold text-gray-900 dark:text-white truncate">Pengguna</div>
+                        <div id="my-username-label" class="text-xs text-tg-accent truncate">@username</div>
                     </div>
                 </div>
 
-                <!-- Tombol Mulai Cari Partner -->
-                <button id="start-search-btn" disabled class="w-full py-3.5 px-6 rounded-2xl bg-tg-accent hover:bg-tg-accentHover disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] text-white font-semibold text-base shadow-lg shadow-tg-accent/25 transition-all flex items-center justify-center gap-2">
-                    <span id="start-btn-text">Menghubungkan ke server...</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </button>
-
-                <!-- Banner Status & Diagnostik Koneksi Firebase -->
-                <div id="connection-status-box" class="mt-4 px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg border border-gray-200 dark:border-gray-800 text-xs flex items-center justify-center gap-2 text-gray-600 dark:text-[#8696a7]">
-                    <span id="conn-badge-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
-                    <span id="conn-badge-text">Menyambungkan ke Firebase Realtime Database...</span>
-                </div>
-
-                <!-- Box Peringatan Error Firebase (Muncul hanya jika Auth/Rules bermasalah) -->
-                <div id="firebase-error-box" class="hidden mt-3 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-left text-xs text-red-600 dark:text-red-400 space-y-1.5">
-                    <div class="font-semibold flex items-center gap-1.5">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                <div class="flex items-center gap-1 shrink-0">
+                    <!-- Tombol Buat Grup Baru -->
+                    <button type="button" id="open-create-group-btn" title="Buat Grup Baru" class="p-2 rounded-full text-gray-500 hover:text-tg-accent dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         </svg>
-                        <span>Kendala Koneksi Firebase:</span>
-                    </div>
-                    <p id="firebase-error-msg" class="leading-relaxed"></p>
+                    </button>
+
+                    <!-- Tombol Toggle Tema -->
+                    <button type="button" id="theme-toggle-btn" title="Ganti Tema" class="p-2 rounded-full text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Logout -->
+                    <button type="button" id="logout-btn" title="Keluar Akun" class="p-2 rounded-full text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                    </button>
                 </div>
-
-                <p class="mt-3.5 text-[11px] text-gray-400 dark:text-gray-500">
-                    Buka di 2 tab atau perangkat berbeda untuk langsung mencoba obrolan real-time!
-                </p>
             </div>
-        </main>
 
-        <!-- ==================== VIEW 2: SEARCHING / MATCHING STATE ==================== -->
-        <section id="searching-view" class="hidden flex-1 tg-wallpaper-light dark:tg-wallpaper-dark flex-col items-center justify-center p-6 text-center transition-colors duration-200">
-            <div class="relative flex items-center justify-center w-32 h-32 mb-6">
-                <!-- Radar Rings -->
-                <div class="absolute inset-0 rounded-full bg-tg-accent/30 radar-ring"></div>
-                <div class="absolute inset-0 rounded-full bg-tg-accent/20 radar-ring-delay"></div>
-                <!-- Center Icon -->
-                <div class="relative w-20 h-20 rounded-full bg-tg-accent flex items-center justify-center text-white shadow-xl">
-                    <svg class="w-9 h-9 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <!-- Kolom Pencarian Username -->
+            <div class="p-3 border-b border-gray-200/70 dark:border-tg-darkBorder shrink-0">
+                <div class="relative flex items-center bg-gray-100 dark:bg-tg-darkInput rounded-2xl px-3.5 py-2 border border-transparent focus-within:border-tg-accent transition-colors">
+                    <svg class="w-4 h-4 text-gray-400 dark:text-[#708499] mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
+                    <input type="text" id="username-search-input" placeholder="Cari @username untuk chat private..." class="w-full bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#708499] focus:outline-none">
+                    <button type="button" id="clear-search-btn" class="hidden text-gray-400 hover:text-gray-600 dark:hover:text-white ml-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
 
-            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1.5">Mencari partner obrolan...</h3>
-            <p id="searching-tag-info" class="text-sm text-gray-600 dark:text-[#8696a7] mb-8">Menghubungkan dengan seseorang yang online</p>
+            <!-- Hasil Pencarian Username (Muncul saat mengetik di kolom pencarian) -->
+            <div id="search-results-section" class="hidden flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800/60">
+                <div class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-tg-accent bg-gray-50 dark:bg-tg-darkBg/50">
+                    Hasil Pencarian Username
+                </div>
+                <div id="search-results-list" class="p-2 space-y-1"></div>
+            </div>
 
-            <button id="cancel-search-btn" class="px-6 py-2.5 rounded-xl bg-white/90 dark:bg-tg-darkHeader hover:bg-gray-100 dark:hover:bg-tg-darkHover text-gray-700 dark:text-gray-300 font-medium text-sm border border-gray-200 dark:border-gray-700 shadow-sm transition-all">
-                Batalkan Pencarian
-            </button>
-        </section>
+            <!-- Daftar History Chat (Private & Grup) -->
+            <div id="chat-history-section" class="flex-1 overflow-y-auto">
+                <div class="px-4 py-2 flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499]">Riwayat Obrolan</span>
+                    <button type="button" id="quick-group-link" class="text-[11px] font-semibold text-tg-accent hover:underline">+ Buat Grup</button>
+                </div>
+                <div id="chat-history-list" class="px-2 pb-4 space-y-1">
+                    <!-- Item riwayat obrolan dirender via JS -->
+                </div>
+            </div>
+        </aside>
 
-        <!-- ==================== VIEW 3: ACTIVE CHAT STATE ==================== -->
-        <section id="chat-view" class="hidden flex-1 flex-col min-h-0 tg-wallpaper-light dark:tg-wallpaper-dark transition-colors duration-200 relative">
+        <!-- ========== RIGHT PANEL: ACTIVE CHAT ROOM ========== -->
+        <main id="chat-main-panel" class="hidden md:flex flex-1 flex-col h-full min-w-0 tg-wallpaper-light dark:tg-wallpaper-dark relative">
             
-            <!-- Area Daftar Pesan -->
-            <div id="messages-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-2.5 flex flex-col">
-                <!-- Pesan sistem & gelembung chat akan dirender di sini via JS -->
-            </div>
-
-            <!-- Quick Icebreakers (Saran Pembuka Obrolan) -->
-            <div id="icebreakers-bar" class="px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar bg-white/60 dark:bg-tg-darkHeader/60 backdrop-blur-sm border-t border-gray-200/50 dark:border-gray-800/60 shrink-0">
-                <span class="text-[11px] font-medium text-gray-500 dark:text-[#708499] shrink-0">Sapa:</span>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Halo! Lagi sibuk apa nih?</button>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Asal dari kota mana?</button>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Lagi dengerin lagu apa?</button>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Cerita dong hari ini gimana?</button>
-            </div>
-
-            <!-- Banner Ketika Obrolan Berakhir -->
-            <div id="chat-ended-banner" class="hidden p-4 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-                <div class="text-center sm:text-left">
-                    <p class="text-sm font-semibold text-gray-900 dark:text-white">Obrolan telah berakhir</p>
-                    <p class="text-xs text-gray-500 dark:text-[#708499]">Seluruh pesan dan foto telah dihapus permanen dari server.</p>
-                </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <button id="back-to-lobby-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
-                        Kembali ke Awal
-                    </button>
-                    <button id="find-new-partner-btn" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs sm:text-sm font-semibold shadow-md transition-colors">
-                        Cari Partner Baru
-                    </button>
+            <!-- Placeholder Saat Belum Memilih Obrolan (Desktop) -->
+            <div id="empty-chat-placeholder" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+                <div class="px-5 py-2.5 rounded-full bg-black/25 dark:bg-[#182533]/90 backdrop-blur-xs text-white dark:text-[#d0dce8] text-sm font-medium shadow-xs">
+                    Pilih obrolan di samping atau cari @username untuk mulai chat private
                 </div>
             </div>
 
-            <!-- Reply Preview Bar (Muncul saat membalas pesan) -->
-            <div id="reply-preview-bar" class="hidden px-4 py-2 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-center justify-between gap-3 shrink-0 z-20">
-                <div class="flex items-center gap-2.5 min-w-0 border-l-2 border-tg-accent pl-2.5">
-                    <div class="truncate">
-                        <div id="reply-preview-sender" class="text-xs font-semibold text-tg-accent">Membalas Partner</div>
-                        <div id="reply-preview-text" class="text-xs text-gray-600 dark:text-gray-300 truncate">Isi pesan yang dibalas...</div>
+            <!-- Active Room Container -->
+            <div id="active-room-container" class="hidden flex-1 flex-col h-full min-h-0">
+                
+                <!-- Chat Header -->
+                <header class="h-16 px-3 sm:px-4 bg-white dark:bg-tg-darkHeader border-b border-gray-200 dark:border-tg-darkBorder flex items-center justify-between shrink-0 z-20">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <!-- Tombol Kembali (Mobile Only) -->
+                        <button type="button" id="mobile-back-btn" class="md:hidden p-2 -ml-1 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Avatar Partner / Grup -->
+                        <div id="room-avatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative">
+                            <span id="room-avatar-text">P</span>
+                            <span id="room-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkHeader rounded-full"></span>
+                        </div>
+
+                        <div class="truncate">
+                            <div class="flex items-center gap-2">
+                                <h2 id="room-title" class="font-semibold text-base text-gray-900 dark:text-white truncate">Nama Obrolan</h2>
+                                <span id="room-type-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tg-accent/20 text-tg-accent">GRUP</span>
+                            </div>
+                            <p id="room-subtitle" class="text-xs text-gray-500 dark:text-[#708499] truncate">offline</p>
+                        </div>
                     </div>
+
+                    <!-- Info Anggota Grup (Jika room adalah grup) -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="group-info-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-tg-accent transition-colors">
+                            Anggota
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Messages Container -->
+                <div id="messages-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-2.5 flex flex-col"></div>
+
+                <!-- Reply Preview Bar -->
+                <div id="reply-preview-bar" class="hidden px-4 py-2 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-center justify-between gap-3 shrink-0 z-20">
+                    <div class="flex items-center gap-2.5 min-w-0 border-l-2 border-tg-accent pl-2.5">
+                        <div class="truncate">
+                            <div id="reply-preview-sender" class="text-xs font-semibold text-tg-accent">Membalas</div>
+                            <div id="reply-preview-text" class="text-xs text-gray-600 dark:text-gray-300 truncate">Isi pesan...</div>
+                        </div>
+                    </div>
+                    <button type="button" id="cancel-reply-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
                 </div>
-                <button type="button" id="cancel-reply-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                <!-- Input Area -->
+                <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20 relative">
+                    <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+
+                    <!-- Popover Timer Foto (2, 3, 5, 10 Detik) -->
+                    <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-2.5 z-30 w-56 animate-[msgPop_0.15s_ease-out]">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] px-2 pb-1.5">
+                            Timer Hapus Otomatis
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5 mb-2">
+                            <button type="button" data-seconds="2" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors">2d</button>
+                            <button type="button" data-seconds="3" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">3d</button>
+                            <button type="button" data-seconds="5" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">5d</button>
+                            <button type="button" data-seconds="10" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">10d</button>
+                        </div>
+                        <button type="button" id="choose-photo-file-btn" class="w-full py-2 px-3 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                            <span>Pilih Foto (<span id="selected-timer-label">2</span> detik)</span>
+                        </button>
+                    </div>
+
+                    <!-- Tombol Kirim Foto Ber-timer -->
+                    <button type="button" id="attach-photo-btn" title="Kirim Foto Timer" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0 relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span id="photo-timer-badge" class="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center">2d</span>
+                    </button>
+
+                    <!-- Emoji Picker Popover -->
+                    <div id="emoji-picker-popover" class="hidden absolute bottom-16 left-12 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-2.5 z-30 w-64 animate-[msgPop_0.15s_ease-out]">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] px-1.5 pb-1.5">
+                            Pilih Emoji
+                        </div>
+                        <div id="emoji-grid" class="grid grid-cols-8 gap-1 max-h-44 overflow-y-auto text-lg"></div>
+                    </div>
+
+                    <!-- Tombol Emoji -->
+                    <button type="button" id="emoji-picker-btn" title="Pilih Emoji" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Kolom Pesan -->
+                    <div class="flex-1 bg-gray-100 dark:bg-tg-darkBg rounded-2xl px-4 py-2.5 flex items-center border border-transparent focus-within:border-tg-accent/50 transition-colors">
+                        <input type="text" id="message-input" autocomplete="off" placeholder="Tulis pesan..." class="w-full bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#708499] focus:outline-none">
+                    </div>
+
+                    <!-- Tombol Kirim -->
+                    <button type="submit" id="send-btn" class="p-3 rounded-full bg-tg-accent hover:bg-tg-accentHover active:scale-95 text-white shadow-md transition-all shrink-0 flex items-center justify-center">
+                        <svg class="w-5 h-5 translate-x-0.5 -translate-y-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL BUAT GRUP BARU ==================== -->
+    <div id="create-group-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Buat Grup Baru</h3>
+                <button type="button" id="close-group-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
-            <!-- Input Area ala Telegram -->
-            <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20 relative">
-                <!-- Input File Tersembunyi untuk Foto Timer -->
-                <input type="file" id="photo-file-input" accept="image/*" class="hidden">
-
-                <!-- Popover Pilihan Timer Foto (2, 3, 5, 10 Detik) ala Telegram -->
-                <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-2.5 z-30 w-56 animate-[msgPop_0.15s_ease-out]">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] px-2 pb-1.5">
-                        Timer Hapus Otomatis
-                    </div>
-                    <div class="grid grid-cols-4 gap-1.5 mb-2">
-                        <button type="button" data-seconds="2" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors">2d</button>
-                        <button type="button" data-seconds="3" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">3d</button>
-                        <button type="button" data-seconds="5" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">5d</button>
-                        <button type="button" data-seconds="10" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">10d</button>
-                    </div>
-                    <button type="button" id="choose-photo-file-btn" class="w-full py-2 px-3 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                        <span>Pilih Foto (<span id="selected-timer-label">2</span> detik)</span>
-                    </button>
+            <div class="space-y-4 flex-1 overflow-y-auto pr-1">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Grup</label>
+                    <input type="text" id="group-name-input" placeholder="Contoh: Tim Proyek, Diskusi Santai..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
                 </div>
 
-                <!-- Tombol Kirim Foto dengan Timer -->
-                <button type="button" id="attach-photo-btn" title="Kirim Foto Ber-timer (2, 3, 5, 10 detik)" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0 relative">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    <span id="photo-timer-badge" class="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center shadow-xs">2d</span>
-                </button>
-
-                <!-- Kolom Teks Pesan -->
-                <div class="flex-1 bg-gray-100 dark:bg-tg-darkBg rounded-2xl px-4 py-2.5 flex items-center border border-transparent focus-within:border-tg-accent/50 transition-colors">
-                    <input type="text" id="message-input" autocomplete="off" placeholder="Tulis pesan..." class="w-full bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#708499] focus:outline-none">
-                </div>
-
-                <!-- Tombol Kirim (Paper Plane Telegram) -->
-                <button type="submit" id="send-btn" class="p-3 rounded-full bg-tg-accent hover:bg-tg-accentHover active:scale-95 text-white shadow-md transition-all shrink-0 flex items-center justify-center">
-                    <svg class="w-5 h-5 translate-x-0.5 -translate-y-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
-                    </svg>
-                </button>
-            </form>
-        </section>
-
-        <!-- ==================== VIEW-ONCE PHOTO VIEWER MODAL ==================== -->
-        <div id="view-once-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 select-none">
-            <div class="w-full max-w-2xl flex items-center justify-between text-white py-2">
-                <div class="flex items-center gap-2.5">
-                    <span id="view-once-countdown-badge" class="w-8 h-8 rounded-full border-2 border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center">2</span>
-                    <div>
-                        <p class="text-sm font-semibold">Foto Ber-timer (<span id="view-once-duration-text">2</span> detik)</p>
-                        <p class="text-[11px] text-gray-400">Otomatis tertutup dan terhapus dalam <span id="view-once-remaining-text">2</span> detik</p>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Pilih Anggota (@username)</label>
+                        <span id="selected-members-count" class="text-xs font-semibold text-tg-accent">0 dipilih</span>
+                    </div>
+                    <input type="text" id="group-member-filter" placeholder="Filter username..." class="w-full px-3 py-2 mb-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-xs text-gray-900 dark:text-white focus:outline-none">
+                    <div id="group-users-checklist" class="max-h-48 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800 border border-gray-200 dark:border-gray-800 rounded-xl">
+                        <!-- Daftar pengguna terdaftar dirender via JS -->
                     </div>
                 </div>
-                <button type="button" id="close-view-once-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
-                    Tutup Sekarang
-                </button>
             </div>
-            <div class="w-full max-w-2xl h-1 bg-white/15 rounded-full overflow-hidden">
-                <div id="view-once-progress-bar" class="h-full bg-tg-accent transition-all duration-100 ease-linear" style="width: 100%"></div>
-            </div>
-            <div class="flex-1 flex items-center justify-center w-full max-w-3xl overflow-hidden my-3">
-                <img id="view-once-img" src="" alt="Foto Ber-timer" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl pointer-events-none">
-            </div>
-            <div class="text-center text-xs text-gray-400 pb-2">
-                Foto akan terhapus permanen setelah timer habis.
+
+            <div id="group-modal-error" class="hidden mt-3 text-xs text-red-500 font-medium"></div>
+
+            <div class="mt-5 pt-3 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2">
+                <button type="button" id="cancel-group-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover">Batal</button>
+                <button type="button" id="submit-create-group-btn" class="px-5 py-2 rounded-xl text-sm font-semibold bg-tg-accent hover:bg-tg-accentHover text-white shadow-md">Buat Grup</button>
             </div>
         </div>
-
-        <!-- ==================== CUSTOM CONFIRMATION MODAL (Pengganti confirm()) ==================== -->
-        <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out]">
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Akhiri Obrolan?</h3>
-                <p class="text-sm text-gray-600 dark:text-[#8696a7] mb-6">
-                    Kamu akan terputus dari partner anonim ini. Riwayat obrolan tidak akan disimpan.
-                </p>
-                <div class="flex items-center justify-end gap-2.5">
-                    <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
-                        Batal
-                    </button>
-                    <button id="modal-confirm-end-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-500 hover:bg-red-600 text-white transition-colors">
-                        Ya, Akhiri
-                    </button>
-                </div>
-            </div>
-        </div>
-
     </div>
 
-    <!-- ==================== FIREBASE REALTIME DATABASE MULTIPLAYER ENGINE ==================== -->
+    <!-- ==================== MODAL INFO ANGGOTA GRUP ==================== -->
+    <div id="group-members-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out]">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="modal-group-title" class="text-base font-bold text-gray-900 dark:text-white">Anggota Grup</h3>
+                <button type="button" id="close-members-modal-btn" class="p-1 rounded-full text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-group-members-list" class="max-h-60 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800"></div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW-ONCE TIMER PHOTO MODAL ==================== -->
+    <div id="view-once-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 select-none">
+        <div class="w-full max-w-2xl flex items-center justify-between text-white py-2">
+            <div class="flex items-center gap-2.5">
+                <span id="view-once-countdown-badge" class="w-8 h-8 rounded-full border-2 border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center">2</span>
+                <div>
+                    <p class="text-sm font-semibold">Foto Ber-timer (<span id="view-once-duration-text">2</span> detik)</p>
+                    <p class="text-[11px] text-gray-400">Otomatis tertutup dan terhapus dalam <span id="view-once-remaining-text">2</span> detik</p>
+                </div>
+            </div>
+            <button type="button" id="close-view-once-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+                Tutup Sekarang
+            </button>
+        </div>
+        <div class="w-full max-w-2xl h-1 bg-white/15 rounded-full overflow-hidden">
+            <div id="view-once-progress-bar" class="h-full bg-tg-accent transition-all duration-100 ease-linear" style="width: 100%"></div>
+        </div>
+        <div class="flex-1 flex items-center justify-center w-full max-w-3xl overflow-hidden my-3">
+            <img id="view-once-img" src="" alt="Foto Timer" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl pointer-events-none">
+        </div>
+        <div class="text-center text-xs text-gray-400 pb-2">
+            Foto akan terhapus permanen setelah timer habis.
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE REALTIME DATABASE ENGINE ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
             getDatabase,
             ref,
+            get,
             set,
             push,
             update,
-            remove,
             onValue,
-            onChildAdded,
-            onChildChanged,
-            runTransaction,
             onDisconnect,
-            serverTimestamp,
-            off
+            serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-        // --- KONFIGURASI FIREBASE PENGGUNA ---
         const firebaseConfig = {
             apiKey: "AIzaSyAChj3YJzGNk3ZLMoDl-wmk-GTNi92jggM",
             authDomain: "dpp-sugiati.firebaseapp.com",
@@ -436,72 +453,83 @@
             measurementId: "G-R88BJCSHG8"
         };
 
-        // Inisialisasi Firebase App, Auth, dan Realtime Database
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
         const rtdb = getDatabase(app);
 
-        // --- STATE APLIKASI REAL-TIME ---
+        // --- STATE APLIKASI ---
         const state = {
-            user: null,
-            userId: null,
-            isServerConnected: false,
-            currentView: 'lobby', // 'lobby' | 'searching' | 'chat'
-            selectedTag: null,
-            currentRoomId: null,
-            partnerId: null,
-            isChatActive: false,
-            replyingTo: null, // { id, senderName, text }
+            authMode: 'login', // 'login' | 'register'
+            currentUser: null, // { username, displayName }
+            allUsersMap: {},   // username -> { username, displayName, online, lastSeen }
+            userChatsMap: {},  // chatId -> { chatId, type, title, peerUsername, lastMessage, lastTime, unreadCount }
+            activeChatId: null,
+            activeChatMeta: null,
             renderedMessageIds: new Set(),
-            // Active RTDB References untuk pembersihan listener
-            activeUnsubscribers: [],
+            activeRoomUnsubscribers: [],
+            globalUnsubscribers: [],
+            replyingTo: null,
             typingTimeout: null,
             isTypingSent: false,
-            onlineCount: 1,
             selectedPhotoTimer: 2,
-            viewOnceCountdownInterval: null
+            viewOnceCountdownInterval: null,
+            selectedGroupMembers: new Set()
         };
 
         // --- REFERENSI DOM ---
         const dom = {
             html: document.documentElement,
+            // Auth View
+            authView: document.getElementById('auth-view'),
+            tabLoginBtn: document.getElementById('tab-login-btn'),
+            tabRegisterBtn: document.getElementById('tab-register-btn'),
+            authForm: document.getElementById('auth-form'),
+            registerNameGroup: document.getElementById('register-name-group'),
+            authDisplayName: document.getElementById('auth-displayname'),
+            authUsername: document.getElementById('auth-username'),
+            authPassword: document.getElementById('auth-password'),
+            authErrorBox: document.getElementById('auth-error-box'),
+            authSubmitBtn: document.getElementById('auth-submit-btn'),
+            authServerDot: document.getElementById('auth-server-dot'),
+            authServerText: document.getElementById('auth-server-text'),
+            authThemeBtn: document.getElementById('auth-theme-btn'),
+            // Messenger View
+            messengerView: document.getElementById('messenger-view'),
+            sidebarPanel: document.getElementById('sidebar-panel'),
+            chatMainPanel: document.getElementById('chat-main-panel'),
+            myAvatarBadge: document.getElementById('my-avatar-badge'),
+            myDisplayName: document.getElementById('my-display-name'),
+            myUsernameLabel: document.getElementById('my-username-label'),
+            openCreateGroupBtn: document.getElementById('open-create-group-btn'),
+            quickGroupLink: document.getElementById('quick-group-link'),
             themeToggleBtn: document.getElementById('theme-toggle-btn'),
-            stopChatBtn: document.getElementById('stop-chat-btn'),
-            headerTitle: document.getElementById('header-title'),
-            headerSubtitle: document.getElementById('header-subtitle'),
-            onlineDot: document.getElementById('online-dot'),
-            partnerTagBadge: document.getElementById('partner-tag-badge'),
-            // Views
-            lobbyView: document.getElementById('lobby-view'),
-            searchingView: document.getElementById('searching-view'),
-            chatView: document.getElementById('chat-view'),
-            // Lobby
-            tagBtns: document.querySelectorAll('.tag-btn'),
-            selectedTagLabel: document.getElementById('selected-tag-label'),
-            startSearchBtn: document.getElementById('start-search-btn'),
-            startBtnText: document.getElementById('start-btn-text'),
-            connBadgeDot: document.getElementById('conn-badge-dot'),
-            connBadgeText: document.getElementById('conn-badge-text'),
-            firebaseErrorBox: document.getElementById('firebase-error-box'),
-            firebaseErrorMsg: document.getElementById('firebase-error-msg'),
-            // Searching
-            searchingTagInfo: document.getElementById('searching-tag-info'),
-            cancelSearchBtn: document.getElementById('cancel-search-btn'),
-            // Chat
+            logoutBtn: document.getElementById('logout-btn'),
+            // Search & History
+            usernameSearchInput: document.getElementById('username-search-input'),
+            clearSearchBtn: document.getElementById('clear-search-btn'),
+            searchResultsSection: document.getElementById('search-results-section'),
+            searchResultsList: document.getElementById('search-results-list'),
+            chatHistorySection: document.getElementById('chat-history-section'),
+            chatHistoryList: document.getElementById('chat-history-list'),
+            // Active Room
+            emptyChatPlaceholder: document.getElementById('empty-chat-placeholder'),
+            activeRoomContainer: document.getElementById('active-room-container'),
+            mobileBackBtn: document.getElementById('mobile-back-btn'),
+            roomAvatar: document.getElementById('room-avatar'),
+            roomAvatarText: document.getElementById('room-avatar-text'),
+            roomOnlineDot: document.getElementById('room-online-dot'),
+            roomTitle: document.getElementById('room-title'),
+            roomTypeBadge: document.getElementById('room-type-badge'),
+            roomSubtitle: document.getElementById('room-subtitle'),
+            groupInfoBtn: document.getElementById('group-info-btn'),
             messagesContainer: document.getElementById('messages-container'),
-            icebreakersBar: document.getElementById('icebreakers-bar'),
-            icebreakerBtns: document.querySelectorAll('.icebreaker-btn'),
-            chatEndedBanner: document.getElementById('chat-ended-banner'),
-            backToLobbyBtn: document.getElementById('back-to-lobby-btn'),
-            findNewPartnerBtn: document.getElementById('find-new-partner-btn'),
-            // Reply Bar
+            // Reply & Input
             replyPreviewBar: document.getElementById('reply-preview-bar'),
             replyPreviewSender: document.getElementById('reply-preview-sender'),
             replyPreviewText: document.getElementById('reply-preview-text'),
             cancelReplyBtn: document.getElementById('cancel-reply-btn'),
-            // Input & Foto Timer
             chatInputForm: document.getElementById('chat-input-form'),
             messageInput: document.getElementById('message-input'),
+            // Photo Timer
             photoFileInput: document.getElementById('photo-file-input'),
             attachPhotoBtn: document.getElementById('attach-photo-btn'),
             photoTimerBadge: document.getElementById('photo-timer-badge'),
@@ -509,7 +537,10 @@
             timerOptionBtns: document.querySelectorAll('.timer-option-btn'),
             choosePhotoFileBtn: document.getElementById('choose-photo-file-btn'),
             selectedTimerLabel: document.getElementById('selected-timer-label'),
-            // View Once Modal
+            // Emoji Picker
+            emojiPickerBtn: document.getElementById('emoji-picker-btn'),
+            emojiPickerPopover: document.getElementById('emoji-picker-popover'),
+            emojiGrid: document.getElementById('emoji-grid'),
             viewOnceModal: document.getElementById('view-once-modal'),
             viewOnceImg: document.getElementById('view-once-img'),
             viewOnceCountdownBadge: document.getElementById('view-once-countdown-badge'),
@@ -517,435 +548,833 @@
             viewOnceRemainingText: document.getElementById('view-once-remaining-text'),
             viewOnceProgressBar: document.getElementById('view-once-progress-bar'),
             closeViewOnceBtn: document.getElementById('close-view-once-btn'),
-            // Modal
-            confirmModal: document.getElementById('confirm-modal'),
-            modalCancelBtn: document.getElementById('modal-cancel-btn'),
-            modalConfirmEndBtn: document.getElementById('modal-confirm-end-btn')
+            // Create Group Modal
+            createGroupModal: document.getElementById('create-group-modal'),
+            closeGroupModalBtn: document.getElementById('close-group-modal-btn'),
+            cancelGroupBtn: document.getElementById('cancel-group-btn'),
+            groupNameInput: document.getElementById('group-name-input'),
+            groupMemberFilter: document.getElementById('group-member-filter'),
+            groupUsersChecklist: document.getElementById('group-users-checklist'),
+            selectedMembersCount: document.getElementById('selected-members-count'),
+            groupModalError: document.getElementById('group-modal-error'),
+            submitCreateGroupBtn: document.getElementById('submit-create-group-btn'),
+            // Group Members Modal
+            groupMembersModal: document.getElementById('group-members-modal'),
+            modalGroupTitle: document.getElementById('modal-group-title'),
+            modalGroupMembersList: document.getElementById('modal-group-members-list'),
+            closeMembersModalBtn: document.getElementById('close-members-modal-btn')
         };
 
-        // --- WEB AUDIO API: EFEK SUARA LEMBUT ALA TELEGRAM ---
+        // --- HASH PASSWORD SEDERHANA (SHA-256) ---
+        async function hashPassword(plainText) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(plainText + '_tg_salt_2026');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function sanitizeUsername(raw) {
+            return raw.trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9_]/g, '');
+        }
+
+        function getInitials(name) {
+            if (!name) return '?';
+            const parts = name.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        function formatTime(ts) {
+            if (!ts) return '';
+            const d = new Date(ts);
+            return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str ?? '';
+            return div.innerHTML;
+        }
+
+        // --- WEB AUDIO SOFT NOTIFICATION ---
         let audioCtx = null;
-        function playSoftTone(type = 'message') {
+        function playSoftTone() {
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-
                 const now = audioCtx.currentTime;
-                if (type === 'match') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-                    osc.start(now);
-                    osc.stop(now + 0.25);
-                } else {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(620, now);
-                    osc.frequency.exponentialRampToValueAtTime(440, now + 0.09);
-                    gain.gain.setValueAtTime(0.05, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                    osc.start(now);
-                    osc.stop(now + 0.12);
-                }
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(440, now + 0.09);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
             } catch (e) {}
         }
 
-        // --- DIAGNOSTIK ERROR FIREBASE ---
-        function showFirebaseDiagnostic(err) {
-            console.error('Firebase RTDB Error:', err);
-            dom.firebaseErrorBox.classList.remove('hidden');
-            const msg = (err && err.message) ? err.message : String(err);
-
-            if (msg.includes('auth/configuration-not-found') || msg.includes('auth/operation-not-allowed')) {
-                dom.firebaseErrorMsg.innerHTML =
-                    'Autentikasi Anonim belum aktif di Firebase Console. Buka <b>Build &gt; Authentication &gt; Sign-in method</b> lalu aktifkan <b>Anonymous</b>.';
-            } else if (msg.includes('PERMISSION_DENIED') || msg.includes('permission_denied')) {
-                dom.firebaseErrorMsg.innerHTML =
-                    'Izin Realtime Database ditolak (<code>PERMISSION_DENIED</code>). Buka <b>Build &gt; Realtime Database &gt; Rules</b> di Firebase Console dan atur <code>".read": true, ".write": true</code> untuk pengujian.';
-            } else {
-                dom.firebaseErrorMsg.textContent = msg;
-            }
-        }
-
-        // --- INISIALISASI SESI & KONEKSI REALTIME DATABASE ---
-        async function init() {
+        // --- INISIALISASI & CEK SESI LOGIN ---
+        function init() {
+            setupEmojiPicker();
             setupEventListeners();
 
-            // 1. Pantau status koneksi langsung ke server Firebase Realtime Database (.info/connected)
-            const connectedRef = ref(rtdb, '.info/connected');
-            onValue(connectedRef, (snap) => {
-                const isConnected = snap.val() === true;
-                state.isServerConnected = isConnected;
-
-                if (isConnected) {
-                    dom.connBadgeDot.className = 'w-2 h-2 rounded-full bg-tg-online shrink-0';
-                    dom.connBadgeText.textContent = 'Terhubung ke Server Realtime Database (Asia-Southeast1)';
-                    if (state.userId) {
-                        enableLobbyStartButton();
-                        registerPresence(state.userId);
+            // Pantau status koneksi server Firebase
+            onValue(ref(rtdb, '.info/connected'), (snap) => {
+                const connected = snap.val() === true;
+                if (connected) {
+                    dom.authServerDot.className = 'w-2 h-2 rounded-full bg-tg-online';
+                    dom.authServerText.textContent = 'Server terhubung';
+                    if (state.currentUser) {
+                        setOnlinePresence(state.currentUser.username);
                     }
                 } else {
-                    dom.connBadgeDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-                    dom.connBadgeText.textContent = 'Menyambungkan ke Firebase Realtime Database...';
-                }
-
-                if (state.currentView === 'lobby') {
-                    updateHeaderSubtitleOnline();
+                    dom.authServerDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                    dom.authServerText.textContent = 'Menyambung server...';
                 }
             });
 
-            // 2. Pantau jumlah pengguna aktif secara real-time
-            const presenceListRef = ref(rtdb, 'anon_chat/presence');
-            onValue(
-                presenceListRef,
-                (snap) => {
-                    const data = snap.val();
-                    const count = data ? Object.keys(data).length : 1;
-                    state.onlineCount = Math.max(1, count);
-                    if (state.currentView === 'lobby') {
-                        updateHeaderSubtitleOnline();
+            // Cek apakah pengguna sudah login sebelumnya di sessionStorage
+            const savedSession = sessionStorage.getItem('tg_logged_in_user');
+            if (savedSession) {
+                try {
+                    const parsed = JSON.parse(savedSession);
+                    if (parsed && parsed.username) {
+                        enterMessengerWorkspace(parsed);
                     }
-                },
-                (err) => {
-                    showFirebaseDiagnostic(err);
-                }
-            );
-
-            // 3. Autentikasi Anonim dengan fallback sesi lokal otomatis
-            onAuthStateChanged(auth, (firebaseUser) => {
-                if (firebaseUser) {
-                    state.user = firebaseUser;
-                    state.userId = firebaseUser.uid;
-                    enableLobbyStartButton();
-                    if (state.isServerConnected) {
-                        registerPresence(firebaseUser.uid);
-                    }
-                }
-            });
-
-            try {
-                await signInAnonymously(auth);
-            } catch (authError) {
-                console.warn('Menggunakan fallback ID sesi lokal:', authError?.code || authError);
-                let localUid = sessionStorage.getItem('anon_local_uid');
-                if (!localUid) {
-                    localUid = 'anon_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 8);
-                    sessionStorage.setItem('anon_local_uid', localUid);
-                }
-                state.user = { uid: localUid, isFallback: true };
-                state.userId = localUid;
-                enableLobbyStartButton();
-                if (state.isServerConnected) {
-                    registerPresence(localUid);
-                }
+                } catch (e) {}
             }
         }
 
-        function enableLobbyStartButton() {
-            dom.startSearchBtn.disabled = false;
-            dom.startBtnText.textContent = 'Mulai Mencari Partner';
-        }
-
-        function registerPresence(uid) {
-            if (!uid) return;
-            const myPresenceRef = ref(rtdb, `anon_chat/presence/${uid}`);
-            onDisconnect(myPresenceRef).remove().catch(() => {});
-            set(myPresenceRef, {
-                online: true,
-                joinedAt: serverTimestamp()
-            }).catch((err) => {
-                showFirebaseDiagnostic(err);
-            });
-        }
-
-        // --- SISTEM MATCHMAKING ATOMIK (REALTIME DATABASE) ---
-        async function startSearching() {
-            if (!state.userId) return;
-
-            cleanupRoomListeners();
-            state.currentRoomId = null;
-            state.partnerId = null;
-            state.isChatActive = false;
-            state.renderedMessageIds.clear();
-            clearReplyState();
-
-            switchView('searching');
-
-            const myQueueRef = ref(rtdb, `anon_chat/queue/${state.userId}`);
-            const queueListRef = ref(rtdb, 'anon_chat/queue');
-
-            try {
-                // Hapus tiket antrean otomatis jika browser ditutup saat mencari
-                await onDisconnect(myQueueRef).remove();
-
-                // Masukkan diri ke dalam antrean pencarian
-                await set(myQueueRef, {
-                    uid: state.userId,
-                    tag: state.selectedTag || 'ALL',
-                    status: 'waiting',
-                    roomId: null,
-                    partnerId: null,
-                    matchedTag: null,
-                    createdAt: Date.now()
-                });
-
-                // 1. Dengarkan perubahan pada tiket antrean milik kita sendiri (jika lawan bicara memasangkan kita)
-                const unsubSelf = onValue(myQueueRef, (snap) => {
-                    const data = snap.val();
-                    if (!data) return;
-
-                    if (data.status === 'matched' && data.roomId && state.currentView === 'searching') {
-                        const { roomId, partnerId, matchedTag } = data;
-                        onDisconnect(myQueueRef).cancel().catch(() => {});
-                        remove(myQueueRef).catch(() => {});
-                        enterChatRoom(roomId, partnerId, matchedTag);
-                    }
-                });
-                state.activeUnsubscribers.push(unsubSelf);
-
-                // 2. Dengarkan daftar antrean untuk mencocokkan diri dengan pengguna lain
-                const unsubList = onValue(
-                    queueListRef,
-                    async (snap) => {
-                        if (state.currentView !== 'searching' || !state.userId) return;
-                        const queueObj = snap.val();
-                        if (!queueObj) return;
-
-                        const now = Date.now();
-                        const candidates = Object.values(queueObj).filter(
-                            (item) =>
-                                item &&
-                                item.uid !== state.userId &&
-                                item.status === 'waiting' &&
-                                (now - (item.createdAt || 0)) < 180000
-                        );
-
-                        if (candidates.length === 0) return;
-
-                        let bestCandidate = null;
-                        if (state.selectedTag) {
-                            bestCandidate =
-                                candidates.find((c) => c.tag === state.selectedTag) ||
-                                candidates.find((c) => c.tag === 'ALL');
-                        } else {
-                            bestCandidate = candidates[Math.floor(Math.random() * candidates.length)];
-                        }
-
-                        if (!bestCandidate) return;
-
-                        await attemptAtomicRTDBMatch(bestCandidate);
-                    },
-                    (err) => showFirebaseDiagnostic(err)
-                );
-                state.activeUnsubscribers.push(unsubList);
-            } catch (error) {
-                console.error('Start searching error:', error);
-                showFirebaseDiagnostic(error);
-                switchView('lobby');
+        // --- PROSES LOGIN & REGISTER ---
+        function setAuthMode(mode) {
+            state.authMode = mode;
+            dom.authErrorBox.classList.add('hidden');
+            if (mode === 'login') {
+                dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all';
+                dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all';
+                dom.registerNameGroup.classList.add('hidden');
+                dom.authSubmitBtn.textContent = 'Masuk ke Akun';
+            } else {
+                dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all';
+                dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all';
+                dom.registerNameGroup.classList.remove('hidden');
+                dom.authSubmitBtn.textContent = 'Daftar & Masuk';
             }
         }
 
-        async function attemptAtomicRTDBMatch(candidate) {
-            if (!state.userId || state.currentView !== 'searching') return;
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            dom.authErrorBox.classList.add('hidden');
 
-            const candidateQueueRef = ref(rtdb, `anon_chat/queue/${candidate.uid}`);
-            const myQueueRef = ref(rtdb, `anon_chat/queue/${state.userId}`);
-            const newRoomId = `room_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+            const username = sanitizeUsername(dom.authUsername.value);
+            const password = dom.authPassword.value;
+            const displayNameInput = dom.authDisplayName.value.trim();
 
-            const matchedTag =
-                state.selectedTag && candidate.tag === state.selectedTag
-                    ? state.selectedTag
-                    : state.selectedTag || (candidate.tag !== 'ALL' ? candidate.tag : null);
+            if (username.length < 3) {
+                showAuthError('Username minimal 3 karakter (huruf, angka, atau garis bawah).');
+                return;
+            }
+            if (password.length < 4) {
+                showAuthError('Password minimal 4 karakter.');
+                return;
+            }
+
+            dom.authSubmitBtn.disabled = true;
+            dom.authSubmitBtn.textContent = 'Memproses...';
 
             try {
-                // Klaim kandidat secara atomik menggunakan transaksi RTDB
-                const txResult = await runTransaction(candidateQueueRef, (currentData) => {
-                    if (!currentData || currentData.status !== 'waiting') {
-                        return; // Batalkan jika sudah diambil orang lain
-                    }
-                    return {
-                        ...currentData,
-                        status: 'matched',
-                        roomId: newRoomId,
-                        partnerId: state.userId,
-                        matchedTag: matchedTag || null
-                    };
-                });
+                const userRef = ref(rtdb, `tg_app/users/${username}`);
+                const snap = await get(userRef);
+                const passHash = await hashPassword(password);
 
-                if (txResult.committed) {
-                    // Buat ruang obrolan di Realtime Database
-                    const roomRef = ref(rtdb, `anon_chat/rooms/${newRoomId}`);
-                    await set(roomRef, {
-                        participants: {
-                            [state.userId]: true,
-                            [candidate.uid]: true
-                        },
-                        status: 'active',
-                        tag: matchedTag || null,
+                if (state.authMode === 'register') {
+                    if (snap.exists()) {
+                        showAuthError(`Username @${username} sudah digunakan. Silakan pilih username lain.`);
+                        return;
+                    }
+                    const displayName = displayNameInput || username;
+                    const newUser = {
+                        username,
+                        displayName,
+                        passwordHash: passHash,
+                        online: true,
                         createdAt: Date.now()
-                    });
-
-                    // Hapus antrean kita sendiri & masuk ke ruang obrolan
-                    onDisconnect(myQueueRef).cancel().catch(() => {});
-                    await remove(myQueueRef).catch(() => {});
-                    enterChatRoom(newRoomId, candidate.uid, matchedTag);
+                    };
+                    await set(userRef, newUser);
+                    const sessionPayload = { username, displayName };
+                    sessionStorage.setItem('tg_logged_in_user', JSON.stringify(sessionPayload));
+                    enterMessengerWorkspace(sessionPayload);
+                } else {
+                    if (!snap.exists()) {
+                        showAuthError(`Akun @${username} tidak ditemukan. Silakan daftar baru terlebih dahulu.`);
+                        return;
+                    }
+                    const userData = snap.val();
+                    if (userData.passwordHash !== passHash) {
+                        showAuthError('Password salah. Silakan periksa kembali.');
+                        return;
+                    }
+                    const sessionPayload = {
+                        username: userData.username,
+                        displayName: userData.displayName || userData.username
+                    };
+                    sessionStorage.setItem('tg_logged_in_user', JSON.stringify(sessionPayload));
+                    enterMessengerWorkspace(sessionPayload);
                 }
             } catch (err) {
-                console.warn('Transaksi match gagal / diambil pengguna lain:', err);
+                console.error('Auth error:', err);
+                showAuthError('Gagal terhubung ke Firebase Realtime Database. Pastikan Rules mengizinkan baca/tulis.');
+            } finally {
+                dom.authSubmitBtn.disabled = false;
+                dom.authSubmitBtn.textContent = state.authMode === 'login' ? 'Masuk ke Akun' : 'Daftar & Masuk';
             }
         }
 
-        async function cancelSearching() {
-            cleanupRoomListeners();
-            if (state.userId) {
-                const myQueueRef = ref(rtdb, `anon_chat/queue/${state.userId}`);
-                onDisconnect(myQueueRef).cancel().catch(() => {});
-                await remove(myQueueRef).catch(() => {});
-            }
-            switchView('lobby');
+        function showAuthError(msg) {
+            dom.authErrorBox.textContent = msg;
+            dom.authErrorBox.classList.remove('hidden');
         }
 
-        // --- MASUK KE RUANG OBROLAN AKTIF ---
-        function enterChatRoom(roomId, partnerId, matchedTag) {
-            cleanupRoomListeners();
+        function setOnlinePresence(username) {
+            const onlineRef = ref(rtdb, `tg_app/users/${username}/online`);
+            const lastSeenRef = ref(rtdb, `tg_app/users/${username}/lastSeen`);
+            onDisconnect(onlineRef).set(false).catch(() => {});
+            onDisconnect(lastSeenRef).set(serverTimestamp()).catch(() => {});
+            set(onlineRef, true).catch(() => {});
+        }
 
-            state.currentRoomId = roomId;
-            state.partnerId = partnerId;
-            state.isChatActive = true;
+        // --- MASUK KE WORKSPACE UTAMA (HISTORY & PENCARIAN USERNAME) ---
+        function enterMessengerWorkspace(userSession) {
+            state.currentUser = userSession;
+            dom.authView.classList.add('hidden');
+            dom.messengerView.classList.remove('hidden');
+
+            dom.myAvatarBadge.textContent = getInitials(userSession.displayName);
+            dom.myDisplayName.textContent = userSession.displayName;
+            dom.myUsernameLabel.textContent = `@${userSession.username}`;
+
+            setOnlinePresence(userSession.username);
+            subscribeGlobalUsersAndHistory();
+        }
+
+        function logoutUser() {
+            if (state.currentUser) {
+                set(ref(rtdb, `tg_app/users/${state.currentUser.username}/online`), false).catch(() => {});
+            }
+            cleanupActiveRoomListeners();
+            state.globalUnsubscribers.forEach((unsub) => {
+                try { unsub(); } catch (e) {}
+            });
+            state.globalUnsubscribers = [];
+            state.currentUser = null;
+            state.activeChatId = null;
+            state.activeChatMeta = null;
+            sessionStorage.removeItem('tg_logged_in_user');
+
+            dom.messengerView.classList.add('hidden');
+            dom.authView.classList.remove('hidden');
+            dom.authPassword.value = '';
+        }
+
+        // --- PANTAU DAFTAR USER & HISTORY CHAT REAL-TIME ---
+        function subscribeGlobalUsersAndHistory() {
+            const myUsername = state.currentUser.username;
+
+            // 1. Pantau semua pengguna terdaftar untuk pencarian username & status online
+            const unsubUsers = onValue(ref(rtdb, 'tg_app/users'), (snap) => {
+                state.allUsersMap = snap.val() || {};
+                renderChatHistoryList();
+                if (dom.usernameSearchInput.value.trim()) {
+                    handleUsernameSearch();
+                }
+                // Update status online header jika sedang membuka private chat
+                if (state.activeChatMeta && state.activeChatMeta.type === 'private') {
+                    updatePrivateHeaderStatus(state.activeChatMeta.peerUsername);
+                }
+            });
+            state.globalUnsubscribers.push(unsubUsers);
+
+            // 2. Pantau riwayat chat khusus milik akun ini
+            const unsubHistory = onValue(ref(rtdb, `tg_app/user_chats/${myUsername}`), (snap) => {
+                state.userChatsMap = snap.val() || {};
+                renderChatHistoryList();
+            });
+            state.globalUnsubscribers.push(unsubHistory);
+        }
+
+        // --- PENCARIAN USERNAME UNTUK CHAT PRIVATE ---
+        function handleUsernameSearch() {
+            const query = sanitizeUsername(dom.usernameSearchInput.value);
+            if (!query) {
+                dom.clearSearchBtn.classList.add('hidden');
+                dom.searchResultsSection.classList.add('hidden');
+                dom.chatHistorySection.classList.remove('hidden');
+                return;
+            }
+
+            dom.clearSearchBtn.classList.remove('hidden');
+            dom.chatHistorySection.classList.add('hidden');
+            dom.searchResultsSection.classList.remove('hidden');
+
+            const myUsername = state.currentUser.username;
+            const matches = Object.values(state.allUsersMap).filter(
+                (u) =>
+                    u &&
+                    u.username &&
+                    u.username !== myUsername &&
+                    (u.username.includes(query) || (u.displayName && u.displayName.toLowerCase().includes(query)))
+            );
+
+            dom.searchResultsList.innerHTML = '';
+
+            if (matches.length === 0) {
+                dom.searchResultsList.innerHTML = `
+                    <div class="p-6 text-center text-xs text-gray-500 dark:text-[#708499]">
+                        Tidak ditemukan pengguna dengan username "@${escapeHTML(query)}"
+                    </div>
+                `;
+                return;
+            }
+
+            matches.forEach((user) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'w-full flex items-center gap-3 p-2.5 rounded-2xl hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors text-left';
+                item.innerHTML = `
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative">
+                        ${getInitials(user.displayName || user.username)}
+                        ${user.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full"></span>' : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
+                        <div class="text-xs text-tg-accent truncate">@${escapeHTML(user.username)}</div>
+                    </div>
+                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-tg-accent/15 text-tg-accent shrink-0">Chat</span>
+                `;
+                item.addEventListener('click', () => {
+                    startOrOpenPrivateChat(user);
+                });
+                dom.searchResultsList.appendChild(item);
+            });
+        }
+
+        // --- BUKA / MULAI PRIVATE CHAT DARI HASIL PENCARIAN ---
+        async function startOrOpenPrivateChat(targetUser) {
+            const me = state.currentUser;
+            const pair = [me.username, targetUser.username].sort();
+            const privateChatId = `pm_${pair[0]}__${pair[1]}`;
+
+            // Bersihkan kotak pencarian
+            dom.usernameSearchInput.value = '';
+            dom.clearSearchBtn.classList.add('hidden');
+            dom.searchResultsSection.classList.add('hidden');
+            dom.chatHistorySection.classList.remove('hidden');
+
+            // Pastikan metadata room & riwayat chat kedua belah pihak tercatat
+            const roomMetaRef = ref(rtdb, `tg_app/chats/${privateChatId}`);
+            const roomSnap = await get(roomMetaRef);
+            if (!roomSnap.exists()) {
+                await set(roomMetaRef, {
+                    chatId: privateChatId,
+                    type: 'private',
+                    members: {
+                        [me.username]: true,
+                        [targetUser.username]: true
+                    },
+                    createdAt: Date.now()
+                });
+            }
+
+            const existingMyHistory = state.userChatsMap[privateChatId];
+            if (!existingMyHistory) {
+                await set(ref(rtdb, `tg_app/user_chats/${me.username}/${privateChatId}`), {
+                    chatId: privateChatId,
+                    type: 'private',
+                    peerUsername: targetUser.username,
+                    title: targetUser.displayName || targetUser.username,
+                    lastMessage: 'Mulai percakapan private',
+                    lastTime: Date.now(),
+                    unreadCount: 0
+                });
+            }
+
+            openChatRoom({
+                chatId: privateChatId,
+                type: 'private',
+                peerUsername: targetUser.username,
+                title: targetUser.displayName || targetUser.username
+            });
+        }
+
+        // --- RENDER RIWAYAT CHAT (HISTORY) DI SIDEBAR ---
+        function renderChatHistoryList() {
+            const entries = Object.values(state.userChatsMap).sort(
+                (a, b) => (b.lastTime || 0) - (a.lastTime || 0)
+            );
+
+            dom.chatHistoryList.innerHTML = '';
+
+            if (entries.length === 0) {
+                dom.chatHistoryList.innerHTML = `
+                    <div class="p-8 text-center space-y-2">
+                        <p class="text-xs font-medium text-gray-500 dark:text-[#708499]">Belum ada riwayat obrolan</p>
+                        <p class="text-[11px] text-gray-400 dark:text-gray-500">Cari @username di atas untuk chat private atau buat grup baru.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            entries.forEach((chat) => {
+                const isSelected = state.activeChatId === chat.chatId;
+                const isGroup = chat.type === 'group';
+                const peerInfo = !isGroup && chat.peerUsername ? state.allUsersMap[chat.peerUsername] : null;
+                const displayTitle = isGroup
+                    ? chat.title
+                    : (peerInfo?.displayName || chat.title || chat.peerUsername);
+                const isPeerOnline = Boolean(peerInfo?.online);
+
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = `w-full flex items-center gap-3 p-2.5 rounded-2xl transition-colors text-left ${
+                    isSelected
+                        ? 'bg-tg-accent text-white'
+                        : 'hover:bg-gray-100 dark:hover:bg-tg-darkHover text-gray-900 dark:text-white'
+                }`;
+
+                const avatarBg = isSelected
+                    ? 'bg-white/20 text-white'
+                    : isGroup
+                    ? 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white'
+                    : 'bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white';
+
+                const unreadBadge =
+                    !isSelected && chat.unreadCount > 0
+                        ? `<span class="px-1.5 min-w-[20px] h-5 rounded-full bg-tg-accent text-white text-[11px] font-bold flex items-center justify-center shrink-0">${chat.unreadCount}</span>`
+                        : '';
+
+                item.innerHTML = `
+                    <div class="w-12 h-12 rounded-full ${avatarBg} font-bold text-sm flex items-center justify-center shrink-0 relative">
+                        ${getInitials(displayTitle)}
+                        ${!isGroup && isPeerOnline ? `<span class="absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 ${isSelected ? 'border-tg-accent' : 'border-white dark:border-tg-darkSidebar'} rounded-full"></span>` : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="text-sm font-semibold truncate">${escapeHTML(displayTitle)}</span>
+                                ${isGroup ? `<span class="text-[9px] px-1.5 py-0.2 rounded font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-tg-accent/15 text-tg-accent'}">GRUP</span>` : ''}
+                            </div>
+                            <span class="text-[11px] shrink-0 ${isSelected ? 'text-white/80' : 'text-gray-400 dark:text-[#6c7f93]'}">${formatTime(chat.lastTime)}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mt-0.5">
+                            <p class="text-xs truncate ${isSelected ? 'text-white/90' : 'text-gray-500 dark:text-[#708499]'}">${escapeHTML(chat.lastMessage || '')}</p>
+                            ${unreadBadge}
+                        </div>
+                    </div>
+                `;
+
+                item.addEventListener('click', () => {
+                    openChatRoom({
+                        ...chat,
+                        title: displayTitle
+                    });
+                });
+
+                dom.chatHistoryList.appendChild(item);
+            });
+        }
+
+        // --- BUAT GRUP BARU ---
+        function openCreateGroupModal() {
+            state.selectedGroupMembers.clear();
+            dom.groupNameInput.value = '';
+            dom.groupMemberFilter.value = '';
+            dom.groupModalError.classList.add('hidden');
+            updateSelectedMembersCount();
+            renderGroupUsersChecklist();
+            dom.createGroupModal.classList.remove('hidden');
+        }
+
+        function renderGroupUsersChecklist() {
+            const filter = sanitizeUsername(dom.groupMemberFilter.value);
+            const myUsername = state.currentUser.username;
+            const users = Object.values(state.allUsersMap).filter(
+                (u) =>
+                    u &&
+                    u.username &&
+                    u.username !== myUsername &&
+                    (!filter || u.username.includes(filter) || (u.displayName && u.displayName.toLowerCase().includes(filter)))
+            );
+
+            dom.groupUsersChecklist.innerHTML = '';
+            if (users.length === 0) {
+                dom.groupUsersChecklist.innerHTML = `<div class="p-4 text-center text-xs text-gray-400">Tidak ada pengguna lain ditemukan.</div>`;
+                return;
+            }
+
+            users.forEach((u) => {
+                const isChecked = state.selectedGroupMembers.has(u.username);
+                const row = document.createElement('label');
+                row.className = 'flex items-center justify-between p-2.5 hover:bg-gray-50 dark:hover:bg-tg-darkHover cursor-pointer transition-colors';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center shrink-0">
+                            ${getInitials(u.displayName || u.username)}
+                        </div>
+                        <div class="truncate">
+                            <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(u.displayName || u.username)}</div>
+                            <div class="text-[11px] text-gray-500 truncate">@${escapeHTML(u.username)}</div>
+                        </div>
+                    </div>
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-[#5288c1] rounded">
+                `;
+                row.querySelector('input').addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        state.selectedGroupMembers.add(u.username);
+                    } else {
+                        state.selectedGroupMembers.delete(u.username);
+                    }
+                    updateSelectedMembersCount();
+                });
+                dom.groupUsersChecklist.appendChild(row);
+            });
+        }
+
+        function updateSelectedMembersCount() {
+            dom.selectedMembersCount.textContent = `${state.selectedGroupMembers.size} dipilih`;
+        }
+
+        async function submitCreateGroup() {
+            const groupName = dom.groupNameInput.value.trim();
+            if (!groupName) {
+                dom.groupModalError.textContent = 'Nama grup wajib diisi.';
+                dom.groupModalError.classList.remove('hidden');
+                return;
+            }
+            if (state.selectedGroupMembers.size === 0) {
+                dom.groupModalError.textContent = 'Pilih minimal 1 anggota untuk dimasukkan ke grup.';
+                dom.groupModalError.classList.remove('hidden');
+                return;
+            }
+
+            dom.submitCreateGroupBtn.disabled = true;
+            try {
+                const me = state.currentUser;
+                const groupId = `grp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+                const allMemberUsernames = [me.username, ...Array.from(state.selectedGroupMembers)];
+                const membersObj = {};
+                allMemberUsernames.forEach((uname) => {
+                    membersObj[uname] = true;
+                });
+
+                const now = Date.now();
+                await set(ref(rtdb, `tg_app/chats/${groupId}`), {
+                    chatId: groupId,
+                    type: 'group',
+                    title: groupName,
+                    createdBy: me.username,
+                    members: membersObj,
+                    createdAt: now
+                });
+
+                // Tambahkan ke history chat seluruh anggota grup
+                const historyUpdates = {};
+                allMemberUsernames.forEach((uname) => {
+                    historyUpdates[`tg_app/user_chats/${uname}/${groupId}`] = {
+                        chatId: groupId,
+                        type: 'group',
+                        title: groupName,
+                        lastMessage: `${me.displayName} membuat grup "${groupName}"`,
+                        lastTime: now,
+                        unreadCount: uname === me.username ? 0 : 1
+                    };
+                });
+                await update(ref(rtdb), historyUpdates);
+
+                // Kirim pesan sistem awal di dalam grup
+                const initMsgRef = push(ref(rtdb, `tg_app/messages/${groupId}`));
+                await set(initMsgRef, {
+                    type: 'system',
+                    text: `${me.displayName} (@${me.username}) membuat grup "${groupName}"`,
+                    clientTime: now
+                });
+
+                dom.createGroupModal.classList.add('hidden');
+                openChatRoom({
+                    chatId: groupId,
+                    type: 'group',
+                    title: groupName
+                });
+            } catch (err) {
+                console.error('Create group error:', err);
+                dom.groupModalError.textContent = 'Gagal membuat grup. Silakan coba lagi.';
+                dom.groupModalError.classList.remove('hidden');
+            } finally {
+                dom.submitCreateGroupBtn.disabled = false;
+            }
+        }
+
+        // --- BUKA RUANG OBROLAN (PRIVATE / GRUP) ---
+        async function openChatRoom(chatMeta) {
+            cleanupActiveRoomListeners();
+            clearReplyState();
+
+            state.activeChatId = chatMeta.chatId;
+            state.activeChatMeta = chatMeta;
             state.renderedMessageIds.clear();
 
-            switchView('chat');
-            playSoftTone('match');
+            // Tampilan Mobile vs Desktop
+            dom.sidebarPanel.classList.add('hidden', 'md:flex');
+            dom.chatMainPanel.classList.remove('hidden');
+            dom.chatMainPanel.classList.add('flex');
+            dom.emptyChatPlaceholder.classList.add('hidden');
+            dom.activeRoomContainer.classList.remove('hidden');
+            dom.activeRoomContainer.classList.add('flex');
 
-            // Reset UI Chat
+            // Reset unreadCount milik saya pada chat ini
+            const myUsername = state.currentUser.username;
+            update(ref(rtdb, `tg_app/user_chats/${myUsername}/${chatMeta.chatId}`), {
+                unreadCount: 0
+            }).catch(() => {});
+
+            renderChatHistoryList();
+
+            // Set Header Ruang Obrolan
+            dom.roomTitle.textContent = chatMeta.title;
+            dom.roomAvatarText.textContent = getInitials(chatMeta.title);
             dom.messagesContainer.innerHTML = '';
-            dom.chatEndedBanner.classList.add('hidden');
-            dom.chatInputForm.classList.remove('hidden');
-            dom.icebreakersBar.classList.remove('hidden');
-            dom.stopChatBtn.classList.remove('hidden');
-            dom.stopChatBtn.classList.add('flex');
 
-            // Perbarui Header
-            dom.headerTitle.textContent = 'Anonymous Partner';
-            dom.onlineDot.classList.remove('hidden');
-            setPartnerStatus('online');
-
-            if (matchedTag) {
-                dom.partnerTagBadge.textContent = `#${matchedTag}`;
-                dom.partnerTagBadge.classList.remove('hidden');
+            const isGroup = chatMeta.type === 'group';
+            if (isGroup) {
+                dom.roomTypeBadge.classList.remove('hidden');
+                dom.roomOnlineDot.classList.add('hidden');
+                dom.groupInfoBtn.classList.remove('hidden');
+                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-sm flex items-center justify-center shrink-0 relative';
+                subscribeGroupHeaderInfo(chatMeta.chatId);
             } else {
-                dom.partnerTagBadge.classList.add('hidden');
+                dom.roomTypeBadge.classList.add('hidden');
+                dom.groupInfoBtn.classList.add('hidden');
+                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative';
+                updatePrivateHeaderStatus(chatMeta.peerUsername);
             }
 
-            appendSystemMessage(
-                matchedTag
-                    ? `Partner ditemukan! Kalian terhubung lewat minat #${matchedTag}.`
-                    : 'Partner ditemukan! Sapa dan mulai obrolan secara anonim.'
-            );
+            // Pantau indikator mengetik
+            const typingRef = ref(rtdb, `tg_app/typing/${chatMeta.chatId}`);
+            const unsubTyping = onValue(typingRef, (snap) => {
+                const typingObj = snap.val() || {};
+                const activeTypers = Object.keys(typingObj).filter(
+                    (uname) => uname !== myUsername && typingObj[uname] === true
+                );
 
-            setTimeout(() => dom.messageInput.focus(), 120);
-
-            const roomStatusRef = ref(rtdb, `anon_chat/rooms/${roomId}/status`);
-            const roomEndedByRef = ref(rtdb, `anon_chat/rooms/${roomId}/endedBy`);
-            const partnerTypingRef = ref(rtdb, `anon_chat/rooms/${roomId}/typing/${partnerId}`);
-            const messagesRef = ref(rtdb, `anon_chat/messages/${roomId}`);
-            const roomRootRef = ref(rtdb, `anon_chat/rooms/${roomId}`);
-
-            // Otomatis hapus seluruh data room & pesan jika salah satu pengguna menutup browser / putus koneksi
-            onDisconnect(roomStatusRef).set('ended').catch(() => {});
-            onDisconnect(roomEndedByRef).set(state.userId).catch(() => {});
-            onDisconnect(messagesRef).remove().catch(() => {});
-            onDisconnect(roomRootRef).remove().catch(() => {});
-
-            // 1. Pantau status room (aktif / ended)
-            const unsubStatus = onValue(roomStatusRef, (snap) => {
-                const statusVal = snap.val();
-                if (statusVal === 'ended' && state.isChatActive) {
-                    purgeRoomData(roomId);
-                    handleChatEndedUI('Obrolan telah berakhir dan riwayat chat telah dihapus.');
+                if (activeTypers.length > 0) {
+                    const typerName = state.allUsersMap[activeTypers[0]]?.displayName || activeTypers[0];
+                    dom.roomSubtitle.innerHTML = `
+                        <span class="text-tg-accent font-medium inline-flex items-center gap-1">
+                            ${isGroup ? `${escapeHTML(typerName)} sedang mengetik` : 'sedang mengetik'}
+                            <span class="inline-flex gap-0.5 ml-0.5">
+                                <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
+                                <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
+                                <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
+                            </span>
+                        </span>`;
+                } else if (!isGroup) {
+                    updatePrivateHeaderStatus(chatMeta.peerUsername);
+                } else {
+                    subscribeGroupHeaderInfo(chatMeta.chatId, true);
                 }
             });
-            state.activeUnsubscribers.push(unsubStatus);
+            state.activeRoomUnsubscribers.push(unsubTyping);
 
-            // 2. Pantau indikator mengetik partner secara terpisah agar tidak bentrok
-            const unsubTyping = onValue(partnerTypingRef, (snap) => {
-                if (!state.isChatActive) return;
-                const isPartnerTyping = Boolean(snap.val());
-                setPartnerStatus(isPartnerTyping ? 'typing' : 'online');
-            });
-            state.activeUnsubscribers.push(unsubTyping);
+            // Pantau daftar pesan real-time di dalam room
+            const messagesRef = ref(rtdb, `tg_app/messages/${chatMeta.chatId}`);
+            const unsubMsgs = onValue(messagesRef, (snap) => {
+                const msgsObj = snap.val() || {};
+                const entries = Object.entries(msgsObj).sort(
+                    (a, b) => (a[1]?.clientTime || 0) - (b[1]?.clientTime || 0)
+                );
 
-            // 3. Pantau pesan masuk & pembaruan status baca secara sinkron
-            const unsubMessages = onValue(
-                messagesRef,
-                (snap) => {
-                    const msgsObj = snap.val();
-                    if (!msgsObj) return;
-
-                    const entries = Object.entries(msgsObj).sort(
-                        (a, b) => (a[1]?.clientTime || 0) - (b[1]?.clientTime || 0)
-                    );
-
-                    entries.forEach(([msgId, msg]) => {
-                        if (!msg) return;
-                        const isPhoto = msg.type === 'view_once_photo';
-                        if (!isPhoto && !msg.text) return;
-
-                        const isMine = msg.senderId === state.userId;
-
-                        // Render pesan baru jika belum pernah dirender di layar
+                entries.forEach(([msgId, msg]) => {
+                    if (!msg) return;
+                    if (msg.type === 'system') {
                         if (!state.renderedMessageIds.has(msgId)) {
                             state.renderedMessageIds.add(msgId);
-                            dom.icebreakersBar.classList.add('hidden');
-                            appendChatBubble({ id: msgId, ...msg }, isMine);
-
-                            if (!isMine) {
-                                playSoftTone('message');
-                            }
+                            appendSystemMessage(msg.text);
                         }
+                        return;
+                    }
 
-                        // Sinkronkan status Foto Ber-timer yang sudah dibuka/kedaluwarsa
-                        if (isPhoto && msg.opened) {
-                            markViewOnceBubbleAsOpened(msgId, isMine, msg.timerSeconds || 2);
-                        }
+                    const isMine = msg.senderUsername === myUsername;
+                    const isPhoto = msg.type === 'view_once_photo';
 
-                        // Jika pesan dari partner dan belum ditandai dibaca, perbarui ke read: true
-                        if (!isMine && !msg.read) {
-                            update(ref(rtdb, `anon_chat/messages/${roomId}/${msgId}`), {
-                                read: true
-                            }).catch(() => {});
+                    if (!state.renderedMessageIds.has(msgId)) {
+                        state.renderedMessageIds.add(msgId);
+                        appendChatBubble({ id: msgId, ...msg }, isMine, isGroup);
+                        if (!isMine) {
+                            playSoftTone();
                         }
+                    }
 
-                        // Jika pesan milik kita dan sudah dibaca partner, ubah centang menjadi biru
-                        if (isMine && msg.read) {
-                            const checkEl = document.getElementById(`check-${msgId}`);
-                            if (checkEl && checkEl.dataset.read !== 'true') {
-                                checkEl.dataset.read = 'true';
-                                checkEl.innerHTML = getDoubleCheckSVG(true);
-                                checkEl.classList.remove('opacity-75', 'text-gray-400', 'dark:text-[#7fa6c9]');
-                                checkEl.classList.add('text-[#4fae4e]', 'dark:text-[#5eb5f7]');
-                            }
+                    if (isPhoto && msg.opened) {
+                        markViewOnceBubbleAsOpened(msgId, isMine, msg.timerSeconds || 2);
+                    }
+
+                    // Tandai pesan sudah dibaca jika dikirim oleh orang lain
+                    if (!isMine && !msg.read) {
+                        update(ref(rtdb, `tg_app/messages/${chatMeta.chatId}/${msgId}`), {
+                            read: true
+                        }).catch(() => {});
+                    }
+
+                    // Ubah centang biru pada pesan milik sendiri
+                    if (isMine && msg.read) {
+                        const checkEl = document.getElementById(`check-${msgId}`);
+                        if (checkEl && checkEl.dataset.read !== 'true') {
+                            checkEl.dataset.read = 'true';
+                            checkEl.classList.remove('opacity-75', 'text-gray-400', 'dark:text-[#7fa6c9]');
+                            checkEl.classList.add('text-[#4fae4e]', 'dark:text-[#5eb5f7]');
                         }
-                    });
-                },
-                (err) => {
-                    console.error('Gagal membaca pesan RTDB:', err);
-                    showFirebaseDiagnostic(err);
-                }
-            );
-            state.activeUnsubscribers.push(unsubMessages);
+                    }
+                });
+            });
+            state.activeRoomUnsubscribers.push(unsubMsgs);
+
+            setTimeout(() => dom.messageInput.focus(), 100);
         }
 
-        // --- KOMPRESI & KIRIM FOTO SEKALI LIHAT ---
+        function updatePrivateHeaderStatus(peerUsername) {
+            const peer = state.allUsersMap[peerUsername];
+            if (peer && peer.online) {
+                dom.roomOnlineDot.classList.remove('hidden');
+                dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">online</span> &middot; @${escapeHTML(peerUsername)}`;
+            } else {
+                dom.roomOnlineDot.classList.add('hidden');
+                dom.roomSubtitle.textContent = `@${peerUsername}`;
+            }
+        }
+
+        async function subscribeGroupHeaderInfo(groupId, onceOnly = false) {
+            const chatSnap = await get(ref(rtdb, `tg_app/chats/${groupId}`));
+            if (!chatSnap.exists()) return;
+            const data = chatSnap.val();
+            const memberUsernames = Object.keys(data.members || {});
+            const onlineMembers = memberUsernames.filter((u) => state.allUsersMap[u]?.online).length;
+            dom.roomSubtitle.textContent = `${memberUsernames.length} anggota, ${onlineMembers} online`;
+
+            if (!onceOnly) {
+                dom.groupInfoBtn.onclick = () => {
+                    dom.modalGroupTitle.textContent = `Anggota Grup (${memberUsernames.length})`;
+                    dom.modalGroupMembersList.innerHTML = '';
+                    memberUsernames.forEach((uname) => {
+                        const info = state.allUsersMap[uname] || { username: uname, displayName: uname };
+                        const row = document.createElement('div');
+                        row.className = 'py-2.5 flex items-center justify-between';
+                        row.innerHTML = `
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center">
+                                    ${getInitials(info.displayName)}
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-gray-900 dark:text-white">${escapeHTML(info.displayName)}</div>
+                                    <div class="text-[11px] text-gray-500">@${escapeHTML(uname)}</div>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-medium ${info.online ? 'text-tg-online' : 'text-gray-400'}">${info.online ? 'online' : 'offline'}</span>
+                        `;
+                        dom.modalGroupMembersList.appendChild(row);
+                    });
+                    dom.groupMembersModal.classList.remove('hidden');
+                };
+            }
+        }
+
+        // --- KIRIM PESAN & UPDATE HISTORY SEMUA ANGGOTA ---
+        async function sendTextMessage(text) {
+            const trimmed = text.trim();
+            if (!trimmed || !state.activeChatId || !state.currentUser) return;
+
+            const chatId = state.activeChatId;
+            const me = state.currentUser;
+            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
+
+            dom.messageInput.value = '';
+            clearReplyState();
+            sendTypingState(false);
+
+            const now = Date.now();
+            const newMsgRef = push(ref(rtdb, `tg_app/messages/${chatId}`));
+            await set(newMsgRef, {
+                type: 'text',
+                senderUsername: me.username,
+                senderName: me.displayName,
+                text: trimmed,
+                replyTo: replyPayload,
+                read: false,
+                clientTime: now
+            });
+
+            await syncChatHistoryForParticipants(chatId, trimmed, now);
+        }
+
+        async function syncChatHistoryForParticipants(chatId, previewText, timestamp) {
+            const me = state.currentUser;
+            const meta = state.activeChatMeta;
+            const chatSnap = await get(ref(rtdb, `tg_app/chats/${chatId}`));
+            const members = chatSnap.exists() ? Object.keys(chatSnap.val().members || {}) : [];
+
+            const updates = {};
+            if (meta.type === 'private' && meta.peerUsername) {
+                const peerInfo = state.allUsersMap[meta.peerUsername];
+                // History untuk saya
+                updates[`tg_app/user_chats/${me.username}/${chatId}`] = {
+                    chatId,
+                    type: 'private',
+                    peerUsername: meta.peerUsername,
+                    title: peerInfo?.displayName || meta.title || meta.peerUsername,
+                    lastMessage: `Anda: ${previewText}`,
+                    lastTime: timestamp,
+                    unreadCount: 0
+                };
+                // History untuk lawan bicara
+                const peerHistorySnap = await get(ref(rtdb, `tg_app/user_chats/${meta.peerUsername}/${chatId}`));
+                const prevUnread = peerHistorySnap.exists() ? (peerHistorySnap.val().unreadCount || 0) : 0;
+                updates[`tg_app/user_chats/${meta.peerUsername}/${chatId}`] = {
+                    chatId,
+                    type: 'private',
+                    peerUsername: me.username,
+                    title: me.displayName,
+                    lastMessage: previewText,
+                    lastTime: timestamp,
+                    unreadCount: prevUnread + 1
+                };
+            } else if (meta.type === 'group') {
+                for (const memberUname of members) {
+                    const isMe = memberUname === me.username;
+                    let prevUnread = 0;
+                    if (!isMe) {
+                        const hSnap = await get(ref(rtdb, `tg_app/user_chats/${memberUname}/${chatId}`));
+                        prevUnread = hSnap.exists() ? (hSnap.val().unreadCount || 0) : 0;
+                    }
+                    updates[`tg_app/user_chats/${memberUname}/${chatId}`] = {
+                        chatId,
+                        type: 'group',
+                        title: meta.title,
+                        lastMessage: `${isMe ? 'Anda' : me.displayName}: ${previewText}`,
+                        lastTime: timestamp,
+                        unreadCount: isMe ? 0 : prevUnread + 1
+                    };
+                }
+            }
+
+            if (Object.keys(updates).length > 0) {
+                await update(ref(rtdb), updates);
+            }
+        }
+
+        // --- FOTO TIMER (2, 3, 5, 10 DETIK) ---
         function compressImageToDataUrl(file, maxDimension = 960, quality = 0.72) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -965,8 +1394,7 @@
                         const canvas = document.createElement('canvas');
                         canvas.width = width;
                         canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
                     img.onerror = reject;
@@ -977,40 +1405,42 @@
             });
         }
 
-        async function sendViewOncePhoto(file) {
-            if (!state.isChatActive || !state.currentRoomId || !state.userId || !file) return;
+        async function sendTimedPhoto(file) {
+            if (!state.activeChatId || !state.currentUser || !file) return;
 
-            const roomId = state.currentRoomId;
+            const chatId = state.activeChatId;
+            const me = state.currentUser;
             const timerSeconds = state.selectedPhotoTimer || 2;
             const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
-            dom.icebreakersBar.classList.add('hidden');
             clearReplyState();
 
             try {
                 const compressedDataUrl = await compressImageToDataUrl(file);
-                const messagesListRef = ref(rtdb, `anon_chat/messages/${roomId}`);
-                const newMsgRef = push(messagesListRef);
+                const now = Date.now();
+                const newMsgRef = push(ref(rtdb, `tg_app/messages/${chatId}`));
                 await set(newMsgRef, {
                     type: 'view_once_photo',
-                    senderId: state.userId,
+                    senderUsername: me.username,
+                    senderName: me.displayName,
                     text: `Foto timer ${timerSeconds} detik`,
-                    timerSeconds: timerSeconds,
+                    timerSeconds,
                     imageData: compressedDataUrl,
                     opened: false,
                     replyTo: replyPayload,
                     read: false,
-                    clientTime: Date.now()
+                    clientTime: now
                 });
+
+                await syncChatHistoryForParticipants(chatId, `Foto timer (${timerSeconds}d)`, now);
             } catch (err) {
-                console.error('Gagal mengirim foto ber-timer:', err);
-                appendSystemMessage('Gagal memproses atau mengirim foto.');
+                console.error('Gagal mengirim foto:', err);
             }
         }
 
         async function openViewOncePhoto(msgId, imageData, timerSeconds = 2) {
-            if (!state.currentRoomId || !imageData) return;
+            if (!state.activeChatId || !imageData) return;
 
-            const roomId = state.currentRoomId;
+            const chatId = state.activeChatId;
             const duration = [2, 3, 5, 10].includes(Number(timerSeconds)) ? Number(timerSeconds) : 2;
 
             clearInterval(state.viewOnceCountdownInterval);
@@ -1024,17 +1454,13 @@
 
             markViewOnceBubbleAsOpened(msgId, false, duration);
 
-            // Hapus data base64 gambar dari server segera setelah dibuka agar tidak tersimpan
             try {
-                await update(ref(rtdb, `anon_chat/messages/${roomId}/${msgId}`), {
+                await update(ref(rtdb, `tg_app/messages/${chatId}/${msgId}`), {
                     opened: true,
                     imageData: null
                 });
-            } catch (err) {
-                console.warn('Gagal memperbarui status buka foto:', err);
-            }
+            } catch (e) {}
 
-            // Mulai hitung mundur otomatis sesuai durasi (2, 3, 5, atau 10 detik)
             const totalMs = duration * 1000;
             const startTime = Date.now();
 
@@ -1077,57 +1503,12 @@
             `;
         }
 
-        // --- KIRIM PESAN & TYPING INDICATOR ---
-        async function sendUserMessage(text) {
-            if (!state.isChatActive || !state.currentRoomId || !state.userId) return;
-
-            const trimmed = text.trim();
-            if (!trimmed) return;
-
-            if (trimmed.toLowerCase() === '/stop') {
-                dom.messageInput.value = '';
-                await endCurrentRoom();
-                return;
-            }
-            if (trimmed.toLowerCase() === '/next') {
-                dom.messageInput.value = '';
-                await endCurrentRoom();
-                startSearching();
-                return;
-            }
-
-            const roomId = state.currentRoomId;
-            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
-
-            dom.messageInput.value = '';
-            dom.icebreakersBar.classList.add('hidden');
-            clearReplyState();
-            sendTypingState(false);
-
-            try {
-                const messagesListRef = ref(rtdb, `anon_chat/messages/${roomId}`);
-                const newMsgRef = push(messagesListRef);
-                await set(newMsgRef, {
-                    type: 'text',
-                    senderId: state.userId,
-                    text: trimmed,
-                    replyTo: replyPayload,
-                    read: false,
-                    clientTime: Date.now()
-                });
-            } catch (err) {
-                console.error('Gagal mengirim pesan:', err);
-                showFirebaseDiagnostic(err);
-            }
-        }
-
+        // --- TYPING INDICATOR ---
         function handleInputTyping() {
-            if (!state.isChatActive || !state.currentRoomId || !state.userId) return;
-
+            if (!state.activeChatId || !state.currentUser) return;
             if (!state.isTypingSent) {
                 sendTypingState(true);
             }
-
             clearTimeout(state.typingTimeout);
             state.typingTimeout = setTimeout(() => {
                 sendTypingState(false);
@@ -1135,95 +1516,12 @@
         }
 
         function sendTypingState(isTyping) {
-            if (!state.currentRoomId || !state.userId) return;
+            if (!state.activeChatId || !state.currentUser) return;
             state.isTypingSent = isTyping;
-            const myTypingRef = ref(rtdb, `anon_chat/rooms/${state.currentRoomId}/typing/${state.userId}`);
-            set(myTypingRef, isTyping).catch(() => {});
+            set(ref(rtdb, `tg_app/typing/${state.activeChatId}/${state.currentUser.username}`), isTyping).catch(() => {});
         }
 
-        // --- HAPUS PERMANEN DATA OBROLAN & AKHIRI SESI ---
-        async function purgeRoomData(roomId) {
-            if (!roomId) return;
-            try {
-                await remove(ref(rtdb, `anon_chat/messages/${roomId}`));
-            } catch (e) {}
-            try {
-                await remove(ref(rtdb, `anon_chat/rooms/${roomId}`));
-            } catch (e) {}
-        }
-
-        async function endCurrentRoom() {
-            const roomId = state.currentRoomId;
-            if (!roomId) {
-                handleChatEndedUI('Obrolan telah berakhir.');
-                return;
-            }
-
-            const roomStatusRef = ref(rtdb, `anon_chat/rooms/${roomId}/status`);
-            const roomEndedByRef = ref(rtdb, `anon_chat/rooms/${roomId}/endedBy`);
-            const messagesRef = ref(rtdb, `anon_chat/messages/${roomId}`);
-            const roomRootRef = ref(rtdb, `anon_chat/rooms/${roomId}`);
-
-            onDisconnect(roomStatusRef).cancel().catch(() => {});
-            onDisconnect(roomEndedByRef).cancel().catch(() => {});
-            onDisconnect(messagesRef).cancel().catch(() => {});
-            onDisconnect(roomRootRef).cancel().catch(() => {});
-
-            handleChatEndedUI('Kamu mengakhiri obrolan. Seluruh data chat telah dihapus.');
-
-            try {
-                await update(roomRootRef, {
-                    status: 'ended',
-                    endedBy: state.userId
-                });
-            } catch (err) {}
-
-            // Beri jeda singkat agar partner menerima sinyal ended, lalu hapus permanen seluruh pesan & room
-            setTimeout(() => {
-                purgeRoomData(roomId);
-            }, 600);
-        }
-
-        function handleChatEndedUI(reasonText) {
-            if (!state.isChatActive) return;
-            state.isChatActive = false;
-            clearTimeout(state.typingTimeout);
-            state.isTypingSent = false;
-            clearReplyState();
-            closeViewOnceModal();
-
-            setPartnerStatus('offline');
-            dom.onlineDot.classList.add('hidden');
-            dom.stopChatBtn.classList.add('hidden');
-            dom.stopChatBtn.classList.remove('flex');
-            dom.icebreakersBar.classList.add('hidden');
-
-            appendSystemMessage(reasonText);
-
-            dom.chatInputForm.classList.add('hidden');
-            dom.chatEndedBanner.classList.remove('hidden');
-            scrollToBottom();
-        }
-
-        // --- RENDER UI GELEMBUNG CHAT, REPLY & STATUS ---
-        function setPartnerStatus(status) {
-            if (status === 'online') {
-                dom.headerSubtitle.innerHTML = `<span class="text-tg-online font-medium">online</span>`;
-            } else if (status === 'typing') {
-                dom.headerSubtitle.innerHTML = `
-                    <span class="text-tg-accent font-medium inline-flex items-center gap-1">
-                        sedang mengetik
-                        <span class="inline-flex gap-0.5 ml-0.5">
-                            <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
-                            <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
-                            <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
-                        </span>
-                    </span>`;
-            } else {
-                dom.headerSubtitle.innerHTML = `<span class="text-gray-400 dark:text-[#708499]">terputus</span>`;
-            }
-        }
-
+        // --- RENDER BUBBLE CHAT ---
         function appendSystemMessage(text) {
             const wrapper = document.createElement('div');
             wrapper.className = 'flex justify-center my-2 msg-animate';
@@ -1236,20 +1534,26 @@
             scrollToBottom();
         }
 
-        function appendChatBubble(msgData, isMine) {
+        function appendChatBubble(msgData, isMine, isGroup) {
             const wrapper = document.createElement('div');
             wrapper.className = `group flex items-end gap-1.5 ${isMine ? 'justify-end' : 'justify-start'} msg-animate`;
 
-            const dateObj = msgData.clientTime ? new Date(msgData.clientTime) : new Date();
-            const timeStr = `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
-
+            const timeStr = formatTime(msgData.clientTime || Date.now());
             const bubbleClasses = isMine
                 ? 'bg-tg-lightBubbleSent dark:bg-tg-darkBubbleSent text-gray-900 dark:text-white rounded-2xl rounded-br-xs'
                 : 'bg-tg-lightBubbleRecv dark:bg-tg-darkBubbleRecv text-gray-900 dark:text-white rounded-2xl rounded-bl-xs';
 
+            const senderHeaderHTML =
+                !isMine && isGroup
+                    ? `<div class="text-[11px] font-semibold text-tg-accent mb-0.5">${escapeHTML(msgData.senderName || msgData.senderUsername)}</div>`
+                    : '';
+
             const checkIconHTML = isMine
                 ? `<span id="check-${msgData.id}" data-read="${msgData.read ? 'true' : 'false'}" class="inline-flex items-center ml-1 ${msgData.read ? 'text-[#4fae4e] dark:text-[#5eb5f7]' : 'text-gray-400 dark:text-[#7fa6c9] opacity-75'}">
-                        ${getDoubleCheckSVG(Boolean(msgData.read))}
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="18 6 7 17 2 12"></polyline>
+                            <polyline points="22 10 11 21 8.5 18.5"></polyline>
+                        </svg>
                    </span>`
                 : '';
 
@@ -1274,8 +1578,7 @@
             let messageBodyHTML = '';
 
             if (isViewOncePhoto) {
-                const isAlreadyOpened = Boolean(msgData.opened);
-                if (isAlreadyOpened) {
+                if (msgData.opened) {
                     messageBodyHTML = `
                         <button type="button" id="view-once-btn-${msgData.id}" data-opened="true" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-gray-500 dark:text-gray-400 cursor-default select-none">
                             <span class="w-6 h-6 rounded-full border border-dashed border-gray-400 flex items-center justify-center shrink-0">
@@ -1307,6 +1610,7 @@
 
             const bubbleHTML = `
                 <div class="max-w-[78%] sm:max-w-[65%] px-3.5 py-2 shadow-xs ${bubbleClasses} break-words relative cursor-pointer select-text">
+                    ${senderHeaderHTML}
                     ${replyQuoteHTML}
                     ${messageBodyHTML}
                     <div class="flex items-center justify-end gap-0.5 mt-1 -mb-0.5 select-none">
@@ -1331,91 +1635,102 @@
             }
 
             const triggerReply = () => {
-                if (!state.isChatActive) return;
                 setReplyState({
                     id: msgData.id,
-                    senderName: isMine ? 'Kamu' : 'Anonymous Partner',
+                    senderName: isMine ? 'Anda' : (msgData.senderName || msgData.senderUsername),
                     text: isViewOncePhoto ? `Foto timer ${photoTimer} detik` : msgData.text
                 });
-            };
+        // --- SETUP EMOJI PICKER ---
+        function setupEmojiPicker() {
+            const emojis = [
+                '😀', '😂', '🤣', '😊', '😍', '🥰', '😘', '😎',
+                '🤩', '🥳', '😇', '🙂', '😉', '😌', '😋', '😜',
+                '🤔', '🤨', '😐', '🙄', '😴', '🤤', '😔', '😢',
+                '😭', '😤', '😡', '🤯', '😱', '😳', '🥺', '🤝',
+                '👍', '👎', '👏', '🙌', '🙏', '💪', '✌️', '👌',
+                '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '💔',
+                '🔥', '✨', '🎉', '🎊', '💯', '✅', '❌', '⭐'
+            ];
 
-            wrapper.querySelector('.reply-action-btn').addEventListener('click', triggerReply);
-            wrapper.querySelector('div[class*="max-w-"]').addEventListener('dblclick', triggerReply);
-
-            dom.messagesContainer.appendChild(wrapper);
-            scrollToBottom();
-        }
-
-        function setReplyState(replyObj) {
-            state.replyingTo = replyObj;
-            dom.replyPreviewSender.textContent = `Membalas ${replyObj.senderName}`;
-            dom.replyPreviewText.textContent = replyObj.text;
-            dom.replyPreviewBar.classList.remove('hidden');
-            dom.messageInput.focus();
-        }
-
-        function clearReplyState() {
-            state.replyingTo = null;
-            dom.replyPreviewBar.classList.add('hidden');
-        }
-
-        function getDoubleCheckSVG(isRead) {
-            return `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="18 6 7 17 2 12"></polyline>
-                <polyline points="22 10 11 21 8.5 18.5"></polyline>
-            </svg>`;
-        }
-
-        // --- CLEANUP LISTENERS RTDB ---
-        function cleanupRoomListeners() {
-            state.activeUnsubscribers.forEach((unsub) => {
-                try {
-                    if (typeof unsub === 'function') {
-                        unsub();
-                    }
-                } catch (e) {}
+            dom.emojiGrid.innerHTML = '';
+            emojis.forEach((emoji) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = emoji;
+                btn.className = 'w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors select-none';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const input = dom.messageInput;
+                    const start = input.selectionStart ?? input.value.length;
+                    const end = input.selectionEnd ?? input.value.length;
+                    input.value = input.value.slice(0, start) + emoji + input.value.slice(end);
+                    input.focus();
+                    const newPos = start + emoji.length;
+                    input.setSelectionRange(newPos, newPos);
+                    handleInputTyping();
+                });
+                dom.emojiGrid.appendChild(btn);
             });
-            state.activeUnsubscribers = [];
         }
 
         // --- SETUP EVENT LISTENERS ---
         function setupEventListeners() {
-            dom.themeToggleBtn.addEventListener('click', () => {
-                dom.html.classList.toggle('dark');
+            // Auth Listeners
+            dom.tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
+            dom.tabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
+            dom.authForm.addEventListener('submit', handleAuthSubmit);
+            dom.authThemeBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
+
+            // Sidebar & Navigation Listeners
+            dom.themeToggleBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
+            dom.logoutBtn.addEventListener('click', logoutUser);
+
+            dom.usernameSearchInput.addEventListener('input', handleUsernameSearch);
+            dom.clearSearchBtn.addEventListener('click', () => {
+                dom.usernameSearchInput.value = '';
+                handleUsernameSearch();
             });
 
-            dom.tagBtns.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const tag = btn.dataset.tag;
-                    if (state.selectedTag === tag) {
-                        state.selectedTag = null;
-                        btn.classList.remove('border-tg-accent', 'bg-tg-accent/15', 'text-tg-accent', 'dark:text-white');
-                        dom.selectedTagLabel.textContent = 'Acak (Semua)';
-                    } else {
-                        dom.tagBtns.forEach((b) => b.classList.remove('border-tg-accent', 'bg-tg-accent/15', 'text-tg-accent', 'dark:text-white'));
-                        state.selectedTag = tag;
-                        btn.classList.add('border-tg-accent', 'bg-tg-accent/15', 'text-tg-accent', 'dark:text-white');
-                        dom.selectedTagLabel.textContent = `#${tag}`;
-                    }
-                });
+            // Mobile Back to Sidebar
+            dom.mobileBackBtn.addEventListener('click', () => {
+                cleanupActiveRoomListeners();
+                state.activeChatId = null;
+                state.activeChatMeta = null;
+                dom.chatMainPanel.classList.add('hidden');
+                dom.chatMainPanel.classList.remove('flex');
+                dom.sidebarPanel.classList.remove('hidden');
+                renderChatHistoryList();
             });
 
-            dom.startSearchBtn.addEventListener('click', startSearching);
-            dom.cancelSearchBtn.addEventListener('click', cancelSearching);
+            // Create Group Modal Listeners
+            dom.openCreateGroupBtn.addEventListener('click', openCreateGroupModal);
+            dom.quickGroupLink.addEventListener('click', openCreateGroupModal);
+            dom.closeGroupModalBtn.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
+            dom.cancelGroupBtn.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
+            dom.groupMemberFilter.addEventListener('input', renderGroupUsersChecklist);
+            dom.submitCreateGroupBtn.addEventListener('click', submitCreateGroup);
+            dom.closeMembersModalBtn.addEventListener('click', () => dom.groupMembersModal.classList.add('hidden'));
 
+            // Chat Input & Reply Listeners
             dom.chatInputForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const text = dom.messageInput.value.trim();
-                if (!text || !state.isChatActive) return;
-                sendUserMessage(text);
+                sendTextMessage(dom.messageInput.value);
             });
-
             dom.messageInput.addEventListener('input', handleInputTyping);
+            dom.cancelReplyBtn.addEventListener('click', clearReplyState);
 
+            // Photo Timer Listeners
             dom.attachPhotoBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (!state.isChatActive) return;
+                dom.emojiPickerPopover.classList.add('hidden');
                 dom.photoTimerPopover.classList.toggle('hidden');
+            });
+
+            // Emoji Picker Toggle
+            dom.emojiPickerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dom.photoTimerPopover.classList.add('hidden');
+                dom.emojiPickerPopover.classList.toggle('hidden');
             });
 
             dom.timerOptionBtns.forEach((btn) => {
@@ -1437,7 +1752,6 @@
 
             dom.choosePhotoFileBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (!state.isChatActive) return;
                 dom.photoTimerPopover.classList.add('hidden');
                 dom.photoFileInput.click();
             });
@@ -1446,96 +1760,19 @@
                 if (!dom.photoTimerPopover.contains(e.target) && !dom.attachPhotoBtn.contains(e.target)) {
                     dom.photoTimerPopover.classList.add('hidden');
                 }
+                if (!dom.emojiPickerPopover.contains(e.target) && !dom.emojiPickerBtn.contains(e.target)) {
+                    dom.emojiPickerPopover.classList.add('hidden');
+                }
             });
 
             dom.photoFileInput.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
                 e.target.value = '';
-                if (!file || !state.isChatActive) return;
-                await sendViewOncePhoto(file);
+                if (!file) return;
+                await sendTimedPhoto(file);
             });
 
             dom.closeViewOnceBtn.addEventListener('click', closeViewOnceModal);
-
-            dom.icebreakerBtns.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    if (!state.isChatActive) return;
-                    sendUserMessage(btn.textContent);
-                });
-            });
-
-            dom.cancelReplyBtn.addEventListener('click', clearReplyState);
-
-            dom.stopChatBtn.addEventListener('click', () => {
-                if (state.isChatActive) {
-                    dom.confirmModal.classList.remove('hidden');
-                }
-            });
-
-            dom.modalCancelBtn.addEventListener('click', () => {
-                dom.confirmModal.classList.add('hidden');
-            });
-
-            dom.modalConfirmEndBtn.addEventListener('click', async () => {
-                dom.confirmModal.classList.add('hidden');
-                await endCurrentRoom();
-            });
-
-            dom.backToLobbyBtn.addEventListener('click', () => {
-                cleanupRoomListeners();
-                switchView('lobby');
-            });
-
-            dom.findNewPartnerBtn.addEventListener('click', startSearching);
-        }
-
-        function switchView(viewName) {
-            state.currentView = viewName;
-            dom.lobbyView.classList.add('hidden');
-            dom.searchingView.classList.add('hidden');
-            dom.chatView.classList.add('hidden');
-
-            if (viewName === 'lobby') {
-                dom.lobbyView.classList.remove('hidden');
-                dom.headerTitle.textContent = 'Anonymous Chat ID';
-                dom.onlineDot.classList.add('hidden');
-                dom.partnerTagBadge.classList.add('hidden');
-                dom.stopChatBtn.classList.add('hidden');
-                dom.stopChatBtn.classList.remove('flex');
-                updateHeaderSubtitleOnline();
-            } else if (viewName === 'searching') {
-                dom.searchingView.classList.remove('hidden');
-                dom.searchingView.classList.add('flex');
-                dom.headerTitle.textContent = 'Mencari Partner...';
-                dom.onlineDot.classList.add('hidden');
-                dom.partnerTagBadge.classList.add('hidden');
-                dom.stopChatBtn.classList.add('hidden');
-                dom.headerSubtitle.innerHTML = `<span class="text-tg-accent">Memindai antrean real-time...</span>`;
-                dom.searchingTagInfo.textContent = state.selectedTag
-                    ? `Menunggu partner dengan minat #${state.selectedTag}...`
-                    : 'Menunggu pengguna lain yang sedang mencari obrolan...';
-            } else if (viewName === 'chat') {
-                dom.chatView.classList.remove('hidden');
-                dom.chatView.classList.add('flex');
-            }
-        }
-
-        function scrollToBottom() {
-            dom.messagesContainer.scrollTop = dom.messagesContainer.scrollHeight;
-        }
-
-        function escapeHTML(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        function updateHeaderSubtitleOnline() {
-            const dotClass = state.isServerConnected ? 'bg-tg-online' : 'bg-amber-400';
-            dom.headerSubtitle.innerHTML = `
-                <span class="w-2 h-2 rounded-full ${dotClass} inline-block"></span>
-                <span>${state.onlineCount.toLocaleString('id-ID')} pengguna online</span>
-            `;
         }
 
         init();
