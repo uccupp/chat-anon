@@ -1640,6 +1640,49 @@
                     senderName: isMine ? 'Anda' : (msgData.senderName || msgData.senderUsername),
                     text: isViewOncePhoto ? `Foto timer ${photoTimer} detik` : msgData.text
                 });
+            };
+
+            wrapper.querySelector('.reply-action-btn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                triggerReply();
+            });
+            wrapper.querySelector('div')?.addEventListener('dblclick', triggerReply);
+
+            dom.messagesContainer.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function setReplyState(replyObj) {
+            state.replyingTo = replyObj;
+            dom.replyPreviewSender.textContent = `Membalas ${replyObj.senderName}`;
+            dom.replyPreviewText.textContent = replyObj.text;
+            dom.replyPreviewBar.classList.remove('hidden');
+            dom.messageInput.focus();
+        }
+
+        function clearReplyState() {
+            state.replyingTo = null;
+            dom.replyPreviewBar.classList.add('hidden');
+            dom.replyPreviewSender.textContent = '';
+            dom.replyPreviewText.textContent = '';
+        }
+
+        function scrollToBottom() {
+            dom.messagesContainer.scrollTop = dom.messagesContainer.scrollHeight;
+        }
+
+        function cleanupActiveRoomListeners() {
+            if (state.activeChatId && state.currentUser) {
+                set(ref(rtdb, `tg_app/typing/${state.activeChatId}/${state.currentUser.username}`), false).catch(() => {});
+            }
+            clearTimeout(state.typingTimeout);
+            state.isTypingSent = false;
+            state.activeRoomUnsubscribers.forEach((unsub) => {
+                try { unsub(); } catch (e) {}
+            });
+            state.activeRoomUnsubscribers = [];
+        }
+
         // --- SETUP EMOJI PICKER ---
         function setupEmojiPicker() {
             const emojis = [
