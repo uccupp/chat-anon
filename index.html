@@ -368,8 +368,14 @@
                         <button type="button" id="peer-profile-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-tg-accent transition-colors">
                             Profil
                         </button>
+                        <button type="button" id="delete-private-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-xs font-semibold text-red-500 transition-colors">
+                            Hapus Chat
+                        </button>
                         <button type="button" id="group-info-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-tg-accent transition-colors">
                             Anggota
+                        </button>
+                        <button type="button" id="anon-clear-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover hover:text-red-500 text-xs font-semibold text-gray-700 dark:text-gray-200 transition-colors">
+                            Hapus Chat
                         </button>
                         <button type="button" id="anon-next-btn" class="hidden px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-xs font-semibold text-tg-accent transition-colors">
                             Next
@@ -379,6 +385,22 @@
                         </button>
                     </div>
                 </header>
+
+                <!-- Banner Konfirmasi Hapus Chat (Tanpa alert/confirm) -->
+                <div id="delete-chat-confirm-banner" class="hidden px-4 py-2.5 bg-red-500/10 border-b border-red-500/25 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
+                    <span id="delete-chat-confirm-msg" class="text-xs font-medium text-red-500">Hapus riwayat chat ini?</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="cancel-delete-chat-btn" class="px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10">
+                            Batal
+                        </button>
+                        <button type="button" id="confirm-delete-for-me-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-500">
+                            Hapus di Saya
+                        </button>
+                        <button type="button" id="confirm-delete-for-all-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white">
+                            Hapus Semua
+                        </button>
+                    </div>
+                </div>
 
                 <!-- Messages Container -->
                 <div id="messages-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-2.5 flex flex-col"></div>
@@ -793,9 +815,16 @@
             roomTypeBadge: document.getElementById('room-type-badge'),
             roomSubtitle: document.getElementById('room-subtitle'),
             peerProfileBtn: document.getElementById('peer-profile-btn'),
+            deletePrivateChatBtn: document.getElementById('delete-private-chat-btn'),
             groupInfoBtn: document.getElementById('group-info-btn'),
+            anonClearChatBtn: document.getElementById('anon-clear-chat-btn'),
             anonNextBtn: document.getElementById('anon-next-btn'),
             anonStopBtn: document.getElementById('anon-stop-btn'),
+            deleteChatConfirmBanner: document.getElementById('delete-chat-confirm-banner'),
+            deleteChatConfirmMsg: document.getElementById('delete-chat-confirm-msg'),
+            cancelDeleteChatBtn: document.getElementById('cancel-delete-chat-btn'),
+            confirmDeleteForMeBtn: document.getElementById('confirm-delete-for-me-btn'),
+            confirmDeleteForAllBtn: document.getElementById('confirm-delete-for-all-btn'),
             messagesContainer: document.getElementById('messages-container'),
             // Reply & Input
             replyPreviewBar: document.getElementById('reply-preview-bar'),
@@ -1367,7 +1396,7 @@
 
                 const row = document.createElement('button');
                 row.type = 'button';
-                row.className = `w-full p-2.5 rounded-2xl flex items-center gap-3 transition-colors text-left ${
+                row.className = `group w-full p-2.5 rounded-2xl flex items-center gap-3 transition-colors text-left ${
                     isActive
                         ? 'bg-tg-accent text-white shadow-xs'
                         : 'hover:bg-gray-100 dark:hover:bg-tg-darkHover text-gray-900 dark:text-white'
@@ -1398,10 +1427,32 @@
                         </div>
                         <div class="flex items-center justify-between gap-2">
                             <p class="text-xs truncate ${isActive ? 'text-white/90' : 'text-gray-500 dark:text-[#708499]'}">${escapeHTML(item.lastMessage || '')}</p>
-                            ${unread > 0 && !isActive ? `<span class="px-1.5 min-w-[20px] h-5 rounded-full bg-tg-accent text-white text-[10px] font-bold flex items-center justify-center shrink-0">${unread}</span>` : ''}
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${unread > 0 && !isActive ? `<span class="px-1.5 min-w-[20px] h-5 rounded-full bg-tg-accent text-white text-[10px] font-bold flex items-center justify-center">${unread}</span>` : ''}
+                                ${!isGroup ? `<span role="button" title="Hapus chat" class="delete-history-item-btn opacity-0 group-hover:opacity-100 p-1 rounded-lg ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-red-500/15 text-gray-400 hover:text-red-500'} transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </span>` : ''}
+                            </div>
                         </div>
                     </div>
                 `;
+
+                const quickDelBtn = row.querySelector('.delete-history-item-btn');
+                if (quickDelBtn) {
+                    quickDelBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openChatRoom({
+                            chatId: item.chatId,
+                            type: item.type,
+                            title: displayTitle,
+                            peerUsername: item.peerUsername || null
+                        }).then(() => {
+                            promptDeleteCurrentChat();
+                        });
+                    });
+                }
 
                 row.addEventListener('click', () => {
                     openChatRoom({
@@ -1754,6 +1805,7 @@
         async function openChatRoom(chatMeta) {
             cleanupActiveRoomListeners();
             clearReplyState();
+            dom.deleteChatConfirmBanner.classList.add('hidden');
 
             state.activeChatId = chatMeta.chatId;
             state.activeChatMeta = chatMeta;
@@ -1785,8 +1837,10 @@
             const isGroup = chatMeta.type === 'group';
             const isAnonymous = chatMeta.type === 'anonymous';
 
+            dom.anonClearChatBtn.classList.toggle('hidden', !isAnonymous);
             dom.anonNextBtn.classList.toggle('hidden', !isAnonymous);
             dom.anonStopBtn.classList.toggle('hidden', !isAnonymous);
+            dom.deletePrivateChatBtn.classList.toggle('hidden', isGroup || isAnonymous);
 
             if (isAnonymous) {
                 dom.roomTypeBadge.textContent = 'ANONIM';
@@ -1823,6 +1877,69 @@
             subscribeRoomTyping(chatMeta.chatId);
         }
 
+        // --- HAPUS CHAT TEMAN (PRIVATE) ATAU ANONYMOUS ---
+        function promptDeleteCurrentChat() {
+            const meta = state.activeChatMeta;
+            if (!meta) return;
+
+            if (meta.type === 'anonymous') {
+                dom.deleteChatConfirmMsg.textContent = 'Bersihkan seluruh isi chat anonymous ini sekarang?';
+                dom.confirmDeleteForMeBtn.classList.add('hidden');
+                dom.confirmDeleteForAllBtn.textContent = 'Bersihkan Chat';
+                dom.deleteChatConfirmBanner.classList.remove('hidden');
+            } else if (meta.type === 'private') {
+                dom.deleteChatConfirmMsg.textContent = `Hapus obrolan dengan ${meta.title}?`;
+                dom.confirmDeleteForMeBtn.classList.remove('hidden');
+                dom.confirmDeleteForAllBtn.textContent = 'Hapus untuk Semua';
+                dom.deleteChatConfirmBanner.classList.remove('hidden');
+            }
+        }
+
+        async function executeDeleteCurrentChat(deleteForEveryone = false) {
+            const meta = state.activeChatMeta;
+            const chatId = state.activeChatId;
+            const me = state.currentUser;
+            if (!meta || !chatId || !me) return;
+
+            dom.deleteChatConfirmBanner.classList.add('hidden');
+
+            try {
+                if (meta.type === 'anonymous') {
+                    // Hapus seluruh pesan di sesi anonymous saat ini dan bersihkan layar
+                    await remove(ref(rtdb, `tg_app/messages/${chatId}`));
+                    state.renderedMessageIds.clear();
+                    dom.messagesContainer.innerHTML = '';
+                    appendSystemMessage('Isi obrolan anonim telah dihapus.');
+                    return;
+                }
+
+                if (meta.type === 'private') {
+                    const updates = {};
+                    updates[`tg_app/user_chats/${me.username}/${chatId}`] = null;
+
+                    if (deleteForEveryone && meta.peerUsername) {
+                        updates[`tg_app/user_chats/${meta.peerUsername}/${chatId}`] = null;
+                        updates[`tg_app/messages/${chatId}`] = null;
+                        updates[`tg_app/typing/${chatId}`] = null;
+                        updates[`tg_app/chats/${chatId}`] = null;
+                    }
+
+                    await update(ref(rtdb), updates);
+
+                    cleanupActiveRoomListeners();
+                    state.activeChatId = null;
+                    state.activeChatMeta = null;
+                    dom.activeRoomContainer.classList.add('hidden');
+                    dom.activeRoomContainer.classList.remove('flex');
+                    dom.emptyChatPlaceholder.classList.remove('hidden');
+                    dom.sidebarPanel.classList.remove('hidden');
+                    renderChatHistoryList();
+                }
+            } catch (err) {
+                console.error('Gagal menghapus chat:', err);
+            }
+        }
+
         function updatePrivateHeaderStatus(peerUsername) {
             if (!peerUsername) return;
             const peer = state.allUsersMap[peerUsername];
@@ -1845,7 +1962,13 @@
             const unsubMsgs = onValue(msgsRef, (snap) => {
                 if (state.activeChatId !== chatId) return;
                 const val = snap.val();
-                if (!val) return;
+                if (!val) {
+                    if (state.renderedMessageIds.size > 0) {
+                        state.renderedMessageIds.clear();
+                        dom.messagesContainer.innerHTML = '';
+                    }
+                    return;
+                }
 
                 const entries = Object.entries(val)
                     .map(([id, data]) => ({ id, ...data }))
@@ -2650,8 +2773,15 @@
                 }
             });
             dom.sidebarStopAnonBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(false));
+            dom.anonClearChatBtn.addEventListener('click', promptDeleteCurrentChat);
             dom.anonNextBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(true));
             dom.anonStopBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(false));
+
+            // Delete Private / Anonymous Chat Listeners
+            dom.deletePrivateChatBtn.addEventListener('click', promptDeleteCurrentChat);
+            dom.cancelDeleteChatBtn.addEventListener('click', () => dom.deleteChatConfirmBanner.classList.add('hidden'));
+            dom.confirmDeleteForMeBtn.addEventListener('click', () => executeDeleteCurrentChat(false));
+            dom.confirmDeleteForAllBtn.addEventListener('click', () => executeDeleteCurrentChat(true));
 
             // Edit Profile & Peer Profile Modal Listeners
             dom.openProfileModalBtn.addEventListener('click', openEditProfileModal);
