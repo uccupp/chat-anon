@@ -313,17 +313,36 @@
             </div>
 
             <!-- Input Area ala Telegram -->
-            <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20">
-                <!-- Input File Tersembunyi untuk Foto Sekali Lihat -->
+            <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20 relative">
+                <!-- Input File Tersembunyi untuk Foto Timer -->
                 <input type="file" id="photo-file-input" accept="image/*" class="hidden">
 
-                <!-- Tombol Kirim Foto Sekali Lihat -->
-                <button type="button" id="attach-photo-btn" title="Kirim Foto Sekali Lihat" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0 relative">
+                <!-- Popover Pilihan Timer Foto (2, 3, 5, 10 Detik) ala Telegram -->
+                <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-2.5 z-30 w-56 animate-[msgPop_0.15s_ease-out]">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] px-2 pb-1.5">
+                        Timer Hapus Otomatis
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 mb-2">
+                        <button type="button" data-seconds="2" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors">2d</button>
+                        <button type="button" data-seconds="3" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">3d</button>
+                        <button type="button" data-seconds="5" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">5d</button>
+                        <button type="button" data-seconds="10" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">10d</button>
+                    </div>
+                    <button type="button" id="choose-photo-file-btn" class="w-full py-2 px-3 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>Pilih Foto (<span id="selected-timer-label">2</span> detik)</span>
+                    </button>
+                </div>
+
+                <!-- Tombol Kirim Foto dengan Timer -->
+                <button type="button" id="attach-photo-btn" title="Kirim Foto Ber-timer (2, 3, 5, 10 detik)" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0 relative">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center shadow-xs">1</span>
+                    <span id="photo-timer-badge" class="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center shadow-xs">2d</span>
                 </button>
 
                 <!-- Kolom Teks Pesan -->
@@ -343,22 +362,25 @@
         <!-- ==================== VIEW-ONCE PHOTO VIEWER MODAL ==================== -->
         <div id="view-once-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 select-none">
             <div class="w-full max-w-2xl flex items-center justify-between text-white py-2">
-                <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center">1</span>
+                <div class="flex items-center gap-2.5">
+                    <span id="view-once-countdown-badge" class="w-8 h-8 rounded-full border-2 border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center">2</span>
                     <div>
-                        <p class="text-sm font-semibold">Foto Sekali Lihat</p>
-                        <p class="text-[11px] text-gray-400">Foto akan dihapus permanen setelah ditutup</p>
+                        <p class="text-sm font-semibold">Foto Ber-timer (<span id="view-once-duration-text">2</span> detik)</p>
+                        <p class="text-[11px] text-gray-400">Otomatis tertutup dan terhapus dalam <span id="view-once-remaining-text">2</span> detik</p>
                     </div>
                 </div>
                 <button type="button" id="close-view-once-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
-                    Tutup Foto
+                    Tutup Sekarang
                 </button>
             </div>
+            <div class="w-full max-w-2xl h-1 bg-white/15 rounded-full overflow-hidden">
+                <div id="view-once-progress-bar" class="h-full bg-tg-accent transition-all duration-100 ease-linear" style="width: 100%"></div>
+            </div>
             <div class="flex-1 flex items-center justify-center w-full max-w-3xl overflow-hidden my-3">
-                <img id="view-once-img" src="" alt="Foto Sekali Lihat" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl pointer-events-none">
+                <img id="view-once-img" src="" alt="Foto Ber-timer" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl pointer-events-none">
             </div>
             <div class="text-center text-xs text-gray-400 pb-2">
-                Demi privasi, foto ini hanya dapat dibuka satu kali.
+                Foto akan terhapus permanen setelah timer habis.
             </div>
         </div>
 
@@ -435,7 +457,9 @@
             activeUnsubscribers: [],
             typingTimeout: null,
             isTypingSent: false,
-            onlineCount: 1
+            onlineCount: 1,
+            selectedPhotoTimer: 2,
+            viewOnceCountdownInterval: null
         };
 
         // --- REFERENSI DOM ---
@@ -475,14 +499,23 @@
             replyPreviewSender: document.getElementById('reply-preview-sender'),
             replyPreviewText: document.getElementById('reply-preview-text'),
             cancelReplyBtn: document.getElementById('cancel-reply-btn'),
-            // Input & Foto Sekali Lihat
+            // Input & Foto Timer
             chatInputForm: document.getElementById('chat-input-form'),
             messageInput: document.getElementById('message-input'),
             photoFileInput: document.getElementById('photo-file-input'),
             attachPhotoBtn: document.getElementById('attach-photo-btn'),
+            photoTimerBadge: document.getElementById('photo-timer-badge'),
+            photoTimerPopover: document.getElementById('photo-timer-popover'),
+            timerOptionBtns: document.querySelectorAll('.timer-option-btn'),
+            choosePhotoFileBtn: document.getElementById('choose-photo-file-btn'),
+            selectedTimerLabel: document.getElementById('selected-timer-label'),
             // View Once Modal
             viewOnceModal: document.getElementById('view-once-modal'),
             viewOnceImg: document.getElementById('view-once-img'),
+            viewOnceCountdownBadge: document.getElementById('view-once-countdown-badge'),
+            viewOnceDurationText: document.getElementById('view-once-duration-text'),
+            viewOnceRemainingText: document.getElementById('view-once-remaining-text'),
+            viewOnceProgressBar: document.getElementById('view-once-progress-bar'),
             closeViewOnceBtn: document.getElementById('close-view-once-btn'),
             // Modal
             confirmModal: document.getElementById('confirm-modal'),
@@ -880,9 +913,9 @@
                             }
                         }
 
-                        // Sinkronkan status Foto Sekali Lihat yang sudah dibuka
+                        // Sinkronkan status Foto Ber-timer yang sudah dibuka/kedaluwarsa
                         if (isPhoto && msg.opened) {
-                            markViewOnceBubbleAsOpened(msgId, isMine);
+                            markViewOnceBubbleAsOpened(msgId, isMine, msg.timerSeconds || 2);
                         }
 
                         // Jika pesan dari partner dan belum ditandai dibaca, perbarui ke read: true
@@ -948,6 +981,7 @@
             if (!state.isChatActive || !state.currentRoomId || !state.userId || !file) return;
 
             const roomId = state.currentRoomId;
+            const timerSeconds = state.selectedPhotoTimer || 2;
             const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
             dom.icebreakersBar.classList.add('hidden');
             clearReplyState();
@@ -959,7 +993,8 @@
                 await set(newMsgRef, {
                     type: 'view_once_photo',
                     senderId: state.userId,
-                    text: 'Foto sekali lihat',
+                    text: `Foto timer ${timerSeconds} detik`,
+                    timerSeconds: timerSeconds,
                     imageData: compressedDataUrl,
                     opened: false,
                     replyTo: replyPayload,
@@ -967,18 +1002,27 @@
                     clientTime: Date.now()
                 });
             } catch (err) {
-                console.error('Gagal mengirim foto sekali lihat:', err);
+                console.error('Gagal mengirim foto ber-timer:', err);
                 appendSystemMessage('Gagal memproses atau mengirim foto.');
             }
         }
 
-        async function openViewOncePhoto(msgId, imageData) {
+        async function openViewOncePhoto(msgId, imageData, timerSeconds = 2) {
             if (!state.currentRoomId || !imageData) return;
 
             const roomId = state.currentRoomId;
+            const duration = [2, 3, 5, 10].includes(Number(timerSeconds)) ? Number(timerSeconds) : 2;
+
+            clearInterval(state.viewOnceCountdownInterval);
+
             dom.viewOnceImg.src = imageData;
+            dom.viewOnceDurationText.textContent = String(duration);
+            dom.viewOnceCountdownBadge.textContent = String(duration);
+            dom.viewOnceRemainingText.textContent = String(duration);
+            dom.viewOnceProgressBar.style.width = '100%';
             dom.viewOnceModal.classList.remove('hidden');
-            markViewOnceBubbleAsOpened(msgId, false);
+
+            markViewOnceBubbleAsOpened(msgId, false, duration);
 
             // Hapus data base64 gambar dari server segera setelah dibuka agar tidak tersimpan
             try {
@@ -989,14 +1033,35 @@
             } catch (err) {
                 console.warn('Gagal memperbarui status buka foto:', err);
             }
+
+            // Mulai hitung mundur otomatis sesuai durasi (2, 3, 5, atau 10 detik)
+            const totalMs = duration * 1000;
+            const startTime = Date.now();
+
+            state.viewOnceCountdownInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const remainingMs = Math.max(0, totalMs - elapsed);
+                const remainingSec = Math.ceil(remainingMs / 1000);
+                const progressPct = Math.max(0, (remainingMs / totalMs) * 100);
+
+                dom.viewOnceCountdownBadge.textContent = String(remainingSec);
+                dom.viewOnceRemainingText.textContent = String(remainingSec);
+                dom.viewOnceProgressBar.style.width = `${progressPct}%`;
+
+                if (remainingMs <= 0) {
+                    closeViewOnceModal();
+                }
+            }, 80);
         }
 
         function closeViewOnceModal() {
+            clearInterval(state.viewOnceCountdownInterval);
+            state.viewOnceCountdownInterval = null;
             dom.viewOnceModal.classList.add('hidden');
             dom.viewOnceImg.src = '';
         }
 
-        function markViewOnceBubbleAsOpened(msgId, isMine) {
+        function markViewOnceBubbleAsOpened(msgId, isMine, timerSeconds = 2) {
             const btn = document.getElementById(`view-once-btn-${msgId}`);
             if (!btn || btn.dataset.opened === 'true') return;
             btn.dataset.opened = 'true';
@@ -1008,7 +1073,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
                 </span>
-                <span class="text-xs italic font-medium">${isMine ? 'Foto telah dibuka partner' : 'Foto telah dibuka'}</span>
+                <span class="text-xs italic font-medium">${isMine ? `Foto (${timerSeconds}d) telah dibuka & terhapus` : 'Foto telah terhapus'}</span>
             `;
         }
 
@@ -1205,6 +1270,7 @@
             `;
 
             const isViewOncePhoto = msgData.type === 'view_once_photo';
+            const photoTimer = msgData.timerSeconds || 2;
             let messageBodyHTML = '';
 
             if (isViewOncePhoto) {
@@ -1217,21 +1283,21 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                                 </svg>
                             </span>
-                            <span class="text-xs italic font-medium">${isMine ? 'Foto telah dibuka partner' : 'Foto telah dibuka'}</span>
+                            <span class="text-xs italic font-medium">${isMine ? `Foto (${photoTimer}d) telah dibuka & terhapus` : 'Foto telah terhapus'}</span>
                         </button>
                     `;
                 } else if (isMine) {
                     messageBodyHTML = `
                         <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/10 dark:bg-black/25 text-gray-800 dark:text-gray-100 cursor-default select-none">
-                            <span class="w-6 h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                            <span class="text-xs font-semibold">Foto sekali lihat terkirim</span>
+                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
+                            <span class="text-xs font-semibold">Foto timer ${photoTimer} detik terkirim</span>
                         </button>
                     `;
                 } else {
                     messageBodyHTML = `
                         <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent dark:text-white transition-colors select-none">
-                            <span class="w-6 h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                            <span class="text-xs font-semibold">Lihat Foto (1x)</span>
+                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
+                            <span class="text-xs font-semibold">Lihat Foto (${photoTimer} detik)</span>
                         </button>
                     `;
                 }
@@ -1258,7 +1324,7 @@
                     viewBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         if (viewBtn.dataset.opened !== 'true') {
-                            openViewOncePhoto(msgData.id, msgData.imageData);
+                            openViewOncePhoto(msgData.id, msgData.imageData, photoTimer);
                         }
                     });
                 }
@@ -1269,7 +1335,7 @@
                 setReplyState({
                     id: msgData.id,
                     senderName: isMine ? 'Kamu' : 'Anonymous Partner',
-                    text: isViewOncePhoto ? 'Foto sekali lihat' : msgData.text
+                    text: isViewOncePhoto ? `Foto timer ${photoTimer} detik` : msgData.text
                 });
             };
 
@@ -1346,9 +1412,40 @@
 
             dom.messageInput.addEventListener('input', handleInputTyping);
 
-            dom.attachPhotoBtn.addEventListener('click', () => {
+            dom.attachPhotoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 if (!state.isChatActive) return;
+                dom.photoTimerPopover.classList.toggle('hidden');
+            });
+
+            dom.timerOptionBtns.forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const seconds = Number(btn.dataset.seconds);
+                    state.selectedPhotoTimer = seconds;
+                    dom.photoTimerBadge.textContent = `${seconds}d`;
+                    dom.selectedTimerLabel.textContent = String(seconds);
+
+                    dom.timerOptionBtns.forEach((b) => {
+                        b.classList.remove('border-tg-accent', 'bg-tg-accent', 'text-white');
+                        b.classList.add('border-gray-200', 'dark:border-gray-700', 'text-gray-700', 'dark:text-gray-300');
+                    });
+                    btn.classList.remove('border-gray-200', 'dark:border-gray-700', 'text-gray-700', 'dark:text-gray-300');
+                    btn.classList.add('border-tg-accent', 'bg-tg-accent', 'text-white');
+                });
+            });
+
+            dom.choosePhotoFileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!state.isChatActive) return;
+                dom.photoTimerPopover.classList.add('hidden');
                 dom.photoFileInput.click();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!dom.photoTimerPopover.contains(e.target) && !dom.attachPhotoBtn.contains(e.target)) {
+                    dom.photoTimerPopover.classList.add('hidden');
+                }
             });
 
             dom.photoFileInput.addEventListener('change', async (e) => {
