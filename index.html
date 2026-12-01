@@ -470,6 +470,25 @@
                 </button>
             </div>
 
+            <!-- Foto Grup Saat Buat Baru -->
+            <div class="flex items-center gap-3.5 mb-4">
+                <div id="create-group-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0 shadow-md border-2 border-tg-accent/30">
+                    GR
+                </div>
+                <input type="file" id="create-group-photo-input" accept="image/*" class="hidden">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="select-create-group-photo-btn" class="px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-xs font-semibold transition-colors">
+                            Pasang Foto Grup
+                        </button>
+                        <button type="button" id="remove-create-group-photo-btn" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
+                            Hapus
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-gray-400">Opsional. Ikon grup akan ditampilkan di daftar obrolan.</p>
+                </div>
+            </div>
+
             <div class="space-y-3.5">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Grup</label>
@@ -522,10 +541,10 @@
                 </div>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-3.5">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Tampilan</label>
-                    <input type="text" id="profile-displayname-input" placeholder="Nama lengkap atau panggilan" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
+                    <input type="text" id="profile-displayname-input" placeholder="Nama tampilan kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
                 </div>
 
                 <div>
@@ -537,7 +556,7 @@
                 </div>
             </div>
 
-            <div id="profile-modal-status" class="hidden mt-3 text-xs font-medium text-tg-online"></div>
+            <div id="profile-modal-status" class="hidden mt-3 text-xs font-medium"></div>
 
             <div class="mt-5 pt-3 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2">
                 <button type="button" id="cancel-profile-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover">Batal</button>
@@ -549,37 +568,83 @@
     <!-- ==================== MODAL LIHAT PROFIL LAWAN BICARA ==================== -->
     <div id="view-peer-profile-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] text-center">
-            <div class="flex justify-end">
-                <button type="button" id="close-peer-profile-btn" class="p-1 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
             <div id="peer-modal-avatar" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-2xl flex items-center justify-center overflow-hidden shadow-lg mb-3">
-                P
+                U
             </div>
             <h3 id="peer-modal-name" class="text-lg font-bold text-gray-900 dark:text-white">Nama Pengguna</h3>
-            <p id="peer-modal-username" class="text-xs text-tg-accent font-medium mb-4">@username</p>
-            <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-left">
+            <p id="peer-modal-username" class="text-xs font-medium text-tg-accent mb-4">@username</p>
+            <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-left mb-5">
                 <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Biodata</div>
-                <p id="peer-modal-bio" class="text-xs text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap">Belum ada biodata.</p>
+                <p id="peer-modal-bio" class="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">Belum ada biodata.</p>
             </div>
+            <button type="button" id="close-peer-profile-btn" class="w-full py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors">
+                Tutup
+            </button>
         </div>
     </div>
 
-    <!-- ==================== MODAL INFO ANGGOTA GRUP ==================== -->
+    <!-- ==================== MODAL INFO & KELOLA GRUP ==================== -->
     <div id="group-members-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out]">
-            <div class="flex items-center justify-between mb-3">
-                <h3 id="modal-group-title" class="text-base font-bold text-gray-900 dark:text-white">Anggota Grup</h3>
-                <button type="button" id="close-members-modal-btn" class="p-1 rounded-full text-gray-400 hover:text-white">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4 shrink-0">
+                <h3 id="modal-group-title" class="text-base font-bold text-gray-900 dark:text-white">Info Grup</h3>
+                <button type="button" id="close-members-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
-            <div id="modal-group-members-list" class="max-h-60 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800"></div>
+
+            <div class="overflow-y-auto space-y-4 pr-0.5 flex-1">
+                <!-- Profil & Foto Grup -->
+                <div class="flex flex-col items-center p-3.5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg/80 border border-gray-100 dark:border-gray-800">
+                    <div id="manage-group-avatar-preview" class="w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-xl flex items-center justify-center overflow-hidden shadow-md mb-2.5">
+                        GR
+                    </div>
+                    <h4 id="manage-group-name-label" class="text-sm font-bold text-gray-900 dark:text-white mb-2">Nama Grup</h4>
+                    <input type="file" id="manage-group-photo-input" accept="image/*" class="hidden">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="change-group-photo-btn" class="px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-xs font-semibold transition-colors">
+                            Ubah Foto Grup
+                        </button>
+                        <button type="button" id="remove-group-photo-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
+                            Hapus Foto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tambah Anggota Baru ke Grup -->
+                <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg/80 border border-gray-100 dark:border-gray-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">Tambah Anggota</span>
+                        <span id="manage-group-feedback" class="text-[11px] font-medium text-tg-online hidden"></span>
+                    </div>
+                    <input type="text" id="add-member-search-input" placeholder="Cari @username untuk ditambahkan..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-tg-darkHeader text-xs text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 focus:border-tg-accent focus:outline-none">
+                    <div id="add-member-candidates-list" class="max-h-32 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800"></div>
+                </div>
+
+                <!-- Daftar Anggota Saat Ini -->
+                <div>
+                    <div id="modal-members-count-label" class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] mb-1.5">
+                        Anggota Saat Ini
+                    </div>
+                    <div id="modal-group-members-list" class="rounded-xl border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800 max-h-44 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- Tombol Hapus Grup / Keluar Grup -->
+            <div class="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 shrink-0 space-y-2">
+                <div id="delete-group-confirm-box" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2">
+                    <p id="delete-group-confirm-text" class="text-xs text-red-500 font-medium">Yakin ingin menghapus grup ini secara permanen untuk semua anggota?</p>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="cancel-delete-group-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-200/50 dark:hover:bg-gray-800">Batal</button>
+                        <button type="button" id="confirm-delete-group-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white">Ya, Hapus</button>
+                    </div>
+                </div>
+                <button type="button" id="trigger-delete-group-btn" class="w-full py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
+                    Hapus Grup
+                </button>
+            </div>
         </div>
     </div>
 
@@ -645,24 +710,25 @@
             sidebarTab: 'chats', // 'chats' | 'anon'
             currentUser: null, // { username, displayName, bio, photoUrl }
             draftProfilePhoto: null,
+            draftCreateGroupPhoto: '',
+            activeGroupData: null,
             allUsersMap: {},   // username -> { username, displayName, bio, photoUrl, online, lastSeen }
-            userChatsMap: {},  // chatId -> { chatId, type, title, peerUsername, lastMessage, lastTime, unreadCount }
+            userChatsMap: {},  // chatId -> { chatId, type, title, photoUrl, peerUsername, lastMessage, lastTime, unreadCount }
             activeChatId: null,
             activeChatMeta: null,
+            selectedGroupMembers: new Set(),
             renderedMessageIds: new Set(),
-            activeRoomUnsubscribers: [],
-            globalUnsubscribers: [],
             replyingTo: null,
-            typingTimeout: null,
-            isTypingSent: false,
             selectedPhotoTimer: 2,
             viewOnceCountdownInterval: null,
-            selectedGroupMembers: new Set(),
-            // State Anonymous Random Chat
+            isTypingSent: false,
+            typingTimeout: null,
+            globalUnsubscribers: [],
+            activeRoomUnsubscribers: [],
             anonStatus: 'idle', // 'idle' | 'searching' | 'connected'
             anonRoomId: null,
-            anonUnsubscribers: [],
-            anonRoomEndedHandled: false
+            anonRoomEndedHandled: false,
+            anonUnsubscribers: []
         };
 
         // --- REFERENSI DOM ---
@@ -682,23 +748,9 @@
             authServerDot: document.getElementById('auth-server-dot'),
             authServerText: document.getElementById('auth-server-text'),
             authThemeBtn: document.getElementById('auth-theme-btn'),
-            // Messenger View
+            // Messenger View & Sidebar
             messengerView: document.getElementById('messenger-view'),
             sidebarPanel: document.getElementById('sidebar-panel'),
-            chatMainPanel: document.getElementById('chat-main-panel'),
-            navChatsTab: document.getElementById('nav-chats-tab'),
-            navAnonTab: document.getElementById('nav-anon-tab'),
-            anonSearchingDot: document.getElementById('anon-searching-dot'),
-            sidebarChatsMode: document.getElementById('sidebar-chats-mode'),
-            sidebarAnonMode: document.getElementById('sidebar-anon-mode'),
-            anonQueueCountText: document.getElementById('anon-queue-count-text'),
-            anonIdlePanel: document.getElementById('anon-idle-panel'),
-            startAnonSearchBtn: document.getElementById('start-anon-search-btn'),
-            anonSearchingPanel: document.getElementById('anon-searching-panel'),
-            cancelAnonSearchBtn: document.getElementById('cancel-anon-search-btn'),
-            anonActivePanel: document.getElementById('anon-active-panel'),
-            openActiveAnonBtn: document.getElementById('open-active-anon-btn'),
-            sidebarStopAnonBtn: document.getElementById('sidebar-stop-anon-btn'),
             openProfileModalBtn: document.getElementById('open-profile-modal-btn'),
             myAvatarBadge: document.getElementById('my-avatar-badge'),
             myDisplayName: document.getElementById('my-display-name'),
@@ -707,7 +759,70 @@
             quickGroupLink: document.getElementById('quick-group-link'),
             themeToggleBtn: document.getElementById('theme-toggle-btn'),
             logoutBtn: document.getElementById('logout-btn'),
-            // Edit Profile Modal
+            // Sidebar Navigation Tabs
+            navChatsTab: document.getElementById('nav-chats-tab'),
+            navAnonTab: document.getElementById('nav-anon-tab'),
+            anonSearchingDot: document.getElementById('anon-searching-dot'),
+            sidebarChatsMode: document.getElementById('sidebar-chats-mode'),
+            sidebarAnonMode: document.getElementById('sidebar-anon-mode'),
+            // Anonymous Sidebar Controls
+            anonQueueCountText: document.getElementById('anon-queue-count-text'),
+            anonIdlePanel: document.getElementById('anon-idle-panel'),
+            startAnonSearchBtn: document.getElementById('start-anon-search-btn'),
+            anonSearchingPanel: document.getElementById('anon-searching-panel'),
+            cancelAnonSearchBtn: document.getElementById('cancel-anon-search-btn'),
+            anonActivePanel: document.getElementById('anon-active-panel'),
+            openActiveAnonBtn: document.getElementById('open-active-anon-btn'),
+            sidebarStopAnonBtn: document.getElementById('sidebar-stop-anon-btn'),
+            // Search & History
+            usernameSearchInput: document.getElementById('username-search-input'),
+            clearSearchBtn: document.getElementById('clear-search-btn'),
+            searchResultsSection: document.getElementById('search-results-section'),
+            searchResultsList: document.getElementById('search-results-list'),
+            chatHistorySection: document.getElementById('chat-history-section'),
+            chatHistoryList: document.getElementById('chat-history-list'),
+            // Chat Main Area
+            chatMainPanel: document.getElementById('chat-main-panel'),
+            emptyChatPlaceholder: document.getElementById('empty-chat-placeholder'),
+            activeRoomContainer: document.getElementById('active-room-container'),
+            mobileBackBtn: document.getElementById('mobile-back-btn'),
+            roomAvatar: document.getElementById('room-avatar'),
+            roomAvatarText: document.getElementById('room-avatar-text'),
+            roomOnlineDot: document.getElementById('room-online-dot'),
+            roomTitle: document.getElementById('room-title'),
+            roomTypeBadge: document.getElementById('room-type-badge'),
+            roomSubtitle: document.getElementById('room-subtitle'),
+            peerProfileBtn: document.getElementById('peer-profile-btn'),
+            groupInfoBtn: document.getElementById('group-info-btn'),
+            anonNextBtn: document.getElementById('anon-next-btn'),
+            anonStopBtn: document.getElementById('anon-stop-btn'),
+            messagesContainer: document.getElementById('messages-container'),
+            // Reply & Input
+            replyPreviewBar: document.getElementById('reply-preview-bar'),
+            replyPreviewSender: document.getElementById('reply-preview-sender'),
+            replyPreviewText: document.getElementById('reply-preview-text'),
+            cancelReplyBtn: document.getElementById('cancel-reply-btn'),
+            chatInputForm: document.getElementById('chat-input-form'),
+            photoFileInput: document.getElementById('photo-file-input'),
+            photoTimerPopover: document.getElementById('photo-timer-popover'),
+            timerOptionBtns: document.querySelectorAll('.timer-option-btn'),
+            choosePhotoFileBtn: document.getElementById('choose-photo-file-btn'),
+            selectedTimerLabel: document.getElementById('selected-timer-label'),
+            attachPhotoBtn: document.getElementById('attach-photo-btn'),
+            photoTimerBadge: document.getElementById('photo-timer-badge'),
+            emojiPickerPopover: document.getElementById('emoji-picker-popover'),
+            emojiGrid: document.getElementById('emoji-grid'),
+            emojiPickerBtn: document.getElementById('emoji-picker-btn'),
+            messageInput: document.getElementById('message-input'),
+            // View Once Modal
+            viewOnceModal: document.getElementById('view-once-modal'),
+            viewOnceCountdownBadge: document.getElementById('view-once-countdown-badge'),
+            viewOnceDurationText: document.getElementById('view-once-duration-text'),
+            viewOnceRemainingText: document.getElementById('view-once-remaining-text'),
+            viewOnceProgressBar: document.getElementById('view-once-progress-bar'),
+            viewOnceImg: document.getElementById('view-once-img'),
+            closeViewOnceBtn: document.getElementById('close-view-once-btn'),
+            // Edit Profile & Peer Profile Modal
             editProfileModal: document.getElementById('edit-profile-modal'),
             closeProfileModalBtn: document.getElementById('close-profile-modal-btn'),
             cancelProfileBtn: document.getElementById('cancel-profile-btn'),
@@ -720,75 +835,44 @@
             profileBioCounter: document.getElementById('profile-bio-counter'),
             profileModalStatus: document.getElementById('profile-modal-status'),
             saveProfileBtn: document.getElementById('save-profile-btn'),
-            // View Peer Profile Modal
-            peerProfileBtn: document.getElementById('peer-profile-btn'),
             viewPeerProfileModal: document.getElementById('view-peer-profile-modal'),
-            closePeerProfileBtn: document.getElementById('close-peer-profile-btn'),
             peerModalAvatar: document.getElementById('peer-modal-avatar'),
             peerModalName: document.getElementById('peer-modal-name'),
             peerModalUsername: document.getElementById('peer-modal-username'),
             peerModalBio: document.getElementById('peer-modal-bio'),
-            // Search & History
-            usernameSearchInput: document.getElementById('username-search-input'),
-            clearSearchBtn: document.getElementById('clear-search-btn'),
-            searchResultsSection: document.getElementById('search-results-section'),
-            searchResultsList: document.getElementById('search-results-list'),
-            chatHistorySection: document.getElementById('chat-history-section'),
-            chatHistoryList: document.getElementById('chat-history-list'),
-            // Active Room
-            emptyChatPlaceholder: document.getElementById('empty-chat-placeholder'),
-            activeRoomContainer: document.getElementById('active-room-container'),
-            mobileBackBtn: document.getElementById('mobile-back-btn'),
-            roomAvatar: document.getElementById('room-avatar'),
-            roomAvatarText: document.getElementById('room-avatar-text'),
-            roomOnlineDot: document.getElementById('room-online-dot'),
-            roomTitle: document.getElementById('room-title'),
-            roomTypeBadge: document.getElementById('room-type-badge'),
-            roomSubtitle: document.getElementById('room-subtitle'),
-            groupInfoBtn: document.getElementById('group-info-btn'),
-            anonNextBtn: document.getElementById('anon-next-btn'),
-            anonStopBtn: document.getElementById('anon-stop-btn'),
-            messagesContainer: document.getElementById('messages-container'),
-            // Reply & Input
-            replyPreviewBar: document.getElementById('reply-preview-bar'),
-            replyPreviewSender: document.getElementById('reply-preview-sender'),
-            replyPreviewText: document.getElementById('reply-preview-text'),
-            cancelReplyBtn: document.getElementById('cancel-reply-btn'),
-            chatInputForm: document.getElementById('chat-input-form'),
-            messageInput: document.getElementById('message-input'),
-            // Photo Timer
-            photoFileInput: document.getElementById('photo-file-input'),
-            attachPhotoBtn: document.getElementById('attach-photo-btn'),
-            photoTimerBadge: document.getElementById('photo-timer-badge'),
-            photoTimerPopover: document.getElementById('photo-timer-popover'),
-            timerOptionBtns: document.querySelectorAll('.timer-option-btn'),
-            choosePhotoFileBtn: document.getElementById('choose-photo-file-btn'),
-            selectedTimerLabel: document.getElementById('selected-timer-label'),
-            // Emoji Picker
-            emojiPickerBtn: document.getElementById('emoji-picker-btn'),
-            emojiPickerPopover: document.getElementById('emoji-picker-popover'),
-            emojiGrid: document.getElementById('emoji-grid'),
-            viewOnceModal: document.getElementById('view-once-modal'),
-            viewOnceImg: document.getElementById('view-once-img'),
-            viewOnceCountdownBadge: document.getElementById('view-once-countdown-badge'),
-            viewOnceDurationText: document.getElementById('view-once-duration-text'),
-            viewOnceRemainingText: document.getElementById('view-once-remaining-text'),
-            viewOnceProgressBar: document.getElementById('view-once-progress-bar'),
-            closeViewOnceBtn: document.getElementById('close-view-once-btn'),
+            closePeerProfileBtn: document.getElementById('close-peer-profile-btn'),
             // Create Group Modal
             createGroupModal: document.getElementById('create-group-modal'),
             closeGroupModalBtn: document.getElementById('close-group-modal-btn'),
             cancelGroupBtn: document.getElementById('cancel-group-btn'),
+            createGroupAvatarPreview: document.getElementById('create-group-avatar-preview'),
+            createGroupPhotoInput: document.getElementById('create-group-photo-input'),
+            selectCreateGroupPhotoBtn: document.getElementById('select-create-group-photo-btn'),
+            removeCreateGroupPhotoBtn: document.getElementById('remove-create-group-photo-btn'),
             groupNameInput: document.getElementById('group-name-input'),
             groupMemberFilter: document.getElementById('group-member-filter'),
             groupUsersChecklist: document.getElementById('group-users-checklist'),
             selectedMembersCount: document.getElementById('selected-members-count'),
             groupModalError: document.getElementById('group-modal-error'),
             submitCreateGroupBtn: document.getElementById('submit-create-group-btn'),
-            // Group Members Modal
+            // Group Members & Manage Modal
             groupMembersModal: document.getElementById('group-members-modal'),
             modalGroupTitle: document.getElementById('modal-group-title'),
+            manageGroupAvatarPreview: document.getElementById('manage-group-avatar-preview'),
+            manageGroupNameLabel: document.getElementById('manage-group-name-label'),
+            manageGroupPhotoInput: document.getElementById('manage-group-photo-input'),
+            changeGroupPhotoBtn: document.getElementById('change-group-photo-btn'),
+            removeGroupPhotoBtn: document.getElementById('remove-group-photo-btn'),
+            manageGroupFeedback: document.getElementById('manage-group-feedback'),
+            addMemberSearchInput: document.getElementById('add-member-search-input'),
+            addMemberCandidatesList: document.getElementById('add-member-candidates-list'),
+            modalMembersCountLabel: document.getElementById('modal-members-count-label'),
             modalGroupMembersList: document.getElementById('modal-group-members-list'),
+            deleteGroupConfirmBox: document.getElementById('delete-group-confirm-box'),
+            deleteGroupConfirmText: document.getElementById('delete-group-confirm-text'),
+            cancelDeleteGroupBtn: document.getElementById('cancel-delete-group-btn'),
+            confirmDeleteGroupBtn: document.getElementById('confirm-delete-group-btn'),
+            triggerDeleteGroupBtn: document.getElementById('trigger-delete-group-btn'),
             closeMembersModalBtn: document.getElementById('close-members-modal-btn')
         };
 
@@ -1129,6 +1213,18 @@
             const unsubHistory = onValue(ref(rtdb, `tg_app/user_chats/${myUsername}`), (snap) => {
                 state.userChatsMap = snap.val() || {};
                 renderChatHistoryList();
+
+                // Jika grup yang sedang aktif dihapus oleh pembuat grup, tutup ruang obrolan
+                if (state.activeChatId && state.activeChatMeta?.type === 'group' && !state.userChatsMap[state.activeChatId]) {
+                    cleanupActiveRoomListeners();
+                    state.activeChatId = null;
+                    state.activeChatMeta = null;
+                    dom.groupMembersModal.classList.add('hidden');
+                    dom.activeRoomContainer.classList.add('hidden');
+                    dom.activeRoomContainer.classList.remove('flex');
+                    dom.emptyChatPlaceholder.classList.remove('hidden');
+                    dom.sidebarPanel.classList.remove('hidden');
+                }
             });
             state.globalUnsubscribers.push(unsubHistory);
 
@@ -1284,7 +1380,7 @@
                     : 'bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white';
 
                 const avatarInner = isGroup
-                    ? escapeHTML(getInitials(displayTitle))
+                    ? renderAvatarContent(item.photoUrl, displayTitle)
                     : renderAvatarContent(peerInfo?.photoUrl, displayTitle);
 
                 row.innerHTML = `
@@ -1321,11 +1417,19 @@
         }
 
         // --- BUAT GRUP BARU ---
+        function updateCreateGroupAvatarPreview() {
+            const name = dom.groupNameInput.value.trim() || 'GR';
+            dom.createGroupAvatarPreview.innerHTML = renderAvatarContent(state.draftCreateGroupPhoto, name);
+            dom.removeCreateGroupPhotoBtn.classList.toggle('hidden', !state.draftCreateGroupPhoto);
+        }
+
         function openCreateGroupModal() {
             state.selectedGroupMembers.clear();
+            state.draftCreateGroupPhoto = '';
             dom.groupNameInput.value = '';
             dom.groupMemberFilter.value = '';
             dom.groupModalError.classList.add('hidden');
+            updateCreateGroupAvatarPreview();
             updateSelectedMembersCounter();
             renderGroupUsersChecklist();
             dom.createGroupModal.classList.remove('hidden');
@@ -1408,10 +1512,12 @@
                 });
 
                 const now = Date.now();
+                const groupPhotoUrl = state.draftCreateGroupPhoto || '';
                 await set(ref(rtdb, `tg_app/chats/${groupId}`), {
                     chatId: groupId,
                     type: 'group',
                     title: groupName,
+                    photoUrl: groupPhotoUrl,
                     createdBy: me.username,
                     members: membersObj,
                     createdAt: now
@@ -1423,6 +1529,7 @@
                         chatId: groupId,
                         type: 'group',
                         title: groupName,
+                        photoUrl: groupPhotoUrl,
                         lastMessage: `${me.displayName} membuat grup "${groupName}"`,
                         lastTime: now,
                         unreadCount: memberUname === me.username ? 0 : 1
@@ -1441,7 +1548,8 @@
                 openChatRoom({
                     chatId: groupId,
                     type: 'group',
-                    title: groupName
+                    title: groupName,
+                    photoUrl: groupPhotoUrl
                 });
             } catch (err) {
                 console.error('Gagal membuat grup:', err);
@@ -1696,107 +1804,27 @@
                 dom.roomOnlineDot.classList.add('hidden');
                 dom.peerProfileBtn.classList.add('hidden');
                 dom.groupInfoBtn.classList.remove('hidden');
+                dom.groupInfoBtn.textContent = 'Kelola Grup';
                 dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden';
+                dom.roomAvatarText.innerHTML = renderAvatarContent(chatMeta.photoUrl, chatMeta.title);
                 subscribeGroupHeaderInfo(chatMeta.chatId);
             } else {
                 dom.roomTypeBadge.classList.add('hidden');
                 dom.groupInfoBtn.classList.add('hidden');
                 dom.peerProfileBtn.classList.remove('hidden');
-                dom.peerProfileBtn.onclick = () => openPeerProfileModal(chatMeta.peerUsername);
                 dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden';
+                dom.peerProfileBtn.onclick = () => {
+                    if (chatMeta.peerUsername) openPeerProfileModal(chatMeta.peerUsername);
+                };
                 updatePrivateHeaderStatus(chatMeta.peerUsername);
             }
 
-            // Pantau indikator mengetik
-            const typingRef = ref(rtdb, `tg_app/typing/${chatMeta.chatId}`);
-            const unsubTyping = onValue(typingRef, (snap) => {
-                const typingObj = snap.val() || {};
-                const activeTypers = Object.keys(typingObj).filter(
-                    (uname) => uname !== myUsername && typingObj[uname] === true
-                );
-
-                if (activeTypers.length > 0) {
-                    const typerName = isAnonymous
-                        ? 'Partner Anonim'
-                        : (state.allUsersMap[activeTypers[0]]?.displayName || activeTypers[0]);
-                    dom.roomSubtitle.innerHTML = `
-                        <span class="text-tg-accent font-medium inline-flex items-center gap-1">
-                            ${isGroup ? `${escapeHTML(typerName)} sedang mengetik` : 'sedang mengetik'}
-                            <span class="inline-flex gap-0.5 ml-0.5">
-                                <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
-                                <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
-                                <span class="w-1 h-1 rounded-full bg-tg-accent typing-dot"></span>
-                            </span>
-                        </span>`;
-                } else if (isAnonymous) {
-                    if (state.anonStatus === 'connected' && state.anonRoomId === chatMeta.chatId) {
-                        dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">terhubung</span> &middot; identitas tersembunyi`;
-                    }
-                } else if (!isGroup) {
-                    updatePrivateHeaderStatus(chatMeta.peerUsername);
-                } else {
-                    subscribeGroupHeaderInfo(chatMeta.chatId, true);
-                }
-            });
-            state.activeRoomUnsubscribers.push(unsubTyping);
-
-            // Pantau daftar pesan real-time di dalam room
-            const messagesRef = ref(rtdb, `tg_app/messages/${chatMeta.chatId}`);
-            const unsubMsgs = onValue(messagesRef, (snap) => {
-                const msgsObj = snap.val() || {};
-                const entries = Object.entries(msgsObj).sort(
-                    (a, b) => (a[1]?.clientTime || 0) - (b[1]?.clientTime || 0)
-                );
-
-                entries.forEach(([msgId, msg]) => {
-                    if (!msg) return;
-                    if (msg.type === 'system') {
-                        if (!state.renderedMessageIds.has(msgId)) {
-                            state.renderedMessageIds.add(msgId);
-                            appendSystemMessage(msg.text);
-                        }
-                        return;
-                    }
-
-                    const isMine = msg.senderUsername === myUsername;
-                    const isPhoto = msg.type === 'view_once_photo';
-
-                    if (!state.renderedMessageIds.has(msgId)) {
-                        state.renderedMessageIds.add(msgId);
-                        appendChatBubble({ id: msgId, ...msg }, isMine, isGroup);
-                        if (!isMine) {
-                            playSoftTone();
-                        }
-                    }
-
-                    if (isPhoto && msg.opened) {
-                        markViewOnceBubbleAsOpened(msgId, isMine, msg.timerSeconds || 2);
-                    }
-
-                    // Tandai pesan sudah dibaca jika dikirim oleh orang lain
-                    if (!isMine && !msg.read) {
-                        update(ref(rtdb, `tg_app/messages/${chatMeta.chatId}/${msgId}`), {
-                            read: true
-                        }).catch(() => {});
-                    }
-
-                    // Ubah centang biru pada pesan milik sendiri
-                    if (isMine && msg.read) {
-                        const checkEl = document.getElementById(`check-${msgId}`);
-                        if (checkEl && checkEl.dataset.read !== 'true') {
-                            checkEl.dataset.read = 'true';
-                            checkEl.classList.remove('opacity-75', 'text-gray-400', 'dark:text-[#7fa6c9]');
-                            checkEl.classList.add('text-[#4fae4e]', 'dark:text-[#5eb5f7]');
-                        }
-                    }
-                });
-            });
-            state.activeRoomUnsubscribers.push(unsubMsgs);
-
-            setTimeout(() => dom.messageInput.focus(), 100);
+            subscribeRoomMessages(chatMeta.chatId, isGroup);
+            subscribeRoomTyping(chatMeta.chatId);
         }
 
         function updatePrivateHeaderStatus(peerUsername) {
+            if (!peerUsername) return;
             const peer = state.allUsersMap[peerUsername];
             const displayName = peer?.displayName || peerUsername;
             dom.roomTitle.textContent = displayName;
@@ -1806,42 +1834,362 @@
                 dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">online</span> &middot; @${escapeHTML(peerUsername)}`;
             } else {
                 dom.roomOnlineDot.classList.add('hidden');
-                dom.roomSubtitle.textContent = peer?.bio ? `@${peerUsername} · ${peer.bio}` : `@${peerUsername}`;
+                dom.roomSubtitle.textContent = `@${peerUsername} · offline`;
             }
         }
 
-        async function subscribeGroupHeaderInfo(groupId, onceOnly = false) {
-            const chatSnap = await get(ref(rtdb, `tg_app/chats/${groupId}`));
-            if (!chatSnap.exists()) return;
-            const data = chatSnap.val();
-            const memberUsernames = Object.keys(data.members || {});
-            const onlineMembers = memberUsernames.filter((u) => state.allUsersMap[u]?.online).length;
-            dom.roomSubtitle.textContent = `${memberUsernames.length} anggota, ${onlineMembers} online`;
+        function subscribeRoomMessages(chatId, isGroup) {
+            const myUsername = state.currentUser.username;
+            const msgsRef = ref(rtdb, `tg_app/messages/${chatId}`);
 
-            if (!onceOnly) {
-                dom.groupInfoBtn.onclick = () => {
-                    dom.modalGroupTitle.textContent = `Anggota Grup (${memberUsernames.length})`;
-                    dom.modalGroupMembersList.innerHTML = '';
-                    memberUsernames.forEach((uname) => {
-                        const info = state.allUsersMap[uname] || { username: uname, displayName: uname };
-                        const row = document.createElement('div');
-                        row.className = 'py-2.5 flex items-center justify-between';
-                        row.innerHTML = `
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center">
-                                    ${getInitials(info.displayName)}
-                                </div>
-                                <div>
-                                    <div class="text-xs font-semibold text-gray-900 dark:text-white">${escapeHTML(info.displayName)}</div>
-                                    <div class="text-[11px] text-gray-500">@${escapeHTML(uname)}</div>
-                                </div>
-                            </div>
-                            <span class="text-[11px] font-medium ${info.online ? 'text-tg-online' : 'text-gray-400'}">${info.online ? 'online' : 'offline'}</span>
-                        `;
-                        dom.modalGroupMembersList.appendChild(row);
+            const unsubMsgs = onValue(msgsRef, (snap) => {
+                if (state.activeChatId !== chatId) return;
+                const val = snap.val();
+                if (!val) return;
+
+                const entries = Object.entries(val)
+                    .map(([id, data]) => ({ id, ...data }))
+                    .sort((a, b) => (a.clientTime || 0) - (b.clientTime || 0));
+
+                entries.forEach((msg) => {
+                    const isMine = msg.senderUsername === myUsername;
+
+                    // Update status read & status foto sekali lihat yang sudah dibuka
+                    if (state.renderedMessageIds.has(msg.id)) {
+                        if (isMine && msg.read) {
+                            const checkEl = document.getElementById(`check-${msg.id}`);
+                            if (checkEl && checkEl.dataset.read !== 'true') {
+                                checkEl.dataset.read = 'true';
+                                checkEl.className = 'inline-flex items-center ml-1 text-[#4fae4e] dark:text-[#5eb5f7]';
+                            }
+                        }
+                        if (msg.type === 'view_once_photo' && msg.opened) {
+                            markViewOnceBubbleAsOpened(msg.id, isMine, msg.timerSeconds || 2);
+                        }
+                        return;
+                    }
+
+                    state.renderedMessageIds.add(msg.id);
+
+                    if (msg.type === 'system') {
+                        appendSystemMessage(msg.text);
+                    } else {
+                        appendChatBubble(msg, isMine, isGroup);
+                        if (!isMine) {
+                            playSoftTone();
+                            if (!msg.read) {
+                                update(ref(rtdb, `tg_app/messages/${chatId}/${msg.id}`), { read: true }).catch(() => {});
+                            }
+                            if (state.activeChatMeta?.type !== 'anonymous') {
+                                update(ref(rtdb, `tg_app/user_chats/${myUsername}/${chatId}`), { unreadCount: 0 }).catch(() => {});
+                            }
+                        }
+                    }
+                });
+            });
+
+            state.activeRoomUnsubscribers.push(unsubMsgs);
+        }
+
+        function subscribeRoomTyping(chatId) {
+            const myUsername = state.currentUser.username;
+            const typingRef = ref(rtdb, `tg_app/typing/${chatId}`);
+
+            const unsubTyping = onValue(typingRef, (snap) => {
+                if (state.activeChatId !== chatId) return;
+                const val = snap.val() || {};
+                const typingUsers = Object.entries(val)
+                    .filter(([uname, isTyping]) => uname !== myUsername && isTyping === true)
+                    .map(([uname]) => {
+                        if (state.activeChatMeta?.type === 'anonymous') return 'Partner Anonim';
+                        return state.allUsersMap[uname]?.displayName || uname;
                     });
-                    dom.groupMembersModal.classList.remove('hidden');
+
+                if (typingUsers.length > 0) {
+                    const label =
+                        state.activeChatMeta?.type === 'group'
+                            ? `${typingUsers.join(', ')} sedang mengetik`
+                            : 'sedang mengetik';
+                    dom.roomSubtitle.innerHTML = `
+                        <span class="inline-flex items-center gap-1 text-tg-accent font-medium">
+                            <span>${escapeHTML(label)}</span>
+                            <span class="inline-flex gap-0.5 ml-0.5">
+                                <span class="w-1 h-1 bg-tg-accent rounded-full typing-dot"></span>
+                                <span class="w-1 h-1 bg-tg-accent rounded-full typing-dot"></span>
+                                <span class="w-1 h-1 bg-tg-accent rounded-full typing-dot"></span>
+                            </span>
+                        </span>
+                    `;
+                } else {
+                    if (state.activeChatMeta?.type === 'anonymous') {
+                        dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">terhubung</span> &middot; identitas tersembunyi`;
+                    } else if (state.activeChatMeta?.type === 'group') {
+                        subscribeGroupHeaderInfo(chatId, true);
+                    } else if (state.activeChatMeta?.peerUsername) {
+                        updatePrivateHeaderStatus(state.activeChatMeta.peerUsername);
+                    }
+                }
+            });
+
+            state.activeRoomUnsubscribers.push(unsubTyping);
+        }
+
+        function subscribeGroupHeaderInfo(groupId, onceOnly = false) {
+            const chatRef = ref(rtdb, `tg_app/chats/${groupId}`);
+            const applyGroupData = (data) => {
+                if (!data) return;
+                state.activeGroupData = data;
+                if (state.activeChatMeta && state.activeChatMeta.chatId === groupId) {
+                    state.activeChatMeta.title = data.title;
+                    state.activeChatMeta.photoUrl = data.photoUrl || '';
+                }
+                dom.roomTitle.textContent = data.title;
+                dom.roomAvatarText.innerHTML = renderAvatarContent(data.photoUrl, data.title);
+
+                const memberUsernames = Object.keys(data.members || {});
+                const onlineMembers = memberUsernames.filter((u) => state.allUsersMap[u]?.online).length;
+                dom.roomSubtitle.textContent = `${memberUsernames.length} anggota, ${onlineMembers} online`;
+
+                if (!dom.groupMembersModal.classList.contains('hidden')) {
+                    renderManageGroupModalContent(data);
+                }
+            };
+
+            if (onceOnly) {
+                get(chatRef).then((snap) => {
+                    if (snap.exists()) applyGroupData(snap.val());
+                }).catch(() => {});
+                return;
+            }
+
+            const unsubGroup = onValue(chatRef, (snap) => {
+                if (!snap.exists()) return;
+                applyGroupData(snap.val());
+            });
+            state.activeRoomUnsubscribers.push(unsubGroup);
+
+            dom.groupInfoBtn.onclick = () => {
+                if (!state.activeGroupData) return;
+                dom.addMemberSearchInput.value = '';
+                dom.manageGroupFeedback.classList.add('hidden');
+                dom.deleteGroupConfirmBox.classList.add('hidden');
+                renderManageGroupModalContent(state.activeGroupData);
+                dom.groupMembersModal.classList.remove('hidden');
+            };
+        }
+
+        function renderManageGroupModalContent(groupData) {
+            const myUsername = state.currentUser.username;
+            const isCreator = groupData.createdBy === myUsername;
+            const memberUsernames = Object.keys(groupData.members || {});
+
+            dom.modalGroupTitle.textContent = `Kelola Grup (${memberUsernames.length} Anggota)`;
+            dom.manageGroupNameLabel.textContent = groupData.title;
+            dom.manageGroupAvatarPreview.innerHTML = renderAvatarContent(groupData.photoUrl, groupData.title);
+            dom.removeGroupPhotoBtn.classList.toggle('hidden', !groupData.photoUrl);
+
+            // Tombol Hapus Grup (jika pembuat) atau Keluar dari Grup (jika anggota)
+            if (isCreator) {
+                dom.triggerDeleteGroupBtn.textContent = 'Hapus Grup';
+                dom.deleteGroupConfirmText.textContent = 'Yakin ingin menghapus grup ini secara permanen untuk semua anggota?';
+            } else {
+                dom.triggerDeleteGroupBtn.textContent = 'Keluar dari Grup';
+                dom.deleteGroupConfirmText.textContent = 'Yakin ingin keluar dari grup ini?';
+            }
+
+            // Render Kandidat Anggota Baru (yang belum ada di grup)
+            renderAddMemberCandidates(groupData);
+
+            // Render Daftar Anggota Saat Ini
+            dom.modalMembersCountLabel.textContent = `Anggota Saat Ini (${memberUsernames.length})`;
+            dom.modalGroupMembersList.innerHTML = '';
+            memberUsernames.forEach((uname) => {
+                const info = state.allUsersMap[uname] || { username: uname, displayName: uname };
+                const row = document.createElement('div');
+                row.className = 'px-3 py-2.5 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                            ${renderAvatarContent(info.photoUrl, info.displayName)}
+                        </div>
+                        <div class="truncate">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(info.displayName)}</span>
+                                ${groupData.createdBy === uname ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-500">Admin</span>' : ''}
+                            </div>
+                            <div class="text-[11px] text-gray-500">@${escapeHTML(uname)}</div>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-medium shrink-0 ${info.online ? 'text-tg-online' : 'text-gray-400'}">${info.online ? 'online' : 'offline'}</span>
+                `;
+                dom.modalGroupMembersList.appendChild(row);
+            });
+        }
+
+        function renderAddMemberCandidates(groupData) {
+            const filterText = sanitizeUsername(dom.addMemberSearchInput.value);
+            const currentMembers = groupData.members || {};
+            const candidates = Object.values(state.allUsersMap).filter((u) => {
+                if (!u || !u.username || currentMembers[u.username]) return false;
+                if (!filterText) return true;
+                return (
+                    u.username.includes(filterText) ||
+                    (u.displayName && u.displayName.toLowerCase().includes(filterText))
+                );
+            });
+
+            dom.addMemberCandidatesList.innerHTML = '';
+            if (candidates.length === 0) {
+                dom.addMemberCandidatesList.innerHTML = `<div class="py-3 text-center text-[11px] text-gray-400">Semua pengguna terdaftar sudah masuk atau tidak ditemukan.</div>`;
+                return;
+            }
+
+            candidates.forEach((user) => {
+                const row = document.createElement('div');
+                row.className = 'py-2 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-7 h-7 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-[11px] flex items-center justify-center shrink-0 overflow-hidden">
+                            ${renderAvatarContent(user.photoUrl, user.displayName || user.username)}
+                        </div>
+                        <div class="truncate">
+                            <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
+                            <div class="text-[10px] text-gray-500">@${escapeHTML(user.username)}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-member-action-btn px-2.5 py-1 rounded-lg bg-tg-accent hover:bg-tg-accentHover text-white text-[11px] font-semibold shrink-0 transition-colors">
+                        + Tambah
+                    </button>
+                `;
+                row.querySelector('.add-member-action-btn').addEventListener('click', () => {
+                    addMemberToActiveGroup(user);
+                });
+                dom.addMemberCandidatesList.appendChild(row);
+            });
+        }
+
+        async function addMemberToActiveGroup(targetUser) {
+            const groupData = state.activeGroupData;
+            const me = state.currentUser;
+            if (!groupData || !me) return;
+
+            const groupId = groupData.chatId;
+            const now = Date.now();
+            const sysText = `${me.displayName} menambahkan ${targetUser.displayName || targetUser.username} ke grup`;
+
+            try {
+                const updates = {};
+                updates[`tg_app/chats/${groupId}/members/${targetUser.username}`] = true;
+                updates[`tg_app/user_chats/${targetUser.username}/${groupId}`] = {
+                    chatId: groupId,
+                    type: 'group',
+                    title: groupData.title,
+                    photoUrl: groupData.photoUrl || '',
+                    lastMessage: sysText,
+                    lastTime: now,
+                    unreadCount: 1
                 };
+                await update(ref(rtdb), updates);
+
+                const sysMsgRef = push(ref(rtdb, `tg_app/messages/${groupId}`));
+                await set(sysMsgRef, {
+                    type: 'system',
+                    text: sysText,
+                    clientTime: now
+                });
+
+                dom.manageGroupFeedback.textContent = `@${targetUser.username} ditambahkan!`;
+                dom.manageGroupFeedback.classList.remove('hidden');
+                setTimeout(() => dom.manageGroupFeedback.classList.add('hidden'), 2500);
+            } catch (err) {
+                console.error('Gagal menambahkan anggota:', err);
+            }
+        }
+
+        async function updateActiveGroupPhoto(newPhotoUrl) {
+            const groupData = state.activeGroupData;
+            const me = state.currentUser;
+            if (!groupData || !me) return;
+
+            const groupId = groupData.chatId;
+            const memberUsernames = Object.keys(groupData.members || {});
+            const now = Date.now();
+            const sysText = newPhotoUrl
+                ? `${me.displayName} memperbarui foto grup`
+                : `${me.displayName} menghapus foto grup`;
+
+            try {
+                const updates = {};
+                updates[`tg_app/chats/${groupId}/photoUrl`] = newPhotoUrl;
+                memberUsernames.forEach((uname) => {
+                    updates[`tg_app/user_chats/${uname}/${groupId}/photoUrl`] = newPhotoUrl;
+                });
+                await update(ref(rtdb), updates);
+
+                const sysMsgRef = push(ref(rtdb, `tg_app/messages/${groupId}`));
+                await set(sysMsgRef, {
+                    type: 'system',
+                    text: sysText,
+                    clientTime: now
+                });
+
+                dom.manageGroupFeedback.textContent = 'Foto grup diperbarui!';
+                dom.manageGroupFeedback.classList.remove('hidden');
+                setTimeout(() => dom.manageGroupFeedback.classList.add('hidden'), 2500);
+            } catch (err) {
+                console.error('Gagal mengubah foto grup:', err);
+            }
+        }
+
+        async function deleteOrLeaveActiveGroup() {
+            const groupData = state.activeGroupData;
+            const me = state.currentUser;
+            if (!groupData || !me) return;
+
+            const groupId = groupData.chatId;
+            const isCreator = groupData.createdBy === me.username;
+            const memberUsernames = Object.keys(groupData.members || {});
+
+            try {
+                if (isCreator) {
+                    // Hapus grup permanen untuk semua anggota
+                    const updates = {};
+                    updates[`tg_app/chats/${groupId}`] = null;
+                    updates[`tg_app/messages/${groupId}`] = null;
+                    updates[`tg_app/typing/${groupId}`] = null;
+                    memberUsernames.forEach((uname) => {
+                        updates[`tg_app/user_chats/${uname}/${groupId}`] = null;
+                    });
+                    await update(ref(rtdb), updates);
+                } else {
+                    // Keluar dari grup sebagai anggota
+                    const now = Date.now();
+                    const sysText = `${me.displayName} keluar dari grup`;
+                    const updates = {};
+                    updates[`tg_app/chats/${groupId}/members/${me.username}`] = null;
+                    updates[`tg_app/user_chats/${me.username}/${groupId}`] = null;
+                    await update(ref(rtdb), updates);
+
+                    const sysMsgRef = push(ref(rtdb, `tg_app/messages/${groupId}`));
+                    await set(sysMsgRef, {
+                        type: 'system',
+                        text: sysText,
+                        clientTime: now
+                    });
+                }
+
+                cleanupActiveRoomListeners();
+                state.activeChatId = null;
+                state.activeChatMeta = null;
+                state.activeGroupData = null;
+                dom.groupMembersModal.classList.add('hidden');
+                dom.activeRoomContainer.classList.add('hidden');
+                dom.activeRoomContainer.classList.remove('flex');
+                dom.emptyChatPlaceholder.classList.remove('hidden');
+                dom.sidebarPanel.classList.remove('hidden');
+                renderChatHistoryList();
+            } catch (err) {
+                console.error('Gagal menghapus/keluar grup:', err);
             }
         }
 
@@ -1917,7 +2265,8 @@
                     updates[`tg_app/user_chats/${memberUname}/${chatId}`] = {
                         chatId,
                         type: 'group',
-                        title: meta.title,
+                        title: state.activeGroupData?.title || meta.title,
+                        photoUrl: state.activeGroupData?.photoUrl || meta.photoUrl || '',
                         lastMessage: `${isMe ? 'Anda' : me.displayName}: ${previewText}`,
                         lastTime: timestamp,
                         unreadCount: isMe ? 0 : prevUnread + 1
@@ -2354,9 +2703,51 @@
             dom.quickGroupLink.addEventListener('click', openCreateGroupModal);
             dom.closeGroupModalBtn.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
             dom.cancelGroupBtn.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
+            dom.selectCreateGroupPhotoBtn.addEventListener('click', () => dom.createGroupPhotoInput.click());
+            dom.removeCreateGroupPhotoBtn.addEventListener('click', () => {
+                state.draftCreateGroupPhoto = '';
+                updateCreateGroupAvatarPreview();
+            });
+            dom.createGroupPhotoInput.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file) return;
+                try {
+                    state.draftCreateGroupPhoto = await compressImageToDataUrl(file, 360, 0.78);
+                    updateCreateGroupAvatarPreview();
+                } catch (err) {
+                    console.error('Gagal memproses foto grup:', err);
+                }
+            });
+            dom.groupNameInput.addEventListener('input', updateCreateGroupAvatarPreview);
             dom.groupMemberFilter.addEventListener('input', renderGroupUsersChecklist);
             dom.submitCreateGroupBtn.addEventListener('click', submitCreateGroup);
             dom.closeMembersModalBtn.addEventListener('click', () => dom.groupMembersModal.classList.add('hidden'));
+
+            // Manage Group (Photo, Add Member, Delete/Leave Group) Listeners
+            dom.changeGroupPhotoBtn.addEventListener('click', () => dom.manageGroupPhotoInput.click());
+            dom.manageGroupPhotoInput.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file) return;
+                try {
+                    const compressed = await compressImageToDataUrl(file, 360, 0.78);
+                    await updateActiveGroupPhoto(compressed);
+                } catch (err) {
+                    console.error('Gagal memproses foto grup:', err);
+                }
+            });
+            dom.removeGroupPhotoBtn.addEventListener('click', () => updateActiveGroupPhoto(''));
+            dom.addMemberSearchInput.addEventListener('input', () => {
+                if (state.activeGroupData) renderAddMemberCandidates(state.activeGroupData);
+            });
+            dom.triggerDeleteGroupBtn.addEventListener('click', () => {
+                dom.deleteGroupConfirmBox.classList.remove('hidden');
+            });
+            dom.cancelDeleteGroupBtn.addEventListener('click', () => {
+                dom.deleteGroupConfirmBox.classList.add('hidden');
+            });
+            dom.confirmDeleteGroupBtn.addEventListener('click', deleteOrLeaveActiveGroup);
 
             // Chat Input & Reply Listeners
             dom.chatInputForm.addEventListener('submit', (e) => {
