@@ -475,10 +475,6 @@
             replyPreviewSender: document.getElementById('reply-preview-sender'),
             replyPreviewText: document.getElementById('reply-preview-text'),
             cancelReplyBtn: document.getElementById('cancel-reply-btn'),
-            // Input & Emoji
-            chatInputForm: document.getElementById('chat-input-form'),
-            messageInput: document.getElementById('message-input'),
-            emojiToggleBtn: document.getElementById('emoji-toggle-btn'),
             // Input & Foto Sekali Lihat
             chatInputForm: document.getElementById('chat-input-form'),
             messageInput: document.getElementById('message-input'),
@@ -1062,6 +1058,24 @@
 
         function handleInputTyping() {
             if (!state.isChatActive || !state.currentRoomId || !state.userId) return;
+
+            if (!state.isTypingSent) {
+                sendTypingState(true);
+            }
+
+            clearTimeout(state.typingTimeout);
+            state.typingTimeout = setTimeout(() => {
+                sendTypingState(false);
+            }, 1500);
+        }
+
+        function sendTypingState(isTyping) {
+            if (!state.currentRoomId || !state.userId) return;
+            state.isTypingSent = isTyping;
+            const myTypingRef = ref(rtdb, `anon_chat/rooms/${state.currentRoomId}/typing/${state.userId}`);
+            set(myTypingRef, isTyping).catch(() => {});
+        }
+
         // --- HAPUS PERMANEN DATA OBROLAN & AKHIRI SESI ---
         async function purgeRoomData(roomId) {
             if (!roomId) return;
@@ -1298,19 +1312,6 @@
             state.activeUnsubscribers = [];
         }
 
-        // --- SETUP EMOJI & EVENT LISTENERS ---
-        function setupEmojiPicker() {
-            EMOJIS.forEach((emoji) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = emoji;
-                btn.className = 'p-1.5 hover:bg-gray-100 dark:hover:bg-tg-darkHover rounded-lg transition-colors text-center';
-                btn.addEventListener('click', () => {
-                    dom.messageInput.value += emoji;
-                    dom.messageInput.focus();
-                    handleInputTyping();
-                });
-                dom.emojiGrid.appendChild(btn);
         // --- SETUP EVENT LISTENERS ---
         function setupEventListeners() {
             dom.themeToggleBtn.addEventListener('click', () => {
