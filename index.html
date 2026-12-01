@@ -201,13 +201,13 @@
                         <span id="selected-tag-label" class="text-xs text-tg-accent font-medium">Acak (Semua)</span>
                     </div>
                     <div id="interest-tags-container" class="flex flex-wrap gap-2">
-                        <button type="button" data-tag="Santai" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">☕ Santai</button>
-                        <button type="button" data-tag="Curhat" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">💭 Curhat</button>
-                        <button type="button" data-tag="Gaming" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">🎮 Gaming</button>
-                        <button type="button" data-tag="Musik" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">🎧 Musik</button>
-                        <button type="button" data-tag="K-Pop" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">🫰 K-Pop</button>
-                        <button type="button" data-tag="Film" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">🎬 Film</button>
-                        <button type="button" data-tag="Coding" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">💻 Coding</button>
+                        <button type="button" data-tag="Santai" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Santai</button>
+                        <button type="button" data-tag="Curhat" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Curhat</button>
+                        <button type="button" data-tag="Gaming" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Gaming</button>
+                        <button type="button" data-tag="Musik" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Musik</button>
+                        <button type="button" data-tag="K-Pop" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">K-Pop</button>
+                        <button type="button" data-tag="Film" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Film</button>
+                        <button type="button" data-tag="Coding" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-tg-darkBg text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-all">Coding</button>
                     </div>
                 </div>
 
@@ -228,7 +228,10 @@
                 <!-- Box Peringatan Error Firebase (Muncul hanya jika Auth/Rules bermasalah) -->
                 <div id="firebase-error-box" class="hidden mt-3 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-left text-xs text-red-600 dark:text-red-400 space-y-1.5">
                     <div class="font-semibold flex items-center gap-1.5">
-                        <span>⚠️ Kendala Koneksi Firebase:</span>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <span>Kendala Koneksi Firebase:</span>
                     </div>
                     <p id="firebase-error-msg" class="leading-relaxed"></p>
                 </div>
@@ -272,33 +275,25 @@
             <!-- Quick Icebreakers (Saran Pembuka Obrolan) -->
             <div id="icebreakers-bar" class="px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar bg-white/60 dark:bg-tg-darkHeader/60 backdrop-blur-sm border-t border-gray-200/50 dark:border-gray-800/60 shrink-0">
                 <span class="text-[11px] font-medium text-gray-500 dark:text-[#708499] shrink-0">Sapa:</span>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Halo! Lagi sibuk apa nih? 👋</button>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Asal dari kota mana? 🏙️</button>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Lagi dengerin lagu apa? 🎵</button>
-                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Cerita dong hari ini gimana? ✨</button>
+                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Halo! Lagi sibuk apa nih?</button>
+                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Asal dari kota mana?</button>
+                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Lagi dengerin lagu apa?</button>
+                <button type="button" class="icebreaker-btn shrink-0 text-xs px-3 py-1 rounded-full bg-white dark:bg-tg-darkBg text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-tg-accent transition-colors">Cerita dong hari ini gimana?</button>
             </div>
 
             <!-- Banner Ketika Obrolan Berakhir -->
             <div id="chat-ended-banner" class="hidden p-4 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                 <div class="text-center sm:text-left">
                     <p class="text-sm font-semibold text-gray-900 dark:text-white">Obrolan telah berakhir</p>
-                    <p class="text-xs text-gray-500 dark:text-[#708499]">Ingin mencari teman ngobrol acak lainnya?</p>
+                    <p class="text-xs text-gray-500 dark:text-[#708499]">Seluruh pesan dan foto telah dihapus permanen dari server.</p>
                 </div>
                 <div class="flex items-center gap-2 w-full sm:w-auto">
                     <button id="back-to-lobby-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
                         Kembali ke Awal
                     </button>
                     <button id="find-new-partner-btn" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs sm:text-sm font-semibold shadow-md transition-colors">
-                        Cari Partner Baru 🔄
+                        Cari Partner Baru
                     </button>
-                </div>
-            </div>
-
-            <!-- Emoji Picker Popover -->
-            <div id="emoji-picker" class="hidden absolute bottom-16 left-3 sm:left-5 z-30 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl p-3 w-64">
-                <div class="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mb-2 px-1">Pilih Emoji</div>
-                <div id="emoji-grid" class="grid grid-cols-6 gap-1 text-xl">
-                    <!-- Diisi via JS -->
                 </div>
             </div>
 
@@ -319,11 +314,16 @@
 
             <!-- Input Area ala Telegram -->
             <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20">
-                <!-- Tombol Emoji -->
-                <button type="button" id="emoji-toggle-btn" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0">
+                <!-- Input File Tersembunyi untuk Foto Sekali Lihat -->
+                <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+
+                <!-- Tombol Kirim Foto Sekali Lihat -->
+                <button type="button" id="attach-photo-btn" title="Kirim Foto Sekali Lihat" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0 relative">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
+                    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center shadow-xs">1</span>
                 </button>
 
                 <!-- Kolom Teks Pesan -->
@@ -339,6 +339,28 @@
                 </button>
             </form>
         </section>
+
+        <!-- ==================== VIEW-ONCE PHOTO VIEWER MODAL ==================== -->
+        <div id="view-once-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 select-none">
+            <div class="w-full max-w-2xl flex items-center justify-between text-white py-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center">1</span>
+                    <div>
+                        <p class="text-sm font-semibold">Foto Sekali Lihat</p>
+                        <p class="text-[11px] text-gray-400">Foto akan dihapus permanen setelah ditutup</p>
+                    </div>
+                </div>
+                <button type="button" id="close-view-once-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+                    Tutup Foto
+                </button>
+            </div>
+            <div class="flex-1 flex items-center justify-center w-full max-w-3xl overflow-hidden my-3">
+                <img id="view-once-img" src="" alt="Foto Sekali Lihat" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl pointer-events-none">
+            </div>
+            <div class="text-center text-xs text-gray-400 pb-2">
+                Demi privasi, foto ini hanya dapat dibuka satu kali.
+            </div>
+        </div>
 
         <!-- ==================== CUSTOM CONFIRMATION MODAL (Pengganti confirm()) ==================== -->
         <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -457,20 +479,20 @@
             chatInputForm: document.getElementById('chat-input-form'),
             messageInput: document.getElementById('message-input'),
             emojiToggleBtn: document.getElementById('emoji-toggle-btn'),
-            emojiPicker: document.getElementById('emoji-picker'),
-            emojiGrid: document.getElementById('emoji-grid'),
+            // Input & Foto Sekali Lihat
+            chatInputForm: document.getElementById('chat-input-form'),
+            messageInput: document.getElementById('message-input'),
+            photoFileInput: document.getElementById('photo-file-input'),
+            attachPhotoBtn: document.getElementById('attach-photo-btn'),
+            // View Once Modal
+            viewOnceModal: document.getElementById('view-once-modal'),
+            viewOnceImg: document.getElementById('view-once-img'),
+            closeViewOnceBtn: document.getElementById('close-view-once-btn'),
             // Modal
             confirmModal: document.getElementById('confirm-modal'),
             modalCancelBtn: document.getElementById('modal-cancel-btn'),
             modalConfirmEndBtn: document.getElementById('modal-confirm-end-btn')
         };
-
-        const EMOJIS = [
-            '😀', '😂', '🤣', '😊', '😍', '🥰',
-            '😎', '🤔', '😭', '😱', '🥺', '😴',
-            '👋', '👍', '👏', '🙏', '🔥', '✨',
-            '❤️', '💔', '🎉', '🎵', '☕', '🎮'
-        ];
 
         // --- WEB AUDIO API: EFEK SUARA LEMBUT ALA TELEGRAM ---
         let audioCtx = null;
@@ -527,7 +549,6 @@
 
         // --- INISIALISASI SESI & KONEKSI REALTIME DATABASE ---
         async function init() {
-            setupEmojiPicker();
             setupEventListeners();
 
             // 1. Pantau status koneksi langsung ke server Firebase Realtime Database (.info/connected)
@@ -808,16 +829,20 @@
             const roomEndedByRef = ref(rtdb, `anon_chat/rooms/${roomId}/endedBy`);
             const partnerTypingRef = ref(rtdb, `anon_chat/rooms/${roomId}/typing/${partnerId}`);
             const messagesRef = ref(rtdb, `anon_chat/messages/${roomId}`);
+            const roomRootRef = ref(rtdb, `anon_chat/rooms/${roomId}`);
 
-            // Otomatis akhiri room jika salah satu pengguna menutup browser / kehilangan sinyal
+            // Otomatis hapus seluruh data room & pesan jika salah satu pengguna menutup browser / putus koneksi
             onDisconnect(roomStatusRef).set('ended').catch(() => {});
             onDisconnect(roomEndedByRef).set(state.userId).catch(() => {});
+            onDisconnect(messagesRef).remove().catch(() => {});
+            onDisconnect(roomRootRef).remove().catch(() => {});
 
             // 1. Pantau status room (aktif / ended)
             const unsubStatus = onValue(roomStatusRef, (snap) => {
                 const statusVal = snap.val();
                 if (statusVal === 'ended' && state.isChatActive) {
-                    handleChatEndedUI('Obrolan telah berakhir.');
+                    purgeRoomData(roomId);
+                    handleChatEndedUI('Obrolan telah berakhir dan riwayat chat telah dihapus.');
                 }
             });
             state.activeUnsubscribers.push(unsubStatus);
@@ -842,7 +867,10 @@
                     );
 
                     entries.forEach(([msgId, msg]) => {
-                        if (!msg || !msg.text) return;
+                        if (!msg) return;
+                        const isPhoto = msg.type === 'view_once_photo';
+                        if (!isPhoto && !msg.text) return;
+
                         const isMine = msg.senderId === state.userId;
 
                         // Render pesan baru jika belum pernah dirender di layar
@@ -854,6 +882,11 @@
                             if (!isMine) {
                                 playSoftTone('message');
                             }
+                        }
+
+                        // Sinkronkan status Foto Sekali Lihat yang sudah dibuka
+                        if (isPhoto && msg.opened) {
+                            markViewOnceBubbleAsOpened(msgId, isMine);
                         }
 
                         // Jika pesan dari partner dan belum ditandai dibaca, perbarui ke read: true
@@ -883,6 +916,106 @@
             state.activeUnsubscribers.push(unsubMessages);
         }
 
+        // --- KOMPRESI & KIRIM FOTO SEKALI LIHAT ---
+        function compressImageToDataUrl(file, maxDimension = 960, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function sendViewOncePhoto(file) {
+            if (!state.isChatActive || !state.currentRoomId || !state.userId || !file) return;
+
+            const roomId = state.currentRoomId;
+            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
+            dom.icebreakersBar.classList.add('hidden');
+            clearReplyState();
+
+            try {
+                const compressedDataUrl = await compressImageToDataUrl(file);
+                const messagesListRef = ref(rtdb, `anon_chat/messages/${roomId}`);
+                const newMsgRef = push(messagesListRef);
+                await set(newMsgRef, {
+                    type: 'view_once_photo',
+                    senderId: state.userId,
+                    text: 'Foto sekali lihat',
+                    imageData: compressedDataUrl,
+                    opened: false,
+                    replyTo: replyPayload,
+                    read: false,
+                    clientTime: Date.now()
+                });
+            } catch (err) {
+                console.error('Gagal mengirim foto sekali lihat:', err);
+                appendSystemMessage('Gagal memproses atau mengirim foto.');
+            }
+        }
+
+        async function openViewOncePhoto(msgId, imageData) {
+            if (!state.currentRoomId || !imageData) return;
+
+            const roomId = state.currentRoomId;
+            dom.viewOnceImg.src = imageData;
+            dom.viewOnceModal.classList.remove('hidden');
+            markViewOnceBubbleAsOpened(msgId, false);
+
+            // Hapus data base64 gambar dari server segera setelah dibuka agar tidak tersimpan
+            try {
+                await update(ref(rtdb, `anon_chat/messages/${roomId}/${msgId}`), {
+                    opened: true,
+                    imageData: null
+                });
+            } catch (err) {
+                console.warn('Gagal memperbarui status buka foto:', err);
+            }
+        }
+
+        function closeViewOnceModal() {
+            dom.viewOnceModal.classList.add('hidden');
+            dom.viewOnceImg.src = '';
+        }
+
+        function markViewOnceBubbleAsOpened(msgId, isMine) {
+            const btn = document.getElementById(`view-once-btn-${msgId}`);
+            if (!btn || btn.dataset.opened === 'true') return;
+            btn.dataset.opened = 'true';
+            btn.disabled = true;
+            btn.className = 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-gray-500 dark:text-gray-400 cursor-default select-none';
+            btn.innerHTML = `
+                <span class="w-6 h-6 rounded-full border border-dashed border-gray-400 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </span>
+                <span class="text-xs italic font-medium">${isMine ? 'Foto telah dibuka partner' : 'Foto telah dibuka'}</span>
+            `;
+        }
+
         // --- KIRIM PESAN & TYPING INDICATOR ---
         async function sendUserMessage(text) {
             if (!state.isChatActive || !state.currentRoomId || !state.userId) return;
@@ -906,7 +1039,6 @@
             const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
 
             dom.messageInput.value = '';
-            dom.emojiPicker.classList.add('hidden');
             dom.icebreakersBar.classList.add('hidden');
             clearReplyState();
             sendTypingState(false);
@@ -915,6 +1047,7 @@
                 const messagesListRef = ref(rtdb, `anon_chat/messages/${roomId}`);
                 const newMsgRef = push(messagesListRef);
                 await set(newMsgRef, {
+                    type: 'text',
                     senderId: state.userId,
                     text: trimmed,
                     replyTo: replyPayload,
@@ -929,26 +1062,17 @@
 
         function handleInputTyping() {
             if (!state.isChatActive || !state.currentRoomId || !state.userId) return;
-
-            if (!state.isTypingSent) {
-                state.isTypingSent = true;
-                sendTypingState(true);
-            }
-
-            clearTimeout(state.typingTimeout);
-            state.typingTimeout = setTimeout(() => {
-                state.isTypingSent = false;
-                sendTypingState(false);
-            }, 1500);
+        // --- HAPUS PERMANEN DATA OBROLAN & AKHIRI SESI ---
+        async function purgeRoomData(roomId) {
+            if (!roomId) return;
+            try {
+                await remove(ref(rtdb, `anon_chat/messages/${roomId}`));
+            } catch (e) {}
+            try {
+                await remove(ref(rtdb, `anon_chat/rooms/${roomId}`));
+            } catch (e) {}
         }
 
-        function sendTypingState(isTyping) {
-            if (!state.currentRoomId || !state.userId) return;
-            const myTypingRef = ref(rtdb, `anon_chat/rooms/${state.currentRoomId}/typing/${state.userId}`);
-            set(myTypingRef, isTyping).catch(() => {});
-        }
-
-        // --- AKHIRI OBROLAN ---
         async function endCurrentRoom() {
             const roomId = state.currentRoomId;
             if (!roomId) {
@@ -958,18 +1082,27 @@
 
             const roomStatusRef = ref(rtdb, `anon_chat/rooms/${roomId}/status`);
             const roomEndedByRef = ref(rtdb, `anon_chat/rooms/${roomId}/endedBy`);
+            const messagesRef = ref(rtdb, `anon_chat/messages/${roomId}`);
+            const roomRootRef = ref(rtdb, `anon_chat/rooms/${roomId}`);
 
             onDisconnect(roomStatusRef).cancel().catch(() => {});
             onDisconnect(roomEndedByRef).cancel().catch(() => {});
+            onDisconnect(messagesRef).cancel().catch(() => {});
+            onDisconnect(roomRootRef).cancel().catch(() => {});
 
-            handleChatEndedUI('Kamu mengakhiri obrolan ini.');
+            handleChatEndedUI('Kamu mengakhiri obrolan. Seluruh data chat telah dihapus.');
 
             try {
-                await update(ref(rtdb, `anon_chat/rooms/${roomId}`), {
+                await update(roomRootRef, {
                     status: 'ended',
                     endedBy: state.userId
                 });
             } catch (err) {}
+
+            // Beri jeda singkat agar partner menerima sinyal ended, lalu hapus permanen seluruh pesan & room
+            setTimeout(() => {
+                purgeRoomData(roomId);
+            }, 600);
         }
 
         function handleChatEndedUI(reasonText) {
@@ -978,13 +1111,13 @@
             clearTimeout(state.typingTimeout);
             state.isTypingSent = false;
             clearReplyState();
+            closeViewOnceModal();
 
             setPartnerStatus('offline');
             dom.onlineDot.classList.add('hidden');
             dom.stopChatBtn.classList.add('hidden');
             dom.stopChatBtn.classList.remove('flex');
             dom.icebreakersBar.classList.add('hidden');
-            dom.emojiPicker.classList.add('hidden');
 
             appendSystemMessage(reasonText);
 
@@ -1057,10 +1190,45 @@
                 </button>
             `;
 
+            const isViewOncePhoto = msgData.type === 'view_once_photo';
+            let messageBodyHTML = '';
+
+            if (isViewOncePhoto) {
+                const isAlreadyOpened = Boolean(msgData.opened);
+                if (isAlreadyOpened) {
+                    messageBodyHTML = `
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="true" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-gray-500 dark:text-gray-400 cursor-default select-none">
+                            <span class="w-6 h-6 rounded-full border border-dashed border-gray-400 flex items-center justify-center shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </span>
+                            <span class="text-xs italic font-medium">${isMine ? 'Foto telah dibuka partner' : 'Foto telah dibuka'}</span>
+                        </button>
+                    `;
+                } else if (isMine) {
+                    messageBodyHTML = `
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/10 dark:bg-black/25 text-gray-800 dark:text-gray-100 cursor-default select-none">
+                            <span class="w-6 h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <span class="text-xs font-semibold">Foto sekali lihat terkirim</span>
+                        </button>
+                    `;
+                } else {
+                    messageBodyHTML = `
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent dark:text-white transition-colors select-none">
+                            <span class="w-6 h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <span class="text-xs font-semibold">Lihat Foto (1x)</span>
+                        </button>
+                    `;
+                }
+            } else {
+                messageBodyHTML = `<p class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(msgData.text)}</p>`;
+            }
+
             const bubbleHTML = `
                 <div class="max-w-[78%] sm:max-w-[65%] px-3.5 py-2 shadow-xs ${bubbleClasses} break-words relative cursor-pointer select-text">
                     ${replyQuoteHTML}
-                    <p class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(msgData.text)}</p>
+                    ${messageBodyHTML}
                     <div class="flex items-center justify-end gap-0.5 mt-1 -mb-0.5 select-none">
                         <span class="text-[10px] ${isMine ? 'text-gray-500 dark:text-[#7fa6c9]' : 'text-gray-400 dark:text-[#6c7f93]'}">${timeStr}</span>
                         ${checkIconHTML}
@@ -1070,12 +1238,24 @@
 
             wrapper.innerHTML = isMine ? `${replyBtnHTML}${bubbleHTML}` : `${bubbleHTML}${replyBtnHTML}`;
 
+            if (isViewOncePhoto && !isMine && !msgData.opened && msgData.imageData) {
+                const viewBtn = wrapper.querySelector(`#view-once-btn-${msgData.id}`);
+                if (viewBtn) {
+                    viewBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (viewBtn.dataset.opened !== 'true') {
+                            openViewOncePhoto(msgData.id, msgData.imageData);
+                        }
+                    });
+                }
+            }
+
             const triggerReply = () => {
                 if (!state.isChatActive) return;
                 setReplyState({
                     id: msgData.id,
                     senderName: isMine ? 'Kamu' : 'Anonymous Partner',
-                    text: msgData.text
+                    text: isViewOncePhoto ? 'Foto sekali lihat' : msgData.text
                 });
             };
 
@@ -1131,9 +1311,7 @@
                     handleInputTyping();
                 });
                 dom.emojiGrid.appendChild(btn);
-            });
-        }
-
+        // --- SETUP EVENT LISTENERS ---
         function setupEventListeners() {
             dom.themeToggleBtn.addEventListener('click', () => {
                 dom.html.classList.toggle('dark');
@@ -1167,6 +1345,20 @@
 
             dom.messageInput.addEventListener('input', handleInputTyping);
 
+            dom.attachPhotoBtn.addEventListener('click', () => {
+                if (!state.isChatActive) return;
+                dom.photoFileInput.click();
+            });
+
+            dom.photoFileInput.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file || !state.isChatActive) return;
+                await sendViewOncePhoto(file);
+            });
+
+            dom.closeViewOnceBtn.addEventListener('click', closeViewOnceModal);
+
             dom.icebreakerBtns.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     if (!state.isChatActive) return;
@@ -1175,17 +1367,6 @@
             });
 
             dom.cancelReplyBtn.addEventListener('click', clearReplyState);
-
-            dom.emojiToggleBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                dom.emojiPicker.classList.toggle('hidden');
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!dom.emojiPicker.contains(e.target) && e.target !== dom.emojiToggleBtn) {
-                    dom.emojiPicker.classList.add('hidden');
-                }
-            });
 
             dom.stopChatBtn.addEventListener('click', () => {
                 if (state.isChatActive) {
@@ -1215,7 +1396,6 @@
             dom.lobbyView.classList.add('hidden');
             dom.searchingView.classList.add('hidden');
             dom.chatView.classList.add('hidden');
-            dom.emojiPicker.classList.add('hidden');
 
             if (viewName === 'lobby') {
                 dom.lobbyView.classList.remove('hidden');
