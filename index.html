@@ -9,7 +9,7 @@
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -21,23 +21,23 @@
                     },
                     colors: {
                         tg: {
-                            darkBg: '#0e1621',
-                            darkHeader: '#17212b',
-                            darkSidebar: '#17212b',
-                            darkInput: '#242f3d',
-                            darkBubbleSent: '#2b5278',
-                            darkBubbleRecv: '#182533',
-                            darkHover: '#202b36',
-                            darkActive: '#2b5278',
-                            darkBorder: '#0b121b',
-                            lightBg: '#99ba92',
+                            darkBg: '#090d16',
+                            darkHeader: '#0f1626',
+                            darkSidebar: '#0d1422',
+                            darkInput: '#172238',
+                            darkBubbleSent: '#1d4ed8',
+                            darkBubbleRecv: '#131c2e',
+                            darkHover: '#18243b',
+                            darkActive: '#1d4ed8',
+                            darkBorder: '#1b2942',
+                            lightBg: '#eef2ff',
                             lightHeader: '#ffffff',
-                            lightBubbleSent: '#eeffde',
+                            lightBubbleSent: '#dbeafe',
                             lightBubbleRecv: '#ffffff',
-                            accent: '#5288c1',
-                            accentHover: '#4677ab',
-                            online: '#4dcd5e',
-                            danger: '#e53935'
+                            accent: '#3b82f6',
+                            accentHover: '#2563eb',
+                            online: '#10b981',
+                            danger: '#ef4444'
                         }
                     }
                 }
@@ -48,23 +48,194 @@
     <style>
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(130, 145, 160, 0.3); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(130, 145, 160, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.6); }
 
+        /* Gradient Tegas & Mewah pada Ruang Obrolan */
         .tg-wallpaper-dark {
-            background-color: #0e1621;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                              radial-gradient(rgba(82, 136, 193, 0.05) 1.5px, transparent 1.5px);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
+            background-color: #070b14;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.16), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.12), transparent 50%),
+                linear-gradient(135deg, #070b14 0%, #0d1324 50%, #090d19 100%);
         }
 
         .tg-wallpaper-light {
-            background-color: #d7e4d3;
-            background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                              radial-gradient(rgba(64, 167, 227, 0.07) 1.5px, transparent 1.5px);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
+            background-color: #eef2ff;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.16), transparent 45%),
+                radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.15), transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.12), transparent 50%),
+                linear-gradient(135deg, #f8faff 0%, #eef2ff 50%, #f5f3ff 100%);
+        }
+
+        /* ==================== EFEK LOGIN 4D MEWAH ==================== */
+        .login-4d-stage {
+            perspective: 1400px;
+            background:
+                radial-gradient(ellipse at 18% 18%, rgba(56, 189, 248, 0.24), transparent 42%),
+                radial-gradient(ellipse at 82% 22%, rgba(168, 85, 247, 0.26), transparent 44%),
+                radial-gradient(ellipse at 50% 88%, rgba(14, 165, 233, 0.22), transparent 48%),
+                linear-gradient(135deg, #050811 0%, #0c1226 48%, #130d26 100%);
+        }
+
+        html:not(.dark) .login-4d-stage {
+            background:
+                radial-gradient(ellipse at 18% 18%, rgba(59, 130, 246, 0.22), transparent 45%),
+                radial-gradient(ellipse at 82% 22%, rgba(139, 92, 246, 0.22), transparent 45%),
+                radial-gradient(ellipse at 50% 90%, rgba(6, 182, 212, 0.18), transparent 50%),
+                linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f3e8ff 100%);
+        }
+
+        .hyper-grid-4d {
+            position: absolute;
+            inset: -25%;
+            background-image:
+                linear-gradient(to right, rgba(129, 140, 248, 0.11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.11) 1px, transparent 1px);
+            background-size: 56px 56px;
+            transform: rotateX(54deg) translateZ(-120px);
+            transform-style: preserve-3d;
+            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 75%);
+            pointer-events: none;
+        }
+
+        .orb-4d {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            pointer-events: none;
+            will-change: transform;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .orb-4d-cyan {
+            width: 320px;
+            height: 320px;
+            top: 8%;
+            left: 12%;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            opacity: 0.45;
+            animation: float4dA 9s ease-in-out infinite;
+        }
+
+        .orb-4d-violet {
+            width: 360px;
+            height: 360px;
+            bottom: 8%;
+            right: 10%;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            opacity: 0.42;
+            animation: float4dB 11s ease-in-out infinite;
+        }
+
+        .orb-4d-gold {
+            width: 220px;
+            height: 220px;
+            top: 52%;
+            left: 55%;
+            background: linear-gradient(135deg, #f59e0b, #6366f1);
+            opacity: 0.25;
+            animation: float4dA 13s ease-in-out infinite reverse;
+        }
+
+        @keyframes float4dA {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(24px, -28px, 40px) scale(1.08); }
+        }
+
+        @keyframes float4dB {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-28px, 22px, 35px) scale(1.06); }
+        }
+
+        .card-4d-wrapper {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-4d-surface {
+            position: relative;
+            transform-style: preserve-3d;
+            overflow: hidden;
+            box-shadow:
+                0 30px 70px -15px rgba(2, 6, 23, 0.72),
+                0 0 0 1px rgba(255, 255, 255, 0.14),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+        }
+
+        html:not(.dark) .card-4d-surface {
+            box-shadow:
+                0 28px 65px -15px rgba(30, 41, 59, 0.24),
+                0 0 0 1px rgba(255, 255, 255, 0.8),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .card-4d-glare {
+            position: absolute;
+            inset: -1px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            background: radial-gradient(
+                420px circle at var(--glare-x, 50%) var(--glare-y, 20%),
+                rgba(255, 255, 255, 0.26),
+                rgba(139, 92, 246, 0.12) 38%,
+                transparent 72%
+            );
+            z-index: 2;
+        }
+
+        .card-4d-wrapper:hover .card-4d-glare {
+            opacity: 1;
+        }
+
+        .depth-layer-1 { transform: translateZ(18px); }
+        .depth-layer-2 { transform: translateZ(34px); }
+        .depth-layer-3 { transform: translateZ(48px); }
+
+        /* ==================== ROBOT MINI INTERAKTIF ==================== */
+        .mini-robot-wrap {
+            transform-style: preserve-3d;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .robot-antenna-tip {
+            animation: antennaPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes antennaPulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); transform: scale(1); }
+            50% { box-shadow: 0 0 16px rgba(168, 85, 247, 0.95); transform: scale(1.18); }
+        }
+
+        .robot-eye-pupil {
+            transition: transform 0.08s linear;
+            will-change: transform;
+        }
+
+        .robot-eye-lid {
+            animation: robotBlink 4.6s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes robotBlink {
+            0%, 94%, 100% { transform: scaleY(0); }
+            96%, 98% { transform: scaleY(1); }
+        }
+
+        .gradient-btn-luxury {
+            background-image: linear-gradient(115deg, #2563eb 0%, #7c3aed 52%, #06b6d4 100%);
+            background-size: 200% 200%;
+            transition: background-position 0.45s ease, transform 0.15s ease, box-shadow 0.25s ease;
+        }
+
+        .gradient-btn-luxury:hover {
+            background-position: 100% 50%;
+            box-shadow: 0 14px 30px -6px rgba(99, 102, 241, 0.55);
         }
 
         @keyframes msgPop {
@@ -82,99 +253,147 @@
         .typing-dot:nth-child(3) { animation: typingBounce 1.4s infinite ease-in-out 0.4s; }
     </style>
 </head>
-<body class="bg-gray-100 dark:bg-[#090e15] text-gray-900 dark:text-gray-100 font-sans antialiased selection:bg-tg-accent selection:text-white overflow-hidden h-screen flex items-center justify-center">
+<body class="bg-slate-100 dark:bg-[#050811] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-hidden h-screen flex items-center justify-center">
 
-    <!-- ==================== VIEW 1: LOGIN & REGISTER SCREEN ==================== -->
-    <div id="auth-view" class="w-full h-full flex items-center justify-center p-4 tg-wallpaper-light dark:tg-wallpaper-dark">
-        <div class="max-w-md w-full bg-white/95 dark:bg-tg-darkHeader/95 backdrop-blur-md p-7 sm:p-8 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800">
-            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br from-[#5288c1] to-[#2b5278] flex items-center justify-center shadow-lg shadow-tg-accent/25">
-                <span class="text-white font-extrabold text-2xl tracking-tight select-none">UM</span>
-            </div>
+    <!-- ==================== VIEW 1: LOGIN & REGISTER 4D SCREEN ==================== -->
+    <div id="auth-view" class="login-4d-stage relative w-full h-full flex items-center justify-center p-4 overflow-hidden">
+        <!-- Lapisan Kedalaman 4D -->
+        <div class="hyper-grid-4d" id="grid-4d-layer"></div>
+        <div class="orb-4d orb-4d-cyan" id="orb-cyan"></div>
+        <div class="orb-4d orb-4d-violet" id="orb-violet"></div>
+        <div class="orb-4d orb-4d-gold" id="orb-gold"></div>
 
-            <h1 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-1">Ucup Messenger</h1>
-            <p class="text-xs text-center text-gray-500 dark:text-[#8696a7] mb-6">
-                Masuk atau daftar akun baru dengan username &amp; password
-            </p>
+        <!-- Kartu Login 4D -->
+        <div id="login-4d-card-wrapper" class="card-4d-wrapper relative z-10 max-w-md w-full">
+            <div class="card-4d-surface bg-white/80 dark:bg-[#0d1426]/80 backdrop-blur-2xl p-7 sm:p-8 rounded-[28px] border border-white/50 dark:border-indigo-400/20">
+                <div id="card-4d-glare" class="card-4d-glare"></div>
 
-            <!-- Tab Switcher Login / Daftar -->
-            <div class="grid grid-cols-2 p-1 rounded-2xl bg-gray-100 dark:bg-tg-darkBg mb-5">
-                <button type="button" id="tab-login-btn" class="py-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all">
-                    Masuk (Login)
-                </button>
-                <button type="button" id="tab-register-btn" class="py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all">
-                    Daftar Baru
-                </button>
-            </div>
+                <!-- Robot Mini Mengikuti Kursor -->
+                <div id="mini-robot-wrap" class="mini-robot-wrap depth-layer-3 relative z-10 flex flex-col items-center mb-3 select-none">
+                    <!-- Antena -->
+                    <div class="w-0.5 h-3 bg-gradient-to-t from-indigo-500 to-sky-400 relative">
+                        <span class="robot-antenna-tip w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-400 to-fuchsia-400 block -ml-1 -mt-2"></span>
+                    </div>
+                    <!-- Kepala Robot -->
+                    <div class="w-20 h-14 rounded-2xl bg-gradient-to-br from-slate-800 via-[#101932] to-indigo-950 dark:from-[#121c36] dark:via-[#0b1224] dark:to-[#181033] p-2 shadow-xl shadow-indigo-600/30 border border-indigo-400/35 flex flex-col items-center justify-between relative">
+                        <!-- Telinga Samping -->
+                        <span class="w-1.5 h-5 rounded-l-md bg-gradient-to-b from-sky-400 to-indigo-500 absolute -left-1.5 top-4"></span>
+                        <span class="w-1.5 h-5 rounded-r-md bg-gradient-to-b from-violet-400 to-fuchsia-500 absolute -right-1.5 top-4"></span>
 
-            <form id="auth-form" class="space-y-4">
-                <div id="register-name-group" class="hidden">
-                    <label class="block text-xs font-medium text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Tampilan</label>
-                    <input type="text" id="auth-displayname" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none transition-colors">
-                </div>
+                        <!-- Visor Mata -->
+                        <div class="w-full h-8 rounded-xl bg-[#050914] border border-white/10 flex items-center justify-around px-2 relative overflow-hidden">
+                            <!-- Mata Kiri -->
+                            <div class="w-5 h-5 rounded-full bg-sky-400/20 flex items-center justify-center relative overflow-hidden">
+                                <span id="robot-pupil-left" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-cyan-300 to-indigo-300 shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
+                                <span class="robot-eye-lid absolute inset-0 bg-indigo-950/95"></span>
+                            </div>
+                            <!-- Mata Kanan -->
+                            <div class="w-5 h-5 rounded-full bg-violet-400/20 flex items-center justify-center relative overflow-hidden">
+                                <span id="robot-pupil-right" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-violet-300 via-fuchsia-300 to-sky-300 shadow-[0_0_8px_rgba(192,132,252,0.9)]"></span>
+                                <span class="robot-eye-lid absolute inset-0 bg-indigo-950/95"></span>
+                            </div>
+                        </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-gray-600 dark:text-[#8696a7] mb-1.5">Username</label>
-                    <div class="relative flex items-center">
-                        <span class="absolute left-3.5 text-sm font-semibold text-gray-400">@</span>
-                        <input type="text" id="auth-username" required autocomplete="username" placeholder="username_kamu" class="w-full pl-8 pr-4 py-3 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none transition-colors lowercase">
+                        <!-- Indikator LED Mulut -->
+                        <div class="flex items-center gap-1">
+                            <span class="w-1.5 h-1 rounded-full bg-sky-400/80"></span>
+                            <span class="w-4 h-1 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400"></span>
+                            <span class="w-1.5 h-1 rounded-full bg-fuchsia-400/80"></span>
+                        </div>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-gray-600 dark:text-[#8696a7] mb-1.5">Password</label>
-                    <input type="password" id="auth-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none transition-colors">
+                <div class="depth-layer-2 relative z-10 text-center mb-6">
+                    <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-800 to-violet-800 dark:from-white dark:via-sky-200 dark:to-violet-200 bg-clip-text text-transparent">
+                        Ucup Messenger
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        Masuk atau daftar akun baru dengan username &amp; password
+                    </p>
                 </div>
 
-                <div id="auth-error-box" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-medium"></div>
-
-                <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-tg-accent hover:bg-tg-accentHover active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-tg-accent/25 transition-all">
-                    Masuk ke Akun
-                </button>
-            </form>
-
-            <div class="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs text-gray-500 dark:text-[#708499]">
-                <div class="flex items-center gap-1.5">
-                    <span id="auth-server-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span id="auth-server-text">Menyambung server...</span>
+                <!-- Tab Switcher Login / Daftar -->
+                <div class="depth-layer-1 relative z-10 grid grid-cols-2 p-1 rounded-2xl bg-slate-200/75 dark:bg-[#070c18]/90 border border-slate-300/60 dark:border-white/10 mb-5">
+                    <button type="button" id="tab-login-btn" class="py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all">
+                        Masuk (Login)
+                    </button>
+                    <button type="button" id="tab-register-btn" class="py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Daftar Baru
+                    </button>
                 </div>
-                <button type="button" id="auth-theme-btn" class="text-tg-accent hover:underline font-medium">Ganti Tema</button>
+
+                <form id="auth-form" class="depth-layer-1 relative z-10 space-y-4">
+                    <div id="register-name-group" class="hidden">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Tampilan</label>
+                        <input type="text" id="auth-displayname" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-[#070c18]/85 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Username</label>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-3.5 text-sm font-bold text-indigo-500 dark:text-indigo-400">@</span>
+                            <input type="text" id="auth-username" required autocomplete="username" placeholder="username_kamu" class="w-full pl-8 pr-4 py-3 rounded-xl bg-white/80 dark:bg-[#070c18]/85 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none transition-all lowercase">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
+                        <input type="password" id="auth-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-[#070c18]/85 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none transition-all">
+                    </div>
+
+                    <div id="auth-error-box" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-medium"></div>
+
+                    <button type="submit" id="auth-submit-btn" class="gradient-btn-luxury w-full py-3.5 rounded-2xl active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-lg shadow-indigo-600/30 transition-all">
+                        Masuk ke Akun
+                    </button>
+                </form>
+
+                <div class="depth-layer-1 relative z-10 mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <div class="flex items-center gap-1.5">
+                        <span id="auth-server-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="auth-server-text">Menyambung server...</span>
+                    </div>
+                    <button type="button" id="auth-theme-btn" class="font-semibold bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+                        Ganti Tema
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ==================== VIEW 2: MAIN TELEGRAM WORKSPACE ==================== -->
-    <div id="messenger-view" class="hidden w-full h-full md:max-w-6xl md:h-[94vh] md:rounded-2xl md:shadow-2xl overflow-hidden flex bg-white dark:bg-tg-darkBg border-0 md:border border-gray-200 dark:border-gray-800 relative">
+    <div id="messenger-view" class="hidden w-full h-full md:max-w-6xl md:h-[94vh] md:rounded-3xl md:shadow-2xl overflow-hidden flex bg-white/95 dark:bg-tg-darkBg border-0 md:border border-slate-200/80 dark:border-tg-darkBorder relative">
 
         <!-- ========== LEFT SIDEBAR: SEARCH USERNAME, CREATE GROUP & HISTORY CHAT ========== -->
-        <aside id="sidebar-panel" class="w-full md:w-[340px] lg:w-[370px] h-full bg-white dark:bg-tg-darkSidebar border-r border-gray-200 dark:border-tg-darkBorder flex flex-col shrink-0 z-10">
+        <aside id="sidebar-panel" class="w-full md:w-[340px] lg:w-[370px] h-full bg-gradient-to-b from-white via-slate-50/90 to-indigo-50/40 dark:from-[#0e1629] dark:via-[#0b1120] dark:to-[#110d24] border-r border-slate-200/80 dark:border-tg-darkBorder flex flex-col shrink-0 z-10">
             
             <!-- Top Sidebar Profile & Actions -->
-            <div class="h-16 px-4 border-b border-gray-200 dark:border-tg-darkBorder flex items-center justify-between gap-2 shrink-0">
-                <button type="button" id="open-profile-modal-btn" title="Edit Profil & Biodata" class="flex items-center gap-2.5 min-w-0 text-left group rounded-xl p-1 -ml-1 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
-                    <div id="my-avatar-badge" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden relative">
+            <div class="h-16 px-4 border-b border-slate-200/80 dark:border-tg-darkBorder flex items-center justify-between gap-2 shrink-0 bg-white/60 dark:bg-tg-darkHeader/70 backdrop-blur-md">
+                <button type="button" id="open-profile-modal-btn" title="Edit Profil & Biodata" class="flex items-center gap-2.5 min-w-0 text-left group rounded-xl p-1 -ml-1 hover:bg-indigo-500/10 transition-colors">
+                    <div id="my-avatar-badge" class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden relative shadow-md shadow-indigo-500/25">
                         U
                     </div>
                     <div class="truncate">
                         <div class="flex items-center gap-1">
-                            <span id="my-display-name" class="text-sm font-semibold text-gray-900 dark:text-white truncate group-hover:text-tg-accent transition-colors">Pengguna</span>
-                            <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-tg-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <span id="my-display-name" class="text-sm font-semibold text-slate-900 dark:text-white truncate group-hover:text-indigo-500 transition-colors">Pengguna</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
                             </svg>
                         </div>
-                        <div id="my-bio-preview" class="text-xs text-gray-500 dark:text-[#708499] truncate">@username</div>
+                        <div id="my-bio-preview" class="text-xs text-slate-500 dark:text-slate-400 truncate">@username</div>
                     </div>
                 </button>
 
                 <div class="flex items-center gap-1 shrink-0">
                     <!-- Tombol Buat Grup Baru -->
-                    <button type="button" id="open-create-group-btn" title="Buat Grup Baru" class="p-2 rounded-full text-gray-500 hover:text-tg-accent dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
+                    <button type="button" id="open-create-group-btn" title="Buat Grup Baru" class="p-2 rounded-full text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-white hover:bg-indigo-500/10 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         </svg>
                     </button>
 
                     <!-- Tombol Toggle Tema -->
-                    <button type="button" id="theme-toggle-btn" title="Ganti Tema" class="p-2 rounded-full text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
+                    <button type="button" id="theme-toggle-btn" title="Ganti Tema" class="p-2 rounded-full text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-indigo-500/10 transition-colors">
                         <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
                         </svg>
@@ -184,7 +403,7 @@
                     </button>
 
                     <!-- Tombol Logout -->
-                    <button type="button" id="logout-btn" title="Keluar Akun" class="p-2 rounded-full text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
+                    <button type="button" id="logout-btn" title="Keluar Akun" class="p-2 rounded-full text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                         </svg>
@@ -194,26 +413,26 @@
 
             <!-- Menu Mode Navigasi Sidebar (Obrolan vs Teman vs Anonymous Random) -->
             <div class="px-3 pt-3 pb-1 shrink-0">
-                <div class="grid grid-cols-3 p-1 rounded-2xl bg-gray-100 dark:bg-tg-darkBg gap-0.5">
-                    <button type="button" id="nav-chats-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1">
+                <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#070b15] border border-slate-300/40 dark:border-white/5 gap-0.5">
+                    <button type="button" id="nav-chats-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs transition-all flex items-center justify-center gap-1">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                         </svg>
                         <span>Obrolan</span>
                     </button>
-                    <button type="button" id="nav-friends-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1">
+                    <button type="button" id="nav-friends-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center gap-1">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                         </svg>
                         <span>Teman</span>
-                        <span id="friend-req-badge" class="hidden px-1.5 min-w-[16px] h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center">0</span>
+                        <span id="friend-req-badge" class="hidden px-1.5 min-w-[16px] h-4 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
                     </button>
-                    <button type="button" id="nav-anon-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1">
+                    <button type="button" id="nav-anon-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center gap-1">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                         <span>Anonim</span>
-                        <span id="anon-searching-dot" class="hidden w-2 h-2 rounded-full bg-tg-online animate-ping"></span>
+                        <span id="anon-searching-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     </button>
                 </div>
             </div>
@@ -221,13 +440,13 @@
             <!-- PANEL MODE 1: PENCARIAN USERNAME & HISTORY CHAT -->
             <div id="sidebar-chats-mode" class="flex-1 flex flex-col min-h-0">
                 <!-- Kolom Pencarian Username -->
-                <div class="p-3 border-b border-gray-200/70 dark:border-tg-darkBorder shrink-0">
-                    <div class="relative flex items-center bg-gray-100 dark:bg-tg-darkInput rounded-2xl px-3.5 py-2 border border-transparent focus-within:border-tg-accent transition-colors">
-                        <svg class="w-4 h-4 text-gray-400 dark:text-[#708499] mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="p-3 border-b border-slate-200/70 dark:border-tg-darkBorder shrink-0">
+                    <div class="relative flex items-center bg-white/90 dark:bg-tg-darkInput rounded-2xl px-3.5 py-2 border border-slate-200/80 dark:border-white/10 focus-within:border-indigo-500 transition-colors">
+                        <svg class="w-4 h-4 text-slate-400 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
-                        <input type="text" id="username-search-input" placeholder="Cari @username untuk chat private..." class="w-full bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#708499] focus:outline-none">
-                        <button type="button" id="clear-search-btn" class="hidden text-gray-400 hover:text-gray-600 dark:hover:text-white ml-1">
+                        <input type="text" id="username-search-input" placeholder="Cari @username untuk chat private..." class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none">
+                        <button type="button" id="clear-search-btn" class="hidden text-slate-400 hover:text-slate-600 dark:hover:text-white ml-1">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
@@ -235,9 +454,9 @@
                     </div>
                 </div>
 
-                <!-- Hasil Pencarian Username (Muncul saat mengetik di kolom pencarian) -->
-                <div id="search-results-section" class="hidden flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800/60">
-                    <div class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-tg-accent bg-gray-50 dark:bg-tg-darkBg/50">
+                <!-- Hasil Pencarian Username -->
+                <div id="search-results-section" class="hidden flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+                    <div class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-500 bg-indigo-500/5">
                         Hasil Pencarian Username
                     </div>
                     <div id="search-results-list" class="p-2 space-y-1"></div>
@@ -246,31 +465,27 @@
                 <!-- Daftar History Chat (Private & Grup) -->
                 <div id="chat-history-section" class="flex-1 overflow-y-auto">
                     <div class="px-4 py-2 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499]">Riwayat Obrolan</span>
-                        <button type="button" id="quick-group-link" class="text-[11px] font-semibold text-tg-accent hover:underline">+ Buat Grup</button>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Riwayat Obrolan</span>
+                        <button type="button" id="quick-group-link" class="text-[11px] font-semibold text-indigo-500 hover:underline">+ Buat Grup</button>
                     </div>
-                    <div id="chat-history-list" class="px-2 pb-4 space-y-1">
-                        <!-- Item riwayat obrolan dirender via JS -->
-                    </div>
+                    <div id="chat-history-list" class="px-2 pb-4 space-y-1"></div>
                 </div>
             </div>
 
             <!-- PANEL MODE 2: PERTEMANAN & PERMINTAAN TEMAN -->
             <div id="sidebar-friends-mode" class="hidden flex-1 flex flex-col min-h-0 overflow-y-auto p-3 space-y-4">
-                <!-- Permintaan Pertemanan Masuk -->
                 <div id="incoming-requests-section" class="space-y-1.5">
                     <div class="px-1 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-tg-accent">Permintaan Pertemanan</span>
-                        <span id="incoming-requests-count" class="text-[11px] font-semibold text-gray-400">0</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-500">Permintaan Pertemanan</span>
+                        <span id="incoming-requests-count" class="text-[11px] font-semibold text-slate-400">0</span>
                     </div>
                     <div id="incoming-requests-list" class="space-y-1.5"></div>
                 </div>
 
-                <!-- Daftar Teman Saya -->
                 <div class="space-y-1.5">
                     <div class="px-1 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499]">Daftar Teman</span>
-                        <span id="friends-total-count" class="text-[11px] font-semibold text-gray-400">0</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Teman</span>
+                        <span id="friends-total-count" class="text-[11px] font-semibold text-slate-400">0</span>
                     </div>
                     <div id="friends-list-container" class="space-y-1"></div>
                 </div>
@@ -279,25 +494,24 @@
             <!-- PANEL MODE 3: ANONYMOUS RANDOM CHAT -->
             <div id="sidebar-anon-mode" class="hidden flex-1 flex flex-col justify-between p-4 overflow-y-auto">
                 <div class="space-y-4">
-                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#2b5278]/20 to-[#5288c1]/10 border border-tg-accent/25 text-center">
-                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white flex items-center justify-center shadow-md">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-600/15 via-indigo-600/15 to-fuchsia-600/15 border border-indigo-500/25 text-center">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                             </svg>
                         </div>
-                        <h3 class="text-sm font-bold text-gray-900 dark:text-white">Anonymous Random Chat</h3>
-                        <p class="text-xs text-gray-500 dark:text-[#8696a7] mt-1 leading-relaxed">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Anonymous Random Chat</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                             Terhubung secara acak dengan pengguna lain yang juga sedang mencari partner. Identitas dan foto profilmu disembunyikan.
                         </p>
-                        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-tg-darkBg text-[11px] font-medium text-gray-600 dark:text-[#8696a7]">
-                            <span class="w-2 h-2 rounded-full bg-tg-online"></span>
+                        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-tg-darkBg text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             <span id="anon-queue-count-text">0 orang sedang mencari</span>
                         </div>
                     </div>
 
-                    <!-- State Idle: Tombol Mulai Cari -->
                     <div id="anon-idle-panel" class="space-y-2.5">
-                        <button type="button" id="start-anon-search-btn" class="w-full py-3.5 px-4 rounded-2xl bg-tg-accent hover:bg-tg-accentHover active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-tg-accent/25 transition-all flex items-center justify-center gap-2">
+                        <button type="button" id="start-anon-search-btn" class="gradient-btn-luxury w-full py-3.5 px-4 rounded-2xl active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
@@ -305,11 +519,10 @@
                         </button>
                     </div>
 
-                    <!-- State Searching: Animasi Radar Pencarian -->
-                    <div id="anon-searching-panel" class="hidden p-5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg/80 border border-gray-200 dark:border-gray-800 text-center space-y-3">
+                    <div id="anon-searching-panel" class="hidden p-5 rounded-2xl bg-white/80 dark:bg-tg-darkBg/80 border border-slate-200 dark:border-white/10 text-center space-y-3">
                         <div class="relative w-14 h-14 mx-auto flex items-center justify-center">
-                            <span class="absolute inset-0 rounded-full bg-tg-accent/25 animate-ping"></span>
-                            <span class="relative w-10 h-10 rounded-full bg-tg-accent text-white flex items-center justify-center">
+                            <span class="absolute inset-0 rounded-full bg-indigo-500/25 animate-ping"></span>
+                            <span class="relative w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-violet-600 text-white flex items-center justify-center">
                                 <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
@@ -317,25 +530,24 @@
                             </span>
                         </div>
                         <div>
-                            <p class="text-sm font-semibold text-gray-900 dark:text-white">Mencari partner acak...</p>
-                            <p class="text-[11px] text-gray-500 dark:text-[#708499] mt-0.5">Menunggu pengguna lain yang menekan tombol cari</p>
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">Mencari partner acak...</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Menunggu pengguna lain yang menekan tombol cari</p>
                         </div>
                         <button type="button" id="cancel-anon-search-btn" class="w-full py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
                             Batalkan Pencarian
                         </button>
                     </div>
 
-                    <!-- State Active Anon Chat: Shortcut ke Ruang Obrolan -->
                     <div id="anon-active-panel" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-tg-online animate-pulse"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                             <div class="min-w-0">
-                                <p class="text-xs font-bold text-gray-900 dark:text-white">Terhubung dengan Partner Anonim</p>
-                                <p class="text-[11px] text-gray-500 dark:text-[#8696a7]">Sesi chat sementara sedang aktif</p>
+                                <p class="text-xs font-bold text-slate-900 dark:text-white">Terhubung dengan Partner Anonim</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Sesi chat sementara sedang aktif</p>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
-                            <button type="button" id="open-active-anon-btn" class="py-2 px-3 rounded-xl bg-tg-accent text-white text-xs font-semibold hover:bg-tg-accentHover transition-colors">
+                            <button type="button" id="open-active-anon-btn" class="py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors">
                                 Buka Chat
                             </button>
                             <button type="button" id="sidebar-stop-anon-btn" class="py-2 px-3 rounded-xl bg-red-500/15 text-red-500 text-xs font-semibold hover:bg-red-500/25 transition-colors">
@@ -345,7 +557,7 @@
                     </div>
                 </div>
 
-                <div class="pt-4 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-400 dark:text-[#6c7f93] text-center">
+                <div class="pt-4 border-t border-slate-200/70 dark:border-white/10 text-[11px] text-slate-400 text-center">
                     Riwayat obrolan anonim otomatis dihapus saat sesi diakhiri.
                 </div>
             </div>
@@ -354,61 +566,56 @@
         <!-- ========== RIGHT PANEL: ACTIVE CHAT ROOM ========== -->
         <main id="chat-main-panel" class="hidden md:flex flex-1 flex-col h-full min-w-0 tg-wallpaper-light dark:tg-wallpaper-dark relative">
             
-            <!-- Placeholder Saat Belum Memilih Obrolan (Desktop) -->
             <div id="empty-chat-placeholder" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                <div class="px-5 py-2.5 rounded-full bg-black/25 dark:bg-[#182533]/90 backdrop-blur-xs text-white dark:text-[#d0dce8] text-sm font-medium shadow-xs">
+                <div class="px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#11192e]/90 backdrop-blur-md text-slate-700 dark:text-slate-200 text-sm font-medium border border-slate-200/80 dark:border-white/10 shadow-sm">
                     Pilih obrolan di samping atau cari @username untuk mulai chat private
                 </div>
             </div>
 
-            <!-- Active Room Container -->
             <div id="active-room-container" class="hidden flex-1 flex-col h-full min-h-0">
                 
                 <!-- Chat Header -->
-                <header class="h-16 px-3 sm:px-4 bg-white dark:bg-tg-darkHeader border-b border-gray-200 dark:border-tg-darkBorder flex items-center justify-between shrink-0 z-20">
+                <header class="h-16 px-3 sm:px-4 bg-white/85 dark:bg-tg-darkHeader/85 backdrop-blur-md border-b border-slate-200/80 dark:border-tg-darkBorder flex items-center justify-between shrink-0 z-20">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <!-- Tombol Kembali (Mobile Only) -->
-                        <button type="button" id="mobile-back-btn" class="md:hidden p-2 -ml-1 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover">
+                        <button type="button" id="mobile-back-btn" class="md:hidden p-2 -ml-1 rounded-full text-slate-600 dark:text-slate-300 hover:bg-indigo-500/10">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                             </svg>
                         </button>
 
-                        <!-- Avatar Partner / Grup -->
-                        <div id="room-avatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden">
+                        <div id="room-avatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden shadow-sm">
                             <span id="room-avatar-text">P</span>
-                            <span id="room-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkHeader rounded-full"></span>
+                            <span id="room-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-white dark:border-tg-darkHeader rounded-full"></span>
                         </div>
 
                         <div class="truncate">
                             <div class="flex items-center gap-2">
-                                <h2 id="room-title" class="font-semibold text-base text-gray-900 dark:text-white truncate">Nama Obrolan</h2>
-                                <span id="room-type-badge" class="hidden text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-tg-accent/15 text-tg-accent">GRUP</span>
+                                <h2 id="room-title" class="font-semibold text-base text-slate-900 dark:text-white truncate">Nama Obrolan</h2>
+                                <span id="room-type-badge" class="hidden text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-500 dark:text-indigo-300">GRUP</span>
                             </div>
-                            <div id="room-subtitle" class="text-xs text-gray-500 dark:text-[#708499] truncate">
+                            <div id="room-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
                                 status
                             </div>
                         </div>
                     </div>
 
-                    <!-- Info Anggota Grup / Profil Partner / Kontrol Anonymous -->
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="header-friend-action-btn" class="hidden px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-xs font-semibold text-tg-accent transition-colors">
+                        <button type="button" id="header-friend-action-btn" class="hidden px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-xs font-semibold text-indigo-600 dark:text-indigo-300 transition-colors">
                             + Berteman
                         </button>
-                        <button type="button" id="peer-profile-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-tg-accent transition-colors">
+                        <button type="button" id="peer-profile-btn" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-tg-darkHover text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-500 transition-colors">
                             Profil
                         </button>
                         <button type="button" id="delete-private-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-xs font-semibold text-red-500 transition-colors">
                             Hapus Chat
                         </button>
-                        <button type="button" id="group-info-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-tg-accent transition-colors">
+                        <button type="button" id="group-info-btn" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-tg-darkHover text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-500 transition-colors">
                             Anggota
                         </button>
-                        <button type="button" id="anon-clear-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover hover:text-red-500 text-xs font-semibold text-gray-700 dark:text-gray-200 transition-colors">
+                        <button type="button" id="anon-clear-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-tg-darkHover hover:text-red-500 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
                             Hapus Chat
                         </button>
-                        <button type="button" id="anon-next-btn" class="hidden px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-xs font-semibold text-tg-accent transition-colors">
+                        <button type="button" id="anon-next-btn" class="hidden px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-xs font-semibold text-indigo-500 transition-colors">
                             Next
                         </button>
                         <button type="button" id="anon-stop-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-500 transition-colors">
@@ -417,11 +624,11 @@
                     </div>
                 </header>
 
-                <!-- Banner Konfirmasi Hapus Chat (Tanpa alert/confirm) -->
+                <!-- Banner Konfirmasi Hapus Chat -->
                 <div id="delete-chat-confirm-banner" class="hidden px-4 py-2.5 bg-red-500/10 border-b border-red-500/25 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
                     <span id="delete-chat-confirm-msg" class="text-xs font-medium text-red-500">Hapus riwayat chat ini?</span>
                     <div class="flex items-center gap-2">
-                        <button type="button" id="cancel-delete-chat-btn" class="px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10">
+                        <button type="button" id="cancel-delete-chat-btn" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10">
                             Batal
                         </button>
                         <button type="button" id="confirm-delete-for-me-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-500">
@@ -437,14 +644,14 @@
                 <div id="messages-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-2.5 flex flex-col"></div>
 
                 <!-- Reply Preview Bar -->
-                <div id="reply-preview-bar" class="hidden px-4 py-2 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-center justify-between gap-3 shrink-0 z-20">
-                    <div class="flex items-center gap-2.5 min-w-0 border-l-2 border-tg-accent pl-2.5">
+                <div id="reply-preview-bar" class="hidden px-4 py-2 bg-white/90 dark:bg-tg-darkHeader/90 backdrop-blur-md border-t border-slate-200 dark:border-tg-darkBorder flex items-center justify-between gap-3 shrink-0 z-20">
+                    <div class="flex items-center gap-2.5 min-w-0 border-l-2 border-indigo-500 pl-2.5">
                         <div class="truncate">
-                            <div id="reply-preview-sender" class="text-xs font-semibold text-tg-accent">Membalas</div>
-                            <div id="reply-preview-text" class="text-xs text-gray-600 dark:text-gray-300 truncate">Isi pesan...</div>
+                            <div id="reply-preview-sender" class="text-xs font-semibold text-indigo-500">Membalas</div>
+                            <div id="reply-preview-text" class="text-xs text-slate-600 dark:text-slate-300 truncate">Isi pesan...</div>
                         </div>
                     </div>
-                    <button type="button" id="cancel-reply-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-tg-darkHover shrink-0">
+                    <button type="button" id="cancel-reply-btn" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-tg-darkHover shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
@@ -452,56 +659,52 @@
                 </div>
 
                 <!-- Input Area -->
-                <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-gray-200 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20 relative">
+                <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white/85 dark:bg-tg-darkHeader/85 backdrop-blur-md border-t border-slate-200/80 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20 relative">
                     <input type="file" id="photo-file-input" accept="image/*" class="hidden">
 
-                    <!-- Popover Timer Foto (2, 3, 5, 10 Detik) -->
-                    <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-2.5 z-30 w-56 animate-[msgPop_0.15s_ease-out]">
-                        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] px-2 pb-1.5">
+                    <!-- Popover Timer Foto -->
+                    <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl p-2.5 z-30 w-56 animate-[msgPop_0.15s_ease-out]">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 pb-1.5">
                             Timer Hapus Otomatis
                         </div>
                         <div class="grid grid-cols-4 gap-1.5 mb-2">
-                            <button type="button" data-seconds="2" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors">2d</button>
-                            <button type="button" data-seconds="3" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">3d</button>
-                            <button type="button" data-seconds="5" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">5d</button>
-                            <button type="button" data-seconds="10" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-tg-accent transition-colors">10d</button>
+                            <button type="button" data-seconds="2" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-600 text-white transition-colors">2d</button>
+                            <button type="button" data-seconds="3" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">3d</button>
+                            <button type="button" data-seconds="5" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">5d</button>
+                            <button type="button" data-seconds="10" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">10d</button>
                         </div>
-                        <button type="button" id="choose-photo-file-btn" class="w-full py-2 px-3 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                        <button type="button" id="choose-photo-file-btn" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
                             <span>Pilih Foto (<span id="selected-timer-label">2</span> detik)</span>
                         </button>
                     </div>
 
-                    <!-- Tombol Kirim Foto Ber-timer -->
-                    <button type="button" id="attach-photo-btn" title="Kirim Foto Timer" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0 relative">
+                    <button type="button" id="attach-photo-btn" title="Kirim Foto Timer" class="p-2.5 rounded-full text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors shrink-0 relative">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <span id="photo-timer-badge" class="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center shadow-xs">2d</span>
+                        <span id="photo-timer-badge" class="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-4 rounded-full bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center shadow-xs">2d</span>
                     </button>
 
                     <!-- Popover Emoji Picker -->
-                    <div id="emoji-picker-popover" class="hidden absolute bottom-16 left-12 bg-white dark:bg-tg-darkHeader border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-2.5 z-30 w-64 animate-[msgPop_0.15s_ease-out]">
-                        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] px-1.5 pb-1.5">
+                    <div id="emoji-picker-popover" class="hidden absolute bottom-16 left-12 bg-white dark:bg-tg-darkHeader border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl p-2.5 z-30 w-64 animate-[msgPop_0.15s_ease-out]">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1.5 pb-1.5">
                             Pilih Emoji
                         </div>
                         <div id="emoji-grid" class="grid grid-cols-8 gap-1 max-h-44 overflow-y-auto text-lg"></div>
                     </div>
 
-                    <!-- Tombol Emoji -->
-                    <button type="button" id="emoji-picker-btn" title="Pilih Emoji" class="p-2.5 rounded-full text-gray-500 hover:text-tg-accent dark:text-[#708499] dark:hover:text-tg-accent transition-colors shrink-0">
+                    <button type="button" id="emoji-picker-btn" title="Pilih Emoji" class="p-2.5 rounded-full text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                     </button>
 
-                    <!-- Kolom Teks Pesan -->
-                    <div class="flex-1 bg-gray-100 dark:bg-tg-darkInput rounded-2xl px-4 py-2.5 flex items-center">
-                        <input type="text" id="message-input" autocomplete="off" placeholder="Tulis pesan..." class="w-full bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#708499] focus:outline-none">
+                    <div class="flex-1 bg-slate-100 dark:bg-tg-darkInput rounded-2xl px-4 py-2.5 flex items-center border border-transparent focus-within:border-indigo-500/60 transition-colors">
+                        <input type="text" id="message-input" autocomplete="off" placeholder="Tulis pesan..." class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none">
                     </div>
 
-                    <!-- Tombol Kirim -->
-                    <button type="submit" id="send-message-btn" title="Kirim Pesan" class="p-3 rounded-full bg-tg-accent hover:bg-tg-accentHover active:scale-95 text-white shadow-md transition-all shrink-0">
+                    <button type="submit" id="send-message-btn" title="Kirim Pesan" class="p-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-95 text-white shadow-md shadow-indigo-500/25 transition-all shrink-0">
                         <svg class="w-5 h-5 translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                         </svg>
@@ -513,82 +716,80 @@
 
     <!-- ==================== MODAL BUAT GRUP BARU ==================== -->
     <div id="create-group-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out]">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-white/10 animate-[msgPop_0.15s_ease-out]">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Buat Grup Baru</h3>
-                <button type="button" id="close-group-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Buat Grup Baru</h3>
+                <button type="button" id="close-group-modal-btn" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
-            <!-- Foto Grup Saat Buat Baru -->
             <div class="flex items-center gap-3.5 mb-4">
-                <div id="create-group-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0 shadow-md border-2 border-tg-accent/30">
+                <div id="create-group-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0 shadow-md border-2 border-indigo-500/30">
                     GR
                 </div>
                 <input type="file" id="create-group-photo-input" accept="image/*" class="hidden">
                 <div class="space-y-1.5">
                     <div class="flex items-center gap-2">
-                        <button type="button" id="select-create-group-photo-btn" class="px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-xs font-semibold transition-colors">
+                        <button type="button" id="select-create-group-photo-btn" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-xs font-semibold transition-colors">
                             Pasang Foto Grup
                         </button>
                         <button type="button" id="remove-create-group-photo-btn" class="hidden px-2.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
                             Hapus
                         </button>
                     </div>
-                    <p class="text-[11px] text-gray-400">Opsional. Ikon grup akan ditampilkan di daftar obrolan.</p>
+                    <p class="text-[11px] text-slate-400">Opsional. Ikon grup akan ditampilkan di daftar obrolan.</p>
                 </div>
             </div>
 
             <div class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Grup</label>
-                    <input type="text" id="group-name-input" placeholder="Contoh: Tongkrongan Malam" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Grup</label>
+                    <input type="text" id="group-name-input" placeholder="Contoh: Tongkrongan Malam" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-sm text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none">
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <label class="text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Pilih Anggota</label>
-                        <span id="selected-members-count" class="text-[11px] font-semibold text-tg-accent">0 dipilih</span>
+                        <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Pilih Anggota</label>
+                        <span id="selected-members-count" class="text-[11px] font-semibold text-indigo-500">0 dipilih</span>
                     </div>
-                    <input type="text" id="group-member-filter" placeholder="Filter @username anggota..." class="w-full px-3 py-2 mb-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-xs text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
-                    <div id="group-users-checklist" class="max-h-48 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800"></div>
+                    <input type="text" id="group-member-filter" placeholder="Filter @username anggota..." class="w-full px-3 py-2 mb-2 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-xs text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none">
+                    <div id="group-users-checklist" class="max-h-48 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"></div>
                 </div>
             </div>
 
             <div id="group-modal-error" class="hidden mt-3 text-xs font-medium text-red-500"></div>
 
-            <div class="mt-5 pt-3 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2">
-                <button type="button" id="cancel-group-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover">Batal</button>
-                <button type="button" id="submit-create-group-btn" class="px-5 py-2 rounded-xl text-sm font-semibold bg-tg-accent hover:bg-tg-accentHover text-white shadow-md">Buat Grup</button>
+            <div class="mt-5 pt-3 border-t border-slate-100 dark:border-white/10 flex justify-end gap-2">
+                <button type="button" id="cancel-group-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-tg-darkHover">Batal</button>
+                <button type="button" id="submit-create-group-btn" class="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md">Buat Grup</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL KELOLA GRUP (FOTO, TAMBAH ANGGOTA, HAPUS/KELUAR) ==================== -->
+    <!-- ==================== MODAL KELOLA GRUP ==================== -->
     <div id="group-members-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] max-h-[88vh] overflow-y-auto space-y-4">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-white/10 animate-[msgPop_0.15s_ease-out] max-h-[88vh] overflow-y-auto space-y-4">
             <div class="flex items-center justify-between">
-                <h3 id="modal-group-title" class="text-lg font-bold text-gray-900 dark:text-white">Kelola Grup</h3>
-                <button type="button" id="close-members-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
+                <h3 id="modal-group-title" class="text-lg font-bold text-slate-900 dark:text-white">Kelola Grup</h3>
+                <button type="button" id="close-members-modal-btn" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
-            <!-- Foto & Nama Grup -->
-            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-gray-50 dark:bg-tg-darkBg border border-gray-100 dark:border-gray-800">
-                <div id="manage-group-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0">
+            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 dark:bg-tg-darkBg border border-slate-100 dark:border-white/10">
+                <div id="manage-group-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0">
                     GR
                 </div>
                 <div class="min-w-0 flex-1 space-y-1.5">
-                    <div id="manage-group-name-label" class="text-sm font-bold text-gray-900 dark:text-white truncate">Nama Grup</div>
+                    <div id="manage-group-name-label" class="text-sm font-bold text-slate-900 dark:text-white truncate">Nama Grup</div>
                     <input type="file" id="manage-group-photo-input" accept="image/*" class="hidden">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" id="change-group-photo-btn" class="px-2.5 py-1 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-[11px] font-semibold transition-colors">
+                        <button type="button" id="change-group-photo-btn" class="px-2.5 py-1 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-[11px] font-semibold transition-colors">
                             Ubah Foto
                         </button>
                         <button type="button" id="remove-group-photo-btn" class="hidden px-2.5 py-1 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-[11px] font-semibold transition-colors">
@@ -600,34 +801,30 @@
 
             <div id="manage-group-feedback" class="hidden px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-500"></div>
 
-            <!-- Tambah Anggota Grup -->
             <div class="space-y-2">
-                <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Tambah Anggota (@username)</label>
-                <input type="text" id="add-member-search-input" placeholder="Cari @username untuk ditambahkan..." class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-xs text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
-                <div id="add-member-candidates-list" class="max-h-36 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-800 px-3 divide-y divide-gray-100 dark:divide-gray-800"></div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Tambah Anggota (@username)</label>
+                <input type="text" id="add-member-search-input" placeholder="Cari @username untuk ditambahkan..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-xs text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none">
+                <div id="add-member-candidates-list" class="max-h-36 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10 px-3 divide-y divide-slate-100 dark:divide-white/5"></div>
             </div>
 
-            <!-- Daftar Anggota Saat Ini -->
             <div class="space-y-1.5">
-                <div id="modal-members-count-label" class="text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Anggota Saat Ini</div>
-                <div id="modal-group-members-list" class="max-h-40 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800"></div>
+                <div id="modal-members-count-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Anggota Saat Ini</div>
+                <div id="modal-group-members-list" class="max-h-40 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"></div>
             </div>
 
-            <!-- Konfirmasi Hapus / Keluar Grup -->
             <div id="delete-group-confirm-box" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2.5">
                 <p id="delete-group-confirm-text" class="text-xs font-medium text-red-500">Yakin ingin menghapus grup ini?</p>
                 <div class="flex justify-end gap-2">
-                    <button type="button" id="cancel-delete-group-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10">Batal</button>
+                    <button type="button" id="cancel-delete-group-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10">Batal</button>
                     <button type="button" id="confirm-delete-group-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white">Ya, Lanjutkan</button>
                 </div>
             </div>
 
-            <!-- Footer Aksi Grup -->
-            <div class="pt-2 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between gap-2">
+            <div class="pt-2 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
                 <button type="button" id="trigger-delete-group-btn" class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
                     Hapus Grup
                 </button>
-                <button type="button" id="done-members-modal-btn" class="px-4 py-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg hover:bg-gray-200 dark:hover:bg-tg-darkHover text-gray-700 dark:text-gray-300 text-xs font-semibold transition-colors">
+                <button type="button" id="done-members-modal-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-tg-darkBg hover:bg-slate-200 dark:hover:bg-tg-darkHover text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors">
                     Selesai
                 </button>
             </div>
@@ -636,10 +833,10 @@
 
     <!-- ==================== MODAL EDIT PROFIL & BIODATA ==================== -->
     <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out]">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-white/10 animate-[msgPop_0.15s_ease-out]">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Pengaturan Profil</h3>
-                <button type="button" id="close-profile-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Pengaturan Profil</h3>
+                <button type="button" id="close-profile-modal-btn" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -647,12 +844,12 @@
             </div>
 
             <div class="flex flex-col items-center mb-5">
-                <div id="profile-modal-avatar-preview" class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-2xl flex items-center justify-center overflow-hidden shadow-lg border-2 border-tg-accent/40 mb-3">
+                <div id="profile-modal-avatar-preview" class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-bold text-2xl flex items-center justify-center overflow-hidden shadow-lg border-2 border-indigo-500/40 mb-3">
                     UM
                 </div>
                 <input type="file" id="profile-photo-input" accept="image/*" class="hidden">
                 <div class="flex items-center gap-2">
-                    <button type="button" id="change-profile-photo-btn" class="px-3.5 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-xs font-semibold transition-colors">
+                    <button type="button" id="change-profile-photo-btn" class="px-3.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-xs font-semibold transition-colors">
                         Pasang Foto Profil
                     </button>
                     <button type="button" id="remove-profile-photo-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
@@ -663,25 +860,24 @@
 
             <div class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7] mb-1.5">Nama Tampilan</label>
-                    <input type="text" id="profile-displayname-input" placeholder="Nama tampilan kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Tampilan</label>
+                    <input type="text" id="profile-displayname-input" placeholder="Nama tampilan kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-sm text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none">
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <label class="text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Biodata</label>
-                        <span id="profile-bio-counter" class="text-[11px] text-gray-400">0/120</span>
+                        <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Biodata</label>
+                        <span id="profile-bio-counter" class="text-[11px] text-slate-400">0/120</span>
                     </div>
-                    <textarea id="profile-bio-input" rows="3" maxlength="120" placeholder="Tulis sedikit tentang dirimu..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none resize-none"></textarea>
+                    <textarea id="profile-bio-input" rows="3" maxlength="120" placeholder="Tulis sedikit tentang dirimu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-sm text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none resize-none"></textarea>
                 </div>
 
-                <!-- Info Privasi Foto Profil -->
-                <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg space-y-1.5">
+                <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg space-y-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">Privasi Foto Profil</span>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tg-accent/15 text-tg-accent">Khusus Teman</span>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Privasi Foto Profil</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500">Khusus Teman</span>
                     </div>
-                    <p class="text-[11px] text-gray-500 dark:text-[#708499]">
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">
                         Foto profil disembunyikan dari pencarian publik dan hanya terlihat setelah permintaan pertemanan diterima.
                     </p>
                 </div>
@@ -689,33 +885,33 @@
 
             <div id="profile-modal-status" class="hidden mt-3 text-xs font-medium"></div>
 
-            <div class="mt-5 pt-3 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2">
-                <button type="button" id="cancel-profile-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-tg-darkHover">Batal</button>
-                <button type="button" id="save-profile-btn" class="px-5 py-2 rounded-xl text-sm font-semibold bg-tg-accent hover:bg-tg-accentHover text-white shadow-md">Simpan Profil</button>
+            <div class="mt-5 pt-3 border-t border-slate-100 dark:border-white/10 flex justify-end gap-2">
+                <button type="button" id="cancel-profile-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-tg-darkHover">Batal</button>
+                <button type="button" id="save-profile-btn" class="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md">Simpan Profil</button>
             </div>
         </div>
     </div>
 
     <!-- ==================== MODAL LIHAT PROFIL LAWAN BICARA ==================== -->
     <div id="view-peer-profile-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] text-center">
-            <div id="peer-modal-avatar" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-2xl flex items-center justify-center overflow-hidden shadow-lg mb-3">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-white/10 animate-[msgPop_0.15s_ease-out] text-center">
+            <div id="peer-modal-avatar" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-bold text-2xl flex items-center justify-center overflow-hidden shadow-lg mb-3">
                 U
             </div>
-            <h3 id="peer-modal-name" class="text-lg font-bold text-gray-900 dark:text-white">Nama Pengguna</h3>
-            <p id="peer-modal-username" class="text-xs font-medium text-tg-accent mb-2">@username</p>
+            <h3 id="peer-modal-name" class="text-lg font-bold text-slate-900 dark:text-white">Nama Pengguna</h3>
+            <p id="peer-modal-username" class="text-xs font-medium text-indigo-500 mb-2">@username</p>
             <div id="peer-privacy-notice" class="hidden mb-3 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-500 font-medium">
                 Foto profil disembunyikan. Bertemanlah untuk melihat foto profilnya.
             </div>
-            <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-left mb-4">
-                <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Biodata</div>
-                <p id="peer-modal-bio" class="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">Belum ada biodata.</p>
+            <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-left mb-4">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Biodata</div>
+                <p id="peer-modal-bio" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">Belum ada biodata.</p>
             </div>
             <div class="flex flex-col gap-2">
-                <button type="button" id="peer-modal-friend-btn" class="w-full py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors">
+                <button type="button" id="peer-modal-friend-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold transition-colors">
                     + Tambah Teman
                 </button>
-                <button type="button" id="close-peer-profile-btn" class="w-full py-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg hover:bg-gray-200 dark:hover:bg-tg-darkHover text-gray-700 dark:text-gray-300 text-xs font-semibold transition-colors">
+                <button type="button" id="close-peer-profile-btn" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-tg-darkBg hover:bg-slate-200 dark:hover:bg-tg-darkHover text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors">
                     Tutup
                 </button>
             </div>
@@ -726,10 +922,10 @@
     <div id="view-once-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 select-none">
         <div class="w-full max-w-2xl flex items-center justify-between text-white py-2">
             <div class="flex items-center gap-2.5">
-                <span id="view-once-countdown-badge" class="w-8 h-8 rounded-full border-2 border-tg-accent text-tg-accent text-xs font-bold flex items-center justify-center">2</span>
+                <span id="view-once-countdown-badge" class="w-8 h-8 rounded-full border-2 border-indigo-400 text-indigo-300 text-xs font-bold flex items-center justify-center">2</span>
                 <div>
                     <p class="text-sm font-semibold">Foto Ber-timer (<span id="view-once-duration-text">2</span> detik)</p>
-                    <p class="text-[11px] text-gray-400">Otomatis tertutup dan terhapus dalam <span id="view-once-remaining-text">2</span> detik</p>
+                    <p class="text-[11px] text-slate-400">Otomatis tertutup dan terhapus dalam <span id="view-once-remaining-text">2</span> detik</p>
                 </div>
             </div>
             <button type="button" id="close-view-once-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
@@ -737,12 +933,12 @@
             </button>
         </div>
         <div class="w-full max-w-2xl h-1 bg-white/15 rounded-full overflow-hidden">
-            <div id="view-once-progress-bar" class="h-full bg-tg-accent transition-all duration-100 ease-linear" style="width: 100%"></div>
+            <div id="view-once-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-fuchsia-500 transition-all duration-100 ease-linear" style="width: 100%"></div>
         </div>
         <div class="flex-1 flex items-center justify-center w-full max-w-3xl overflow-hidden my-3">
             <img id="view-once-img" src="" alt="Foto Timer" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl pointer-events-none">
         </div>
-        <div class="text-center text-xs text-gray-400 pb-2">
+        <div class="text-center text-xs text-slate-400 pb-2">
             Foto akan terhapus permanen setelah timer habis.
         </div>
     </div>
@@ -780,17 +976,17 @@
 
         // --- STATE APLIKASI ---
         const state = {
-            authMode: 'login', // 'login' | 'register'
-            sidebarTab: 'chats', // 'chats' | 'friends' | 'anon'
-            currentUser: null, // { username, displayName, bio, photoUrl, photoPrivacy }
+            authMode: 'login',
+            sidebarTab: 'chats',
+            currentUser: null,
             draftProfilePhoto: null,
             draftCreateGroupPhoto: '',
             activeGroupData: null,
-            allUsersMap: {},   // username -> { username, displayName, bio, photoUrl, photoPrivacy, online, lastSeen }
-            friendsMap: {},    // friendUsername -> true
-            incomingRequestsMap: {}, // senderUsername -> { from, displayName, sentAt }
-            outgoingRequestsMap: {}, // targetUsername -> true
-            userChatsMap: {},  // chatId -> { chatId, type, title, photoUrl, peerUsername, lastMessage, lastTime, unreadCount }
+            allUsersMap: {},
+            friendsMap: {},
+            incomingRequestsMap: {},
+            outgoingRequestsMap: {},
+            userChatsMap: {},
             activeChatId: null,
             activeChatMeta: null,
             selectedGroupMembers: new Set(),
@@ -802,7 +998,7 @@
             typingTimeout: null,
             globalUnsubscribers: [],
             activeRoomUnsubscribers: [],
-            anonStatus: 'idle', // 'idle' | 'searching' | 'connected'
+            anonStatus: 'idle',
             anonRoomId: null,
             anonRoomEndedHandled: false,
             anonUnsubscribers: []
@@ -811,8 +1007,16 @@
         // --- REFERENSI DOM ---
         const dom = {
             html: document.documentElement,
-            // Auth View
             authView: document.getElementById('auth-view'),
+            login4dCardWrapper: document.getElementById('login-4d-card-wrapper'),
+            card4dGlare: document.getElementById('card-4d-glare'),
+            miniRobotWrap: document.getElementById('mini-robot-wrap'),
+            robotPupilLeft: document.getElementById('robot-pupil-left'),
+            robotPupilRight: document.getElementById('robot-pupil-right'),
+            orbCyan: document.getElementById('orb-cyan'),
+            orbViolet: document.getElementById('orb-violet'),
+            orbGold: document.getElementById('orb-gold'),
+            grid4dLayer: document.getElementById('grid-4d-layer'),
             tabLoginBtn: document.getElementById('tab-login-btn'),
             tabRegisterBtn: document.getElementById('tab-register-btn'),
             authForm: document.getElementById('auth-form'),
@@ -825,7 +1029,6 @@
             authServerDot: document.getElementById('auth-server-dot'),
             authServerText: document.getElementById('auth-server-text'),
             authThemeBtn: document.getElementById('auth-theme-btn'),
-            // Messenger View & Sidebar
             messengerView: document.getElementById('messenger-view'),
             sidebarPanel: document.getElementById('sidebar-panel'),
             openProfileModalBtn: document.getElementById('open-profile-modal-btn'),
@@ -836,7 +1039,6 @@
             quickGroupLink: document.getElementById('quick-group-link'),
             themeToggleBtn: document.getElementById('theme-toggle-btn'),
             logoutBtn: document.getElementById('logout-btn'),
-            // Sidebar Navigation Tabs
             navChatsTab: document.getElementById('nav-chats-tab'),
             navFriendsTab: document.getElementById('nav-friends-tab'),
             friendReqBadge: document.getElementById('friend-req-badge'),
@@ -849,7 +1051,6 @@
             friendsTotalCount: document.getElementById('friends-total-count'),
             friendsListContainer: document.getElementById('friends-list-container'),
             sidebarAnonMode: document.getElementById('sidebar-anon-mode'),
-            // Anonymous Sidebar Controls
             anonQueueCountText: document.getElementById('anon-queue-count-text'),
             anonIdlePanel: document.getElementById('anon-idle-panel'),
             startAnonSearchBtn: document.getElementById('start-anon-search-btn'),
@@ -858,14 +1059,12 @@
             anonActivePanel: document.getElementById('anon-active-panel'),
             openActiveAnonBtn: document.getElementById('open-active-anon-btn'),
             sidebarStopAnonBtn: document.getElementById('sidebar-stop-anon-btn'),
-            // Search & History
             usernameSearchInput: document.getElementById('username-search-input'),
             clearSearchBtn: document.getElementById('clear-search-btn'),
             searchResultsSection: document.getElementById('search-results-section'),
             searchResultsList: document.getElementById('search-results-list'),
             chatHistorySection: document.getElementById('chat-history-section'),
             chatHistoryList: document.getElementById('chat-history-list'),
-            // Chat Main Area
             chatMainPanel: document.getElementById('chat-main-panel'),
             emptyChatPlaceholder: document.getElementById('empty-chat-placeholder'),
             activeRoomContainer: document.getElementById('active-room-container'),
@@ -889,7 +1088,6 @@
             confirmDeleteForMeBtn: document.getElementById('confirm-delete-for-me-btn'),
             confirmDeleteForAllBtn: document.getElementById('confirm-delete-for-all-btn'),
             messagesContainer: document.getElementById('messages-container'),
-            // Reply & Input
             replyPreviewBar: document.getElementById('reply-preview-bar'),
             replyPreviewSender: document.getElementById('reply-preview-sender'),
             replyPreviewText: document.getElementById('reply-preview-text'),
@@ -906,7 +1104,6 @@
             emojiGrid: document.getElementById('emoji-grid'),
             emojiPickerBtn: document.getElementById('emoji-picker-btn'),
             messageInput: document.getElementById('message-input'),
-            // View Once Modal
             viewOnceModal: document.getElementById('view-once-modal'),
             viewOnceCountdownBadge: document.getElementById('view-once-countdown-badge'),
             viewOnceDurationText: document.getElementById('view-once-duration-text'),
@@ -914,7 +1111,6 @@
             viewOnceProgressBar: document.getElementById('view-once-progress-bar'),
             viewOnceImg: document.getElementById('view-once-img'),
             closeViewOnceBtn: document.getElementById('close-view-once-btn'),
-            // Edit Profile & Peer Profile Modal
             editProfileModal: document.getElementById('edit-profile-modal'),
             closeProfileModalBtn: document.getElementById('close-profile-modal-btn'),
             cancelProfileBtn: document.getElementById('cancel-profile-btn'),
@@ -935,7 +1131,6 @@
             peerModalBio: document.getElementById('peer-modal-bio'),
             peerModalFriendBtn: document.getElementById('peer-modal-friend-btn'),
             closePeerProfileBtn: document.getElementById('close-peer-profile-btn'),
-            // Create Group Modal
             createGroupModal: document.getElementById('create-group-modal'),
             closeGroupModalBtn: document.getElementById('close-group-modal-btn'),
             cancelGroupBtn: document.getElementById('cancel-group-btn'),
@@ -949,7 +1144,6 @@
             selectedMembersCount: document.getElementById('selected-members-count'),
             groupModalError: document.getElementById('group-modal-error'),
             submitCreateGroupBtn: document.getElementById('submit-create-group-btn'),
-            // Group Members & Manage Modal
             groupMembersModal: document.getElementById('group-members-modal'),
             modalGroupTitle: document.getElementById('modal-group-title'),
             manageGroupAvatarPreview: document.getElementById('manage-group-avatar-preview'),
@@ -970,6 +1164,103 @@
             closeMembersModalBtn: document.getElementById('close-members-modal-btn'),
             doneMembersModalBtn: document.getElementById('done-members-modal-btn')
         };
+
+        // --- EFEK 4D INTERAKTIF HALAMAN LOGIN & ROBOT MINI ---
+        function updateRobotTracking(clientX, clientY) {
+            if (dom.authView.classList.contains('hidden')) return;
+
+            if (dom.robotPupilLeft && dom.robotPupilRight) {
+                [dom.robotPupilLeft, dom.robotPupilRight].forEach((pupil) => {
+                    const eyeRect = pupil.parentElement.getBoundingClientRect();
+                    const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+                    const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+                    const dx = clientX - eyeCenterX;
+                    const dy = clientY - eyeCenterY;
+                    const angle = Math.atan2(dy, dx);
+                    const maxOffset = 3.2;
+                    const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 45);
+                    const px = Math.cos(angle) * dist;
+                    const py = Math.sin(angle) * dist;
+                    pupil.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
+                });
+            }
+
+            if (dom.miniRobotWrap) {
+                const robotRect = dom.miniRobotWrap.getBoundingClientRect();
+                const rCenterX = robotRect.left + robotRect.width / 2;
+                const rCenterY = robotRect.top + robotRect.height / 2;
+                const nx = Math.max(-1, Math.min(1, (clientX - rCenterX) / 260));
+                const ny = Math.max(-1, Math.min(1, (clientY - rCenterY) / 220));
+                const headTiltY = nx * 16;
+                const headTiltX = -ny * 12;
+                const headShiftX = nx * 7;
+                const headShiftY = ny * 4;
+                dom.miniRobotWrap.style.transform = `translate3d(${headShiftX.toFixed(1)}px, ${headShiftY.toFixed(1)}px, 52px) rotateX(${headTiltX.toFixed(1)}deg) rotateY(${headTiltY.toFixed(1)}deg)`;
+            }
+        }
+
+        function resetRobotTracking() {
+            if (dom.robotPupilLeft) dom.robotPupilLeft.style.transform = 'translate3d(0, 0, 0)';
+            if (dom.robotPupilRight) dom.robotPupilRight.style.transform = 'translate3d(0, 0, 0)';
+            if (dom.miniRobotWrap) dom.miniRobotWrap.style.transform = 'translate3d(0, 0, 48px) rotateX(0deg) rotateY(0deg)';
+        }
+
+        function setup4dLoginEffect() {
+            const stage = dom.authView;
+            const wrapper = dom.login4dCardWrapper;
+            const glare = dom.card4dGlare;
+            if (!stage || !wrapper) return;
+
+            const update4dPointer = (clientX, clientY) => {
+                if (dom.authView.classList.contains('hidden')) return;
+                const rect = stage.getBoundingClientRect();
+                const normX = ((clientX - rect.left) / rect.width) * 2 - 1;
+                const normY = ((clientY - rect.top) / rect.height) * 2 - 1;
+
+                const rotateY = normX * 9;
+                const rotateX = -normY * 8;
+                const translateZ = 18;
+
+                wrapper.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(${translateZ}px)`;
+
+                if (glare) {
+                    const cardRect = wrapper.getBoundingClientRect();
+                    const gx = ((clientX - cardRect.left) / cardRect.width) * 100;
+                    const gy = ((clientY - cardRect.top) / cardRect.height) * 100;
+                    glare.style.setProperty('--glare-x', `${gx.toFixed(1)}%`);
+                    glare.style.setProperty('--glare-y', `${gy.toFixed(1)}%`);
+                }
+
+                if (dom.orbCyan) {
+                    dom.orbCyan.style.transform = `translate3d(${(-normX * 26).toFixed(1)}px, ${(-normY * 22).toFixed(1)}px, 20px)`;
+                }
+                if (dom.orbViolet) {
+                    dom.orbViolet.style.transform = `translate3d(${(normX * 28).toFixed(1)}px, ${(normY * 24).toFixed(1)}px, 30px)`;
+                }
+                if (dom.orbGold) {
+                    dom.orbGold.style.transform = `translate3d(${(normX * 16).toFixed(1)}px, ${(-normY * 18).toFixed(1)}px, 15px)`;
+                }
+
+                updateRobotTracking(clientX, clientY);
+            };
+
+            const reset4dPointer = () => {
+                wrapper.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                if (dom.orbCyan) dom.orbCyan.style.transform = '';
+                if (dom.orbViolet) dom.orbViolet.style.transform = '';
+                if (dom.orbGold) dom.orbGold.style.transform = '';
+                resetRobotTracking();
+            };
+
+            stage.addEventListener('mousemove', (e) => update4dPointer(e.clientX, e.clientY));
+            stage.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) {
+                    update4dPointer(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            stage.addEventListener('mouseleave', reset4dPointer);
+            stage.addEventListener('touchend', reset4dPointer);
+        }
 
         // --- HASH PASSWORD SEDERHANA (SHA-256) ---
         async function hashPassword(plainText) {
@@ -1010,7 +1301,6 @@
             return escapeHTML(getInitials(name));
         }
 
-        // Foto profil orang lain disembunyikan sampai permintaan pertemanan diterima
         function canViewUserPhoto(targetUser) {
             if (!targetUser || !targetUser.photoUrl) return false;
             if (!state.currentUser || targetUser.username === state.currentUser.username) return true;
@@ -1024,7 +1314,7 @@
                 return `<img src="${targetUser.photoUrl}" alt="${escapeHTML(name)}" class="w-full h-full object-cover">`;
             }
             if (targetUser.username !== state.currentUser?.username) {
-                return `<div title="Foto profil disembunyikan sampai berteman" class="w-full h-full flex items-center justify-center bg-slate-700/80 text-white">
+                return `<div title="Foto profil disembunyikan sampai berteman" class="w-full h-full flex items-center justify-center bg-slate-800/90 text-indigo-200">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
@@ -1062,7 +1352,7 @@
             } catch (e) {}
         }
 
-        // --- WEB SYSTEM NOTIFICATION (WINDOWS / ANDROID / IOS) ---
+        // --- WEB SYSTEM NOTIFICATION ---
         const notifiedMessageIds = new Set();
         const lastNotifiedChatTime = new Map();
         let initialMessagesSnapshotDone = false;
@@ -1125,13 +1415,14 @@
 
         // --- INISIALISASI & CEK SESI LOGIN ---
         function init() {
+            setup4dLoginEffect();
             setupEmojiPicker();
             setupEventListeners();
 
             onValue(ref(rtdb, '.info/connected'), (snap) => {
                 const connected = snap.val() === true;
                 if (connected) {
-                    dom.authServerDot.className = 'w-2 h-2 rounded-full bg-tg-online';
+                    dom.authServerDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
                     dom.authServerText.textContent = 'Server terhubung';
                     if (state.currentUser) {
                         setOnlinePresence(state.currentUser.username);
@@ -1158,13 +1449,13 @@
             state.authMode = mode;
             dom.authErrorBox.classList.add('hidden');
             if (mode === 'login') {
-                dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all';
-                dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all';
+                dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all';
+                dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
                 dom.registerNameGroup.classList.add('hidden');
                 dom.authSubmitBtn.textContent = 'Masuk ke Akun';
             } else {
-                dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all';
-                dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all';
+                dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all';
+                dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
                 dom.registerNameGroup.classList.remove('hidden');
                 dom.authSubmitBtn.textContent = 'Daftar & Masuk';
             }
@@ -1257,7 +1548,7 @@
             set(onlineRef, true).catch(() => {});
         }
 
-        // --- MASUK KE WORKSPACE UTAMA (HISTORY & PENCARIAN USERNAME) ---
+        // --- MASUK KE WORKSPACE UTAMA ---
         function renderMySidebarProfile() {
             const u = state.currentUser;
             if (!u) return;
@@ -1383,7 +1674,7 @@
                 };
             } else {
                 dom.peerModalFriendBtn.textContent = '+ Tambah Teman';
-                dom.peerModalFriendBtn.className = 'w-full py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors';
+                dom.peerModalFriendBtn.className = 'w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold transition-colors';
                 dom.peerModalFriendBtn.onclick = async () => {
                     await sendFriendRequest(peerUsername);
                     openPeerProfileModal(peerUsername);
@@ -1393,7 +1684,7 @@
             dom.viewPeerProfileModal.classList.remove('hidden');
         }
 
-        // --- SISTEM PERTEMANAN (KIRIM, TERIMA, TOLAK, HAPUS) ---
+        // --- SISTEM PERTEMANAN ---
         async function sendFriendRequest(targetUsername) {
             const me = state.currentUser;
             if (!me || !targetUsername || targetUsername === me.username) return;
@@ -1482,7 +1773,7 @@
             dom.incomingRequestsList.innerHTML = '';
 
             if (incomingList.length === 0) {
-                dom.incomingRequestsList.innerHTML = `<div class="p-3 rounded-xl bg-gray-50 dark:bg-tg-darkBg/60 text-center text-[11px] text-gray-400">Tidak ada permintaan pertemanan baru.</div>`;
+                dom.incomingRequestsList.innerHTML = `<div class="p-3 rounded-xl bg-white/60 dark:bg-tg-darkBg/60 text-center text-[11px] text-slate-400">Tidak ada permintaan pertemanan baru.</div>`;
             } else {
                 incomingList.forEach((req) => {
                     const uname = req.from;
@@ -1491,23 +1782,23 @@
                         displayName: req.displayName || uname
                     };
                     const card = document.createElement('div');
-                    card.className = 'p-2.5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg border border-gray-100 dark:border-gray-800 flex items-center justify-between gap-2';
+                    card.className = 'p-2.5 rounded-2xl bg-white/80 dark:bg-tg-darkBg border border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2';
                     card.innerHTML = `
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="relative w-10 h-10 shrink-0">
-                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-xs flex items-center justify-center overflow-hidden">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center overflow-hidden">
                                     ${renderUserAvatarWithPrivacy(userInfo, userInfo.displayName)}
                                 </div>
-                                ${userInfo.online ? '<span title="Online" class="w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
+                                ${userInfo.online ? '<span title="Online" class="w-3 h-3 bg-emerald-400 border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
                             </div>
                             <div class="truncate">
-                                <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(userInfo.displayName || uname)}</div>
-                                <div class="text-[11px] text-gray-500 dark:text-[#708499] truncate">@${escapeHTML(uname)}</div>
+                                <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(userInfo.displayName || uname)}</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">@${escapeHTML(uname)}</div>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" class="accept-req-btn px-2.5 py-1.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-[11px] font-semibold transition-colors">Terima</button>
-                            <button type="button" class="decline-req-btn px-2 py-1.5 rounded-xl bg-gray-200 dark:bg-tg-darkHover text-gray-600 dark:text-gray-300 text-[11px] font-semibold transition-colors">Tolak</button>
+                            <button type="button" class="accept-req-btn px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition-colors">Terima</button>
+                            <button type="button" class="decline-req-btn px-2 py-1.5 rounded-xl bg-slate-200 dark:bg-tg-darkHover text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition-colors">Tolak</button>
                         </div>
                     `;
                     card.querySelector('.accept-req-btn').addEventListener('click', () => acceptFriendRequest(uname));
@@ -1520,24 +1811,24 @@
             dom.friendsListContainer.innerHTML = '';
 
             if (friendUsernames.length === 0) {
-                dom.friendsListContainer.innerHTML = `<div class="p-6 text-center text-xs text-gray-500 dark:text-[#708499] leading-relaxed">Belum ada teman.<br>Cari <strong>@username</strong> di tab Obrolan untuk menambahkan teman.</div>`;
+                dom.friendsListContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Belum ada teman.<br>Cari <strong>@username</strong> di tab Obrolan untuk menambahkan teman.</div>`;
             } else {
                 friendUsernames.forEach((uname) => {
                     const user = state.allUsersMap[uname] || { username: uname, displayName: uname };
                     const row = document.createElement('div');
-                    row.className = 'p-2.5 rounded-2xl hover:bg-gray-100 dark:hover:bg-tg-darkHover flex items-center justify-between gap-2 transition-colors';
+                    row.className = 'p-2.5 rounded-2xl hover:bg-indigo-500/10 flex items-center justify-between gap-2 transition-colors';
                     row.innerHTML = `
                         <button type="button" class="open-friend-chat-btn flex items-center gap-2.5 min-w-0 flex-1 text-left">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-xs flex items-center justify-center shrink-0 relative overflow-hidden">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 relative overflow-hidden">
                                 ${renderUserAvatarWithPrivacy(user, user.displayName)}
-                                ${user.online ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full"></span>' : ''}
+                                ${user.online ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-white dark:border-tg-darkSidebar rounded-full"></span>' : ''}
                             </div>
                             <div class="truncate">
-                                <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || uname)}</div>
-                                <div class="text-[11px] text-gray-500 dark:text-[#708499] truncate">@${escapeHTML(uname)}</div>
+                                <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(user.displayName || uname)}</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">@${escapeHTML(uname)}</div>
                             </div>
                         </button>
-                        <button type="button" title="Lihat Profil" class="view-friend-prof-btn px-2.5 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-[11px] font-semibold text-gray-600 dark:text-gray-300 hover:text-tg-accent shrink-0">
+                        <button type="button" title="Lihat Profil" class="view-friend-prof-btn px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-500 shrink-0">
                             Profil
                         </button>
                     `;
@@ -1573,6 +1864,7 @@
 
             dom.messengerView.classList.add('hidden');
             dom.authView.classList.remove('hidden');
+            resetRobotTracking();
             dom.authPassword.value = '';
         }
 
@@ -1724,7 +2016,7 @@
             dom.searchResultsList.innerHTML = '';
             if (matches.length === 0) {
                 dom.searchResultsList.innerHTML = `
-                    <div class="p-6 text-center text-xs text-gray-500 dark:text-[#708499]">
+                    <div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                         Tidak ada pengguna ditemukan dengan username "<strong>${escapeHTML(rawQuery)}</strong>"
                     </div>
                 `;
@@ -1734,7 +2026,7 @@
             matches.forEach((user) => {
                 const fStatus = getFriendshipStatus(user.username);
                 let friendBtnText = '+ Berteman';
-                let friendBtnClass = 'bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent';
+                let friendBtnClass = 'bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 dark:text-indigo-300';
                 if (fStatus === 'friends') {
                     friendBtnText = 'Teman';
                     friendBtnClass = 'bg-emerald-500/15 text-emerald-500';
@@ -1747,20 +2039,20 @@
                 }
 
                 const rowWrap = document.createElement('div');
-                rowWrap.className = 'w-full p-2.5 rounded-2xl flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors';
+                rowWrap.className = 'w-full p-2.5 rounded-2xl flex items-center gap-2 hover:bg-indigo-500/10 transition-colors';
                 rowWrap.innerHTML = `
                     <button type="button" class="open-search-chat-btn flex-1 min-w-0 flex items-center gap-3 text-left">
                         <div class="relative w-11 h-11 shrink-0">
-                            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center overflow-hidden">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-sm flex items-center justify-center overflow-hidden">
                                 ${renderUserAvatarWithPrivacy(user, user.displayName || user.username)}
                             </div>
-                            ${user.online ? '<span title="Online" class="w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
+                            ${user.online ? '<span title="Online" class="w-3 h-3 bg-emerald-400 border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</span>
+                                <span class="text-sm font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</span>
                             </div>
-                            <div class="text-xs text-tg-accent truncate">@${escapeHTML(user.username)}${user.bio ? ` · <span class="text-gray-500 dark:text-[#708499]">${escapeHTML(user.bio)}</span>` : ''}</div>
+                            <div class="text-xs text-indigo-500 truncate">@${escapeHTML(user.username)}${user.bio ? ` · <span class="text-slate-500 dark:text-slate-400">${escapeHTML(user.bio)}</span>` : ''}</div>
                         </div>
                     </button>
                     <button type="button" class="search-friend-action-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition-colors ${friendBtnClass}">
@@ -1837,7 +2129,7 @@
             if (list.length === 0) {
                 dom.chatHistoryList.innerHTML = `
                     <div class="p-8 text-center">
-                        <p class="text-xs text-gray-500 dark:text-[#708499] leading-relaxed">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                             Belum ada riwayat obrolan.<br>Cari <strong>@username</strong> di atas untuk chat pribadi atau klik tombol <strong>Buat Grup</strong>.
                         </p>
                     </div>
@@ -1855,17 +2147,17 @@
 
                 const row = document.createElement('button');
                 row.type = 'button';
-                row.className = `group w-full p-2.5 rounded-2xl flex items-center gap-3 transition-colors text-left ${
+                row.className = `group w-full p-2.5 rounded-2xl flex items-center gap-3 transition-all text-left ${
                     isActive
-                        ? 'bg-tg-accent text-white shadow-xs'
-                        : 'hover:bg-gray-100 dark:hover:bg-tg-darkHover text-gray-900 dark:text-white'
+                        ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/20'
+                        : 'hover:bg-indigo-500/10 text-slate-900 dark:text-white'
                 }`;
 
                 const avatarBg = isActive
                     ? 'bg-white/20 text-white'
                     : isGroup
-                    ? 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white'
-                    : 'bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white';
+                    ? 'bg-gradient-to-tr from-emerald-500 to-teal-500 text-white'
+                    : 'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white';
 
                 const avatarInner = isGroup
                     ? renderAvatarContent(item.photoUrl, displayTitle)
@@ -1876,21 +2168,21 @@
                         <div class="w-12 h-12 rounded-full ${avatarBg} font-bold text-sm flex items-center justify-center overflow-hidden">
                             ${avatarInner}
                         </div>
-                        ${isOnline ? '<span title="Online" class="w-3.5 h-3.5 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
+                        ${isOnline ? '<span title="Online" class="w-3.5 h-3.5 bg-emerald-400 border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-1 mb-0.5">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-sm font-semibold truncate">${escapeHTML(displayTitle)}</span>
-                                ${isGroup ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded ${isActive ? 'bg-white/20 text-white' : 'bg-tg-accent/15 text-tg-accent'}">Grup</span>` : ''}
+                                ${isGroup ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded ${isActive ? 'bg-white/20 text-white' : 'bg-indigo-500/15 text-indigo-500'}">Grup</span>` : ''}
                             </div>
-                            <span class="text-[11px] shrink-0 ${isActive ? 'text-white/80' : 'text-gray-400 dark:text-[#6c7f93]'}">${formatTime(item.lastTime)}</span>
+                            <span class="text-[11px] shrink-0 ${isActive ? 'text-white/80' : 'text-slate-400'}">${formatTime(item.lastTime)}</span>
                         </div>
                         <div class="flex items-center justify-between gap-2">
-                            <p class="text-xs truncate ${isActive ? 'text-white/90' : 'text-gray-500 dark:text-[#708499]'}">${escapeHTML(item.lastMessage || '')}</p>
+                            <p class="text-xs truncate ${isActive ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'}">${escapeHTML(item.lastMessage || '')}</p>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                ${unread > 0 && !isActive ? `<span class="px-1.5 min-w-[20px] h-5 rounded-full bg-tg-accent text-white text-[10px] font-bold flex items-center justify-center">${unread}</span>` : ''}
-                                ${!isGroup ? `<span role="button" title="Hapus chat" class="delete-history-item-btn opacity-0 group-hover:opacity-100 p-1 rounded-lg ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-red-500/15 text-gray-400 hover:text-red-500'} transition-all">
+                                ${unread > 0 && !isActive ? `<span class="px-1.5 min-w-[20px] h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">${unread}</span>` : ''}
+                                ${!isGroup ? `<span role="button" title="Hapus chat" class="delete-history-item-btn opacity-0 group-hover:opacity-100 p-1 rounded-lg ${isActive ? 'hover:bg-white/20 text-white' : 'hover:bg-red-500/15 text-slate-400 hover:text-red-500'} transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                     </svg>
@@ -1966,29 +2258,29 @@
 
             dom.groupUsersChecklist.innerHTML = '';
             if (otherUsers.length === 0) {
-                dom.groupUsersChecklist.innerHTML = `<div class="p-4 text-center text-xs text-gray-400">Belum ada pengguna lain yang ditemukan.</div>`;
+                dom.groupUsersChecklist.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Belum ada pengguna lain yang ditemukan.</div>`;
                 return;
             }
 
             otherUsers.forEach((user) => {
                 const isChecked = state.selectedGroupMembers.has(user.username);
                 const label = document.createElement('label');
-                label.className = 'flex items-center justify-between gap-3 p-2.5 hover:bg-gray-50 dark:hover:bg-tg-darkBg cursor-pointer transition-colors';
+                label.className = 'flex items-center justify-between gap-3 p-2.5 hover:bg-slate-50 dark:hover:bg-tg-darkBg cursor-pointer transition-colors';
                 label.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="relative w-9 h-9 shrink-0">
-                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-xs flex items-center justify-center overflow-hidden">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center overflow-hidden">
                                 ${renderUserAvatarWithPrivacy(user, user.displayName || user.username)}
                             </div>
-                            ${user.online ? '<span title="Online" class="w-2.5 h-2.5 bg-tg-online border-2 border-white dark:border-tg-darkHeader rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
+                            ${user.online ? '<span title="Online" class="w-2.5 h-2.5 bg-emerald-400 border-2 border-white dark:border-tg-darkHeader rounded-full absolute -bottom-0.5 -right-0.5 z-10 shadow-xs"></span>' : ''}
                         </div>
 
                         <div class="truncate">
-                            <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
-                            <div class="text-[11px] text-gray-500">@${escapeHTML(user.username)}</div>
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
+                            <div class="text-[11px] text-slate-500">@${escapeHTML(user.username)}</div>
                         </div>
                     </div>
-                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-[#5288c1] rounded">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-indigo-600 rounded">
                 `;
                 const checkbox = label.querySelector('input');
                 checkbox.addEventListener('change', () => {
@@ -2080,8 +2372,8 @@
         // --- ANONYMOUS RANDOM CHAT ENGINE ---
         function switchSidebarTab(tab) {
             state.sidebarTab = tab;
-            const activeClass = 'py-2 px-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1';
-            const inactiveClass = 'py-2 px-1.5 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1';
+            const activeClass = 'py-2 px-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs transition-all flex items-center justify-center gap-1';
+            const inactiveClass = 'py-2 px-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center gap-1';
 
             dom.navChatsTab.className = tab === 'chats' ? activeClass : inactiveClass;
             dom.navFriendsTab.className = tab === 'friends' ? activeClass : inactiveClass;
@@ -2259,7 +2551,7 @@
             }
         }
 
-        // --- BUKA RUANG OBROLAN (PRIVATE / GRUP) ---
+        // --- BUKA RUANG OBROLAN ---
         async function openChatRoom(chatMeta) {
             cleanupActiveRoomListeners();
             clearReplyState();
@@ -2307,7 +2599,7 @@
                 dom.groupInfoBtn.classList.add('hidden');
                 dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden';
                 dom.roomAvatarText.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
-                dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">terhubung</span> &middot; identitas tersembunyi`;
+                dom.roomSubtitle.innerHTML = `<span class="text-emerald-400 font-medium">terhubung</span> &middot; identitas tersembunyi`;
                 appendSystemMessage('Partner acak ditemukan! Ucapkan salam. Riwayat chat tidak disimpan setelah sesi berakhir.');
             } else if (isGroup) {
                 dom.roomTypeBadge.textContent = 'GRUP';
@@ -2316,14 +2608,14 @@
                 dom.peerProfileBtn.classList.add('hidden');
                 dom.groupInfoBtn.classList.remove('hidden');
                 dom.groupInfoBtn.textContent = 'Kelola Grup';
-                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden';
+                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden';
                 dom.roomAvatarText.innerHTML = renderAvatarContent(chatMeta.photoUrl, chatMeta.title);
                 subscribeGroupHeaderInfo(chatMeta.chatId);
             } else {
                 dom.roomTypeBadge.classList.add('hidden');
                 dom.groupInfoBtn.classList.add('hidden');
                 dom.peerProfileBtn.classList.remove('hidden');
-                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center overflow-hidden';
+                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-sm flex items-center justify-center overflow-hidden';
                 dom.peerProfileBtn.onclick = () => {
                     if (chatMeta.peerUsername) openPeerProfileModal(chatMeta.peerUsername);
                 };
@@ -2334,7 +2626,7 @@
             subscribeRoomTyping(chatMeta.chatId);
         }
 
-        // --- HAPUS CHAT TEMAN (PRIVATE) ATAU ANONYMOUS ---
+        // --- HAPUS CHAT ---
         function promptDeleteCurrentChat() {
             const meta = state.activeChatMeta;
             if (!meta) return;
@@ -2404,7 +2696,7 @@
             dom.roomAvatarText.innerHTML = renderUserAvatarWithPrivacy(peer, displayName);
             if (peer && peer.online) {
                 dom.roomOnlineDot.classList.remove('hidden');
-                dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">online</span> &middot; @${escapeHTML(peerUsername)}`;
+                dom.roomSubtitle.innerHTML = `<span class="text-emerald-400 font-medium">online</span> &middot; @${escapeHTML(peerUsername)}`;
             } else {
                 dom.roomOnlineDot.classList.add('hidden');
                 dom.roomSubtitle.textContent = `@${peerUsername} · offline`;
@@ -2425,7 +2717,7 @@
                 dom.headerFriendActionBtn.onclick = () => cancelFriendRequest(peerUsername);
             } else {
                 dom.headerFriendActionBtn.textContent = '+ Berteman';
-                dom.headerFriendActionBtn.className = 'px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-xs font-semibold text-tg-accent transition-colors';
+                dom.headerFriendActionBtn.className = 'px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-xs font-semibold text-indigo-500 dark:text-indigo-300 transition-colors';
                 dom.headerFriendActionBtn.onclick = () => sendFriendRequest(peerUsername);
             }
         }
@@ -2458,7 +2750,7 @@
                             const checkEl = document.getElementById(`check-${msg.id}`);
                             if (checkEl && checkEl.dataset.read !== 'true') {
                                 checkEl.dataset.read = 'true';
-                                checkEl.className = 'inline-flex items-center ml-1 text-[#4fae4e] dark:text-[#5eb5f7]';
+                                checkEl.className = 'inline-flex items-center ml-1 text-emerald-400 dark:text-sky-300';
                             }
                         }
                         if (msg.type === 'view_once_photo' && msg.opened) {
@@ -2545,18 +2837,18 @@
                             ? `${typingUsers.join(', ')} sedang mengetik`
                             : 'sedang mengetik';
                     dom.roomSubtitle.innerHTML = `
-                        <span class="inline-flex items-center gap-1 text-tg-accent font-medium">
+                        <span class="inline-flex items-center gap-1 text-indigo-500 font-medium">
                             <span>${escapeHTML(label)}</span>
                             <span class="inline-flex gap-0.5 ml-0.5">
-                                <span class="w-1 h-1 bg-tg-accent rounded-full typing-dot"></span>
-                                <span class="w-1 h-1 bg-tg-accent rounded-full typing-dot"></span>
-                                <span class="w-1 h-1 bg-tg-accent rounded-full typing-dot"></span>
+                                <span class="w-1 h-1 bg-indigo-500 rounded-full typing-dot"></span>
+                                <span class="w-1 h-1 bg-indigo-500 rounded-full typing-dot"></span>
+                                <span class="w-1 h-1 bg-indigo-500 rounded-full typing-dot"></span>
                             </span>
                         </span>
                     `;
                 } else {
                     if (state.activeChatMeta?.type === 'anonymous') {
-                        dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">terhubung</span> &middot; identitas tersembunyi`;
+                        dom.roomSubtitle.innerHTML = `<span class="text-emerald-400 font-medium">terhubung</span> &middot; identitas tersembunyi`;
                     } else if (state.activeChatMeta?.type === 'group') {
                         subscribeGroupHeaderInfo(chatId, true);
                     } else if (state.activeChatMeta?.peerUsername) {
@@ -2640,18 +2932,18 @@
                 row.className = 'px-3 py-2.5 flex items-center justify-between gap-2';
                 row.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                        <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-500 font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
                             ${renderUserAvatarWithPrivacy(info, info.displayName)}
                         </div>
                         <div class="truncate">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(info.displayName)}</span>
+                                <span class="text-xs font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(info.displayName)}</span>
                                 ${groupData.createdBy === uname ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-500">Admin</span>' : ''}
                             </div>
-                            <div class="text-[11px] text-gray-500">@${escapeHTML(uname)}</div>
+                            <div class="text-[11px] text-slate-500">@${escapeHTML(uname)}</div>
                         </div>
                     </div>
-                    <span class="text-[11px] font-medium shrink-0 ${info.online ? 'text-tg-online' : 'text-gray-400'}">${info.online ? 'online' : 'offline'}</span>
+                    <span class="text-[11px] font-medium shrink-0 ${info.online ? 'text-emerald-400' : 'text-slate-400'}">${info.online ? 'online' : 'offline'}</span>
                 `;
                 dom.modalGroupMembersList.appendChild(row);
             });
@@ -2671,7 +2963,7 @@
 
             dom.addMemberCandidatesList.innerHTML = '';
             if (candidates.length === 0) {
-                dom.addMemberCandidatesList.innerHTML = `<div class="py-3 text-center text-[11px] text-gray-400">Semua pengguna terdaftar sudah masuk atau tidak ditemukan.</div>`;
+                dom.addMemberCandidatesList.innerHTML = `<div class="py-3 text-center text-[11px] text-slate-400">Semua pengguna terdaftar sudah masuk atau tidak ditemukan.</div>`;
                 return;
             }
 
@@ -2680,15 +2972,15 @@
                 row.className = 'py-2 flex items-center justify-between gap-2';
                 row.innerHTML = `
                     <div class="flex items-center gap-2 min-w-0">
-                        <div class="w-7 h-7 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-[11px] flex items-center justify-center shrink-0 overflow-hidden">
+                        <div class="w-7 h-7 rounded-full bg-indigo-500/20 text-indigo-500 font-bold text-[11px] flex items-center justify-center shrink-0 overflow-hidden">
                             ${renderUserAvatarWithPrivacy(user, user.displayName || user.username)}
                         </div>
                         <div class="truncate">
-                            <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
-                            <div class="text-[10px] text-gray-500">@${escapeHTML(user.username)}</div>
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
+                            <div class="text-[10px] text-slate-500">@${escapeHTML(user.username)}</div>
                         </div>
                     </div>
-                    <button type="button" class="add-member-action-btn px-2.5 py-1 rounded-lg bg-tg-accent hover:bg-tg-accentHover text-white text-[11px] font-semibold shrink-0 transition-colors">
+                    <button type="button" class="add-member-action-btn px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold shrink-0 transition-colors">
                         + Tambah
                     </button>
                 `;
@@ -2822,7 +3114,7 @@
             }
         }
 
-        // --- KIRIM PESAN & UPDATE HISTORY SEMUA ANGGOTA ---
+        // --- KIRIM PESAN ---
         async function sendTextMessage(text) {
             const trimmed = text.trim();
             if (!trimmed || !state.activeChatId || !state.currentUser) return;
@@ -2906,7 +3198,7 @@
             }
         }
 
-        // --- FOTO TIMER (2, 3, 5, 10 DETIK) ---
+        // --- FOTO TIMER ---
         function compressImageToDataUrl(file, maxDimension = 960, quality = 0.72) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -3024,9 +3316,9 @@
             if (!btn || btn.dataset.opened === 'true') return;
             btn.dataset.opened = 'true';
             btn.disabled = true;
-            btn.className = 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-gray-500 dark:text-gray-400 cursor-default select-none';
+            btn.className = 'flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-slate-500 dark:text-slate-400 cursor-default select-none';
             btn.innerHTML = `
-                <span class="w-6 h-6 rounded-full border border-dashed border-gray-400 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-full border border-dashed border-slate-400 flex items-center justify-center shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -3058,7 +3350,7 @@
             const wrapper = document.createElement('div');
             wrapper.className = 'flex justify-center my-2 msg-animate';
             wrapper.innerHTML = `
-                <div class="px-3.5 py-1 rounded-full bg-black/25 dark:bg-[#182533]/90 backdrop-blur-xs text-white dark:text-[#d0dce8] text-xs font-medium text-center shadow-xs max-w-[85%]">
+                <div class="px-3.5 py-1 rounded-full bg-white/80 dark:bg-[#131c2e]/90 backdrop-blur-md text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-white/10 text-xs font-medium text-center shadow-xs max-w-[85%]">
                     ${escapeHTML(text)}
                 </div>
             `;
@@ -3072,16 +3364,16 @@
 
             const timeStr = formatTime(msgData.clientTime || Date.now());
             const bubbleClasses = isMine
-                ? 'bg-tg-lightBubbleSent dark:bg-tg-darkBubbleSent text-gray-900 dark:text-white rounded-2xl rounded-br-xs'
-                : 'bg-tg-lightBubbleRecv dark:bg-tg-darkBubbleRecv text-gray-900 dark:text-white rounded-2xl rounded-bl-xs';
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl rounded-br-xs shadow-md shadow-indigo-600/15'
+                : 'bg-white/95 dark:bg-tg-darkBubbleRecv text-slate-900 dark:text-white border border-slate-200/70 dark:border-white/10 rounded-2xl rounded-bl-xs';
 
             const senderHeaderHTML =
                 !isMine && isGroup
-                    ? `<div class="text-[11px] font-semibold text-tg-accent mb-0.5">${escapeHTML(msgData.senderName || msgData.senderUsername)}</div>`
+                    ? `<div class="text-[11px] font-semibold text-indigo-500 dark:text-indigo-300 mb-0.5">${escapeHTML(msgData.senderName || msgData.senderUsername)}</div>`
                     : '';
 
             const checkIconHTML = isMine
-                ? `<span id="check-${msgData.id}" data-read="${msgData.read ? 'true' : 'false'}" class="inline-flex items-center ml-1 ${msgData.read ? 'text-[#4fae4e] dark:text-[#5eb5f7]' : 'text-gray-400 dark:text-[#7fa6c9] opacity-75'}">
+                ? `<span id="check-${msgData.id}" data-read="${msgData.read ? 'true' : 'false'}" class="inline-flex items-center ml-1 ${msgData.read ? 'text-emerald-300' : 'text-white/70'}">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="18 6 7 17 2 12"></polyline>
                             <polyline points="22 10 11 21 8.5 18.5"></polyline>
@@ -3091,14 +3383,14 @@
 
             const replyQuoteHTML =
                 msgData.replyTo && typeof msgData.replyTo === 'object'
-                    ? `<div class="mb-1.5 px-2.5 py-1 rounded-lg bg-black/5 dark:bg-black/25 border-l-2 border-tg-accent text-xs">
-                            <div class="font-semibold text-tg-accent text-[11px]">${escapeHTML(msgData.replyTo.senderName || 'Pesan')}</div>
+                    ? `<div class="mb-1.5 px-2.5 py-1 rounded-lg bg-black/10 dark:bg-black/25 border-l-2 ${isMine ? 'border-sky-200' : 'border-indigo-500'} text-xs">
+                            <div class="font-semibold ${isMine ? 'text-sky-100' : 'text-indigo-500'} text-[11px]">${escapeHTML(msgData.replyTo.senderName || 'Pesan')}</div>
                             <div class="truncate opacity-85 max-w-[220px]">${escapeHTML(msgData.replyTo.text || '')}</div>
                        </div>`
                     : '';
 
             const replyBtnHTML = `
-                <button type="button" title="Balas pesan" class="reply-action-btn opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 rounded-full bg-white/80 dark:bg-tg-darkHeader/80 text-gray-500 hover:text-tg-accent shadow-xs transition-opacity shrink-0">
+                <button type="button" title="Balas pesan" class="reply-action-btn opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 rounded-full bg-white/80 dark:bg-tg-darkHeader/80 text-slate-500 hover:text-indigo-500 shadow-xs transition-opacity shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
                     </svg>
@@ -3112,8 +3404,8 @@
             if (isViewOncePhoto) {
                 if (msgData.opened) {
                     messageBodyHTML = `
-                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="true" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-gray-500 dark:text-gray-400 cursor-default select-none">
-                            <span class="w-6 h-6 rounded-full border border-dashed border-gray-400 flex items-center justify-center shrink-0">
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="true" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-slate-500 dark:text-slate-400 cursor-default select-none">
+                            <span class="w-6 h-6 rounded-full border border-dashed border-slate-400 flex items-center justify-center shrink-0">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                                 </svg>
@@ -3123,15 +3415,15 @@
                     `;
                 } else if (isMine) {
                     messageBodyHTML = `
-                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/10 dark:bg-black/25 text-gray-800 dark:text-gray-100 cursor-default select-none">
-                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/15 text-white cursor-default select-none">
+                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-white text-white text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
                             <span class="text-xs font-semibold">Foto timer ${photoTimer} detik terkirim</span>
                         </button>
                     `;
                 } else {
                     messageBodyHTML = `
-                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent dark:text-white transition-colors select-none">
-                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-tg-accent text-tg-accent text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-white transition-colors select-none">
+                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-indigo-500 text-indigo-500 dark:text-indigo-300 text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
                             <span class="text-xs font-semibold">Lihat Foto (${photoTimer} detik)</span>
                         </button>
                     `;
@@ -3146,7 +3438,7 @@
                     ${replyQuoteHTML}
                     ${messageBodyHTML}
                     <div class="flex items-center justify-end gap-0.5 mt-1 -mb-0.5 select-none">
-                        <span class="text-[10px] ${isMine ? 'text-gray-500 dark:text-[#7fa6c9]' : 'text-gray-400 dark:text-[#6c7f93]'}">${timeStr}</span>
+                        <span class="text-[10px] ${isMine ? 'text-white/75' : 'text-slate-400'}">${timeStr}</span>
                         ${checkIconHTML}
                     </div>
                 </div>
@@ -3234,7 +3526,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.textContent = emoji;
-                btn.className = 'w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors select-none';
+                btn.className = 'w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-tg-darkHover transition-colors select-none';
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const input = dom.messageInput;
@@ -3252,20 +3544,17 @@
 
         // --- SETUP EVENT LISTENERS ---
         function setupEventListeners() {
-            // Auth Listeners
             dom.tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
             dom.tabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
             dom.authForm.addEventListener('submit', handleAuthSubmit);
             dom.authThemeBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
 
-            // Sidebar & Navigation Listeners
             dom.themeToggleBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
             dom.logoutBtn.addEventListener('click', logoutUser);
             dom.navChatsTab.addEventListener('click', () => switchSidebarTab('chats'));
             dom.navFriendsTab.addEventListener('click', () => switchSidebarTab('friends'));
             dom.navAnonTab.addEventListener('click', () => switchSidebarTab('anon'));
 
-            // Anonymous Chat Listeners
             dom.startAnonSearchBtn.addEventListener('click', startAnonymousSearch);
             dom.cancelAnonSearchBtn.addEventListener('click', cancelAnonymousSearch);
             dom.openActiveAnonBtn.addEventListener('click', () => {
@@ -3282,13 +3571,11 @@
             dom.anonNextBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(true));
             dom.anonStopBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(false));
 
-            // Delete Private / Anonymous Chat Listeners
             dom.deletePrivateChatBtn.addEventListener('click', promptDeleteCurrentChat);
             dom.cancelDeleteChatBtn.addEventListener('click', () => dom.deleteChatConfirmBanner.classList.add('hidden'));
             dom.confirmDeleteForMeBtn.addEventListener('click', () => executeDeleteCurrentChat(false));
             dom.confirmDeleteForAllBtn.addEventListener('click', () => executeDeleteCurrentChat(true));
 
-            // Edit Profile & Peer Profile Modal Listeners
             dom.openProfileModalBtn.addEventListener('click', openEditProfileModal);
             dom.closeProfileModalBtn.addEventListener('click', () => dom.editProfileModal.classList.add('hidden'));
             dom.cancelProfileBtn.addEventListener('click', () => dom.editProfileModal.classList.add('hidden'));
@@ -3322,7 +3609,6 @@
                 handleUsernameSearch();
             });
 
-            // Mobile Back to Sidebar
             dom.mobileBackBtn.addEventListener('click', () => {
                 cleanupActiveRoomListeners();
                 state.activeChatId = null;
@@ -3333,7 +3619,6 @@
                 renderChatHistoryList();
             });
 
-            // Create Group Modal Listeners
             dom.openCreateGroupBtn.addEventListener('click', openCreateGroupModal);
             dom.quickGroupLink.addEventListener('click', openCreateGroupModal);
             dom.closeGroupModalBtn.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
@@ -3360,7 +3645,6 @@
             dom.closeMembersModalBtn.addEventListener('click', () => dom.groupMembersModal.classList.add('hidden'));
             dom.doneMembersModalBtn.addEventListener('click', () => dom.groupMembersModal.classList.add('hidden'));
 
-            // Manage Group (Photo, Add Member, Delete/Leave Group) Listeners
             dom.changeGroupPhotoBtn.addEventListener('click', () => dom.manageGroupPhotoInput.click());
             dom.manageGroupPhotoInput.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
@@ -3385,7 +3669,6 @@
             });
             dom.confirmDeleteGroupBtn.addEventListener('click', deleteOrLeaveActiveGroup);
 
-            // Chat Input & Reply Listeners
             dom.chatInputForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 sendTextMessage(dom.messageInput.value);
@@ -3393,14 +3676,12 @@
             dom.messageInput.addEventListener('input', handleInputTyping);
             dom.cancelReplyBtn.addEventListener('click', clearReplyState);
 
-            // Photo Timer Listeners
             dom.attachPhotoBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 dom.emojiPickerPopover.classList.add('hidden');
                 dom.photoTimerPopover.classList.toggle('hidden');
             });
 
-            // Emoji Picker Toggle
             dom.emojiPickerBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 dom.photoTimerPopover.classList.add('hidden');
@@ -3416,11 +3697,11 @@
                     dom.selectedTimerLabel.textContent = String(seconds);
 
                     dom.timerOptionBtns.forEach((b) => {
-                        b.classList.remove('border-tg-accent', 'bg-tg-accent', 'text-white');
-                        b.classList.add('border-gray-200', 'dark:border-gray-700', 'text-gray-700', 'dark:text-gray-300');
+                        b.classList.remove('border-indigo-500', 'bg-indigo-600', 'text-white');
+                        b.classList.add('border-slate-200', 'dark:border-white/10', 'text-slate-700', 'dark:text-slate-300');
                     });
-                    btn.classList.remove('border-gray-200', 'dark:border-gray-700', 'text-gray-700', 'dark:text-gray-300');
-                    btn.classList.add('border-tg-accent', 'bg-tg-accent', 'text-white');
+                    btn.classList.remove('border-slate-200', 'dark:border-white/10', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('border-indigo-500', 'bg-indigo-600', 'text-white');
                 });
             });
 
