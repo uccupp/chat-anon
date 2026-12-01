@@ -185,27 +185,27 @@
 
                     <!-- Tombol Logout -->
                     <button type="button" id="logout-btn" title="Keluar Akun" class="p-2 rounded-full text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Menu Mode Navigasi Sidebar (Obrolan vs Anonymous Random) -->
+            <!-- Menu Mode Navigasi Sidebar (Obrolan vs Teman vs Anonymous Random) -->
             <div class="px-3 pt-3 pb-1 shrink-0">
-                <div class="grid grid-cols-2 p-1 rounded-2xl bg-gray-100 dark:bg-tg-darkBg">
-                    <button type="button" id="nav-chats-tab" class="py-2 px-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="grid grid-cols-3 p-1 rounded-2xl bg-gray-100 dark:bg-tg-darkBg gap-0.5">
+                    <button type="button" id="nav-chats-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                         </svg>
                         <span>Obrolan</span>
                     </button>
-                    <button type="button" id="nav-anon-tab" class="py-2 px-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button type="button" id="nav-friends-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <span>Teman</span>
+                        <span id="friend-req-badge" class="hidden px-1.5 min-w-[16px] h-4 rounded-full bg-tg-accent text-white text-[9px] font-bold flex items-center justify-center">0</span>
+                    </button>
+                    <button type="button" id="nav-anon-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span>Anonymous</span>
+                        <span>Anonim</span>
                         <span id="anon-searching-dot" class="hidden w-2 h-2 rounded-full bg-tg-online animate-ping"></span>
                     </button>
                 </div>
@@ -248,7 +248,28 @@
                 </div>
             </div>
 
-            <!-- PANEL MODE 2: ANONYMOUS RANDOM CHAT -->
+            <!-- PANEL MODE 2: PERTEMANAN & PERMINTAAN TEMAN -->
+            <div id="sidebar-friends-mode" class="hidden flex-1 flex flex-col min-h-0 overflow-y-auto p-3 space-y-4">
+                <!-- Permintaan Pertemanan Masuk -->
+                <div id="incoming-requests-section" class="space-y-1.5">
+                    <div class="px-1 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-tg-accent">Permintaan Pertemanan</span>
+                        <span id="incoming-requests-count" class="text-[11px] font-semibold text-gray-400">0</span>
+                    </div>
+                    <div id="incoming-requests-list" class="space-y-1.5"></div>
+                </div>
+
+                <!-- Daftar Teman Saya -->
+                <div class="space-y-1.5">
+                    <div class="px-1 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499]">Daftar Teman</span>
+                        <span id="friends-total-count" class="text-[11px] font-semibold text-gray-400">0</span>
+                    </div>
+                    <div id="friends-list-container" class="space-y-1"></div>
+                </div>
+            </div>
+
+            <!-- PANEL MODE 3: ANONYMOUS RANDOM CHAT -->
             <div id="sidebar-anon-mode" class="hidden flex-1 flex flex-col justify-between p-4 overflow-y-auto">
                 <div class="space-y-4">
                     <div class="p-4 rounded-2xl bg-gradient-to-br from-[#2b5278]/20 to-[#5288c1]/10 border border-tg-accent/25 text-center">
@@ -365,6 +386,9 @@
 
                     <!-- Info Anggota Grup / Profil Partner / Kontrol Anonymous -->
                     <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="header-friend-action-btn" class="hidden px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-xs font-semibold text-tg-accent transition-colors">
+                            + Berteman
+                        </button>
                         <button type="button" id="peer-profile-btn" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkHover text-xs font-medium text-gray-700 dark:text-gray-200 hover:text-tg-accent transition-colors">
                             Profil
                         </button>
@@ -536,6 +560,73 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL KELOLA GRUP (FOTO, TAMBAH ANGGOTA, HAPUS/KELUAR) ==================== -->
+    <div id="group-members-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] max-h-[88vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-group-title" class="text-lg font-bold text-gray-900 dark:text-white">Kelola Grup</h3>
+                <button type="button" id="close-members-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Foto & Nama Grup -->
+            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-gray-50 dark:bg-tg-darkBg border border-gray-100 dark:border-gray-800">
+                <div id="manage-group-avatar-preview" class="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0">
+                    GR
+                </div>
+                <div class="min-w-0 flex-1 space-y-1.5">
+                    <div id="manage-group-name-label" class="text-sm font-bold text-gray-900 dark:text-white truncate">Nama Grup</div>
+                    <input type="file" id="manage-group-photo-input" accept="image/*" class="hidden">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" id="change-group-photo-btn" class="px-2.5 py-1 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-[11px] font-semibold transition-colors">
+                            Ubah Foto
+                        </button>
+                        <button type="button" id="remove-group-photo-btn" class="hidden px-2.5 py-1 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-[11px] font-semibold transition-colors">
+                            Hapus Foto
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="manage-group-feedback" class="hidden px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-500"></div>
+
+            <!-- Tambah Anggota Grup -->
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Tambah Anggota (@username)</label>
+                <input type="text" id="add-member-search-input" placeholder="Cari @username untuk ditambahkan..." class="w-full px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-xs text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none">
+                <div id="add-member-candidates-list" class="max-h-36 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-800 px-3 divide-y divide-gray-100 dark:divide-gray-800"></div>
+            </div>
+
+            <!-- Daftar Anggota Saat Ini -->
+            <div class="space-y-1.5">
+                <div id="modal-members-count-label" class="text-xs font-semibold text-gray-600 dark:text-[#8696a7]">Anggota Saat Ini</div>
+                <div id="modal-group-members-list" class="max-h-40 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800"></div>
+            </div>
+
+            <!-- Konfirmasi Hapus / Keluar Grup -->
+            <div id="delete-group-confirm-box" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2.5">
+                <p id="delete-group-confirm-text" class="text-xs font-medium text-red-500">Yakin ingin menghapus grup ini?</p>
+                <div class="flex justify-end gap-2">
+                    <button type="button" id="cancel-delete-group-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10">Batal</button>
+                    <button type="button" id="confirm-delete-group-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white">Ya, Lanjutkan</button>
+                </div>
+            </div>
+
+            <!-- Footer Aksi Grup -->
+            <div class="pt-2 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between gap-2">
+                <button type="button" id="trigger-delete-group-btn" class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
+                    Hapus Grup
+                </button>
+                <button type="button" id="close-members-modal-btn" class="px-4 py-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg hover:bg-gray-200 dark:hover:bg-tg-darkHover text-gray-700 dark:text-gray-300 text-xs font-semibold transition-colors">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL EDIT PROFIL & BIODATA ==================== -->
     <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out]">
@@ -576,6 +667,25 @@
                     </div>
                     <textarea id="profile-bio-input" rows="3" maxlength="120" placeholder="Tulis sedikit tentang dirimu..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-sm text-gray-900 dark:text-white border border-transparent focus:border-tg-accent focus:outline-none resize-none"></textarea>
                 </div>
+
+                <!-- Pengaturan Privasi Foto Profil -->
+                <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">Privasi Foto Profil</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tg-accent/15 text-tg-accent">Seperti FB</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="privacy-public-btn" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors">
+                            Publik (Semua)
+                        </button>
+                        <button type="button" id="privacy-friends-btn" class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 transition-colors">
+                            Hanya Teman
+                        </button>
+                    </div>
+                    <p id="privacy-helper-text" class="text-[11px] text-gray-500 dark:text-[#708499]">
+                        Semua pengguna dapat melihat foto profilmu.
+                    </p>
+                </div>
             </div>
 
             <div id="profile-modal-status" class="hidden mt-3 text-xs font-medium"></div>
@@ -594,77 +704,20 @@
                 U
             </div>
             <h3 id="peer-modal-name" class="text-lg font-bold text-gray-900 dark:text-white">Nama Pengguna</h3>
-            <p id="peer-modal-username" class="text-xs font-medium text-tg-accent mb-4">@username</p>
-            <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-left mb-5">
+            <p id="peer-modal-username" class="text-xs font-medium text-tg-accent mb-2">@username</p>
+            <div id="peer-privacy-notice" class="hidden mb-3 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-500 font-medium">
+                Foto profil dikunci (Private). Bertemanlah untuk melihat foto profilnya.
+            </div>
+            <div class="p-3.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-left mb-4">
                 <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Biodata</div>
                 <p id="peer-modal-bio" class="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">Belum ada biodata.</p>
             </div>
-            <button type="button" id="close-peer-profile-btn" class="w-full py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors">
-                Tutup
-            </button>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL INFO & KELOLA GRUP ==================== -->
-    <div id="group-members-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 animate-[msgPop_0.15s_ease-out] max-h-[90vh] flex flex-col">
-            <div class="flex items-center justify-between mb-4 shrink-0">
-                <h3 id="modal-group-title" class="text-base font-bold text-gray-900 dark:text-white">Info Grup</h3>
-                <button type="button" id="close-members-modal-btn" class="p-1.5 rounded-full text-gray-400 hover:text-gray-700 dark:hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
+            <div class="flex flex-col gap-2">
+                <button type="button" id="peer-modal-friend-btn" class="w-full py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors">
+                    + Tambah Teman
                 </button>
-            </div>
-
-            <div class="overflow-y-auto space-y-4 pr-0.5 flex-1">
-                <!-- Profil & Foto Grup -->
-                <div class="flex flex-col items-center p-3.5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg/80 border border-gray-100 dark:border-gray-800">
-                    <div id="manage-group-avatar-preview" class="w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white font-bold text-xl flex items-center justify-center overflow-hidden shadow-md mb-2.5">
-                        GR
-                    </div>
-                    <h4 id="manage-group-name-label" class="text-sm font-bold text-gray-900 dark:text-white mb-2">Nama Grup</h4>
-                    <input type="file" id="manage-group-photo-input" accept="image/*" class="hidden">
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="change-group-photo-btn" class="px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent text-xs font-semibold transition-colors">
-                            Ubah Foto Grup
-                        </button>
-                        <button type="button" id="remove-group-photo-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
-                            Hapus Foto
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tambah Anggota Baru ke Grup -->
-                <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg/80 border border-gray-100 dark:border-gray-800 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">Tambah Anggota</span>
-                        <span id="manage-group-feedback" class="text-[11px] font-medium text-tg-online hidden"></span>
-                    </div>
-                    <input type="text" id="add-member-search-input" placeholder="Cari @username untuk ditambahkan..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-tg-darkHeader text-xs text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 focus:border-tg-accent focus:outline-none">
-                    <div id="add-member-candidates-list" class="max-h-32 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800"></div>
-                </div>
-
-                <!-- Daftar Anggota Saat Ini -->
-                <div>
-                    <div id="modal-members-count-label" class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#708499] mb-1.5">
-                        Anggota Saat Ini
-                    </div>
-                    <div id="modal-group-members-list" class="rounded-xl border border-gray-200 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800 max-h-44 overflow-y-auto"></div>
-                </div>
-            </div>
-
-            <!-- Tombol Hapus Grup / Keluar Grup -->
-            <div class="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 shrink-0 space-y-2">
-                <div id="delete-group-confirm-box" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2">
-                    <p id="delete-group-confirm-text" class="text-xs text-red-500 font-medium">Yakin ingin menghapus grup ini secara permanen untuk semua anggota?</p>
-                    <div class="flex justify-end gap-2">
-                        <button type="button" id="cancel-delete-group-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-200/50 dark:hover:bg-gray-800">Batal</button>
-                        <button type="button" id="confirm-delete-group-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white">Ya, Hapus</button>
-                    </div>
-                </div>
-                <button type="button" id="trigger-delete-group-btn" class="w-full py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
-                    Hapus Grup
+                <button type="button" id="close-peer-profile-btn" class="w-full py-2 rounded-xl bg-gray-100 dark:bg-tg-darkBg hover:bg-gray-200 dark:hover:bg-tg-darkHover text-gray-700 dark:text-gray-300 text-xs font-semibold transition-colors">
+                    Tutup
                 </button>
             </div>
         </div>
@@ -729,12 +782,16 @@
         // --- STATE APLIKASI ---
         const state = {
             authMode: 'login', // 'login' | 'register'
-            sidebarTab: 'chats', // 'chats' | 'anon'
-            currentUser: null, // { username, displayName, bio, photoUrl }
+            sidebarTab: 'chats', // 'chats' | 'friends' | 'anon'
+            currentUser: null, // { username, displayName, bio, photoUrl, photoPrivacy }
             draftProfilePhoto: null,
+            draftPhotoPrivacy: 'public', // 'public' | 'friends'
             draftCreateGroupPhoto: '',
             activeGroupData: null,
-            allUsersMap: {},   // username -> { username, displayName, bio, photoUrl, online, lastSeen }
+            allUsersMap: {},   // username -> { username, displayName, bio, photoUrl, photoPrivacy, online, lastSeen }
+            friendsMap: {},    // friendUsername -> true
+            incomingRequestsMap: {}, // senderUsername -> { from, displayName, sentAt }
+            outgoingRequestsMap: {}, // targetUsername -> true
             userChatsMap: {},  // chatId -> { chatId, type, title, photoUrl, peerUsername, lastMessage, lastTime, unreadCount }
             activeChatId: null,
             activeChatMeta: null,
@@ -783,9 +840,16 @@
             logoutBtn: document.getElementById('logout-btn'),
             // Sidebar Navigation Tabs
             navChatsTab: document.getElementById('nav-chats-tab'),
+            navFriendsTab: document.getElementById('nav-friends-tab'),
+            friendReqBadge: document.getElementById('friend-req-badge'),
             navAnonTab: document.getElementById('nav-anon-tab'),
             anonSearchingDot: document.getElementById('anon-searching-dot'),
             sidebarChatsMode: document.getElementById('sidebar-chats-mode'),
+            sidebarFriendsMode: document.getElementById('sidebar-friends-mode'),
+            incomingRequestsCount: document.getElementById('incoming-requests-count'),
+            incomingRequestsList: document.getElementById('incoming-requests-list'),
+            friendsTotalCount: document.getElementById('friends-total-count'),
+            friendsListContainer: document.getElementById('friends-list-container'),
             sidebarAnonMode: document.getElementById('sidebar-anon-mode'),
             // Anonymous Sidebar Controls
             anonQueueCountText: document.getElementById('anon-queue-count-text'),
@@ -814,6 +878,7 @@
             roomTitle: document.getElementById('room-title'),
             roomTypeBadge: document.getElementById('room-type-badge'),
             roomSubtitle: document.getElementById('room-subtitle'),
+            headerFriendActionBtn: document.getElementById('header-friend-action-btn'),
             peerProfileBtn: document.getElementById('peer-profile-btn'),
             deletePrivateChatBtn: document.getElementById('delete-private-chat-btn'),
             groupInfoBtn: document.getElementById('group-info-btn'),
@@ -862,13 +927,18 @@
             profileDisplayNameInput: document.getElementById('profile-displayname-input'),
             profileBioInput: document.getElementById('profile-bio-input'),
             profileBioCounter: document.getElementById('profile-bio-counter'),
+            privacyPublicBtn: document.getElementById('privacy-public-btn'),
+            privacyFriendsBtn: document.getElementById('privacy-friends-btn'),
+            privacyHelperText: document.getElementById('privacy-helper-text'),
             profileModalStatus: document.getElementById('profile-modal-status'),
             saveProfileBtn: document.getElementById('save-profile-btn'),
             viewPeerProfileModal: document.getElementById('view-peer-profile-modal'),
             peerModalAvatar: document.getElementById('peer-modal-avatar'),
             peerModalName: document.getElementById('peer-modal-name'),
             peerModalUsername: document.getElementById('peer-modal-username'),
+            peerPrivacyNotice: document.getElementById('peer-privacy-notice'),
             peerModalBio: document.getElementById('peer-modal-bio'),
+            peerModalFriendBtn: document.getElementById('peer-modal-friend-btn'),
             closePeerProfileBtn: document.getElementById('close-peer-profile-btn'),
             // Create Group Modal
             createGroupModal: document.getElementById('create-group-modal'),
@@ -942,6 +1012,37 @@
                 return `<img src="${photoUrl}" alt="${escapeHTML(name)}" class="w-full h-full object-cover">`;
             }
             return escapeHTML(getInitials(name));
+        }
+
+        function canViewUserPhoto(targetUser) {
+            if (!targetUser || !targetUser.photoUrl) return false;
+            if (!state.currentUser || targetUser.username === state.currentUser.username) return true;
+            if (targetUser.photoPrivacy !== 'friends') return true;
+            return Boolean(state.friendsMap[targetUser.username]);
+        }
+
+        function renderUserAvatarWithPrivacy(targetUser, fallbackName = '?') {
+            if (!targetUser) return escapeHTML(getInitials(fallbackName));
+            const name = targetUser.displayName || targetUser.username || fallbackName;
+            if (canViewUserPhoto(targetUser)) {
+                return `<img src="${targetUser.photoUrl}" alt="${escapeHTML(name)}" class="w-full h-full object-cover">`;
+            }
+            if (targetUser.photoPrivacy === 'friends' && targetUser.username !== state.currentUser?.username) {
+                return `<div title="Foto profil private (khusus teman)" class="w-full h-full flex items-center justify-center bg-slate-700/80 text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>`;
+            }
+            return escapeHTML(getInitials(name));
+        }
+
+        function getFriendshipStatus(targetUsername) {
+            if (!targetUsername) return 'none';
+            if (state.friendsMap[targetUsername]) return 'friends';
+            if (state.incomingRequestsMap[targetUsername]) return 'incoming';
+            if (state.outgoingRequestsMap[targetUsername]) return 'outgoing';
+            return 'none';
         }
 
         // --- WEB AUDIO SOFT NOTIFICATION ---
@@ -1050,12 +1151,13 @@
                         displayName,
                         bio: '',
                         photoUrl: '',
+                        photoPrivacy: 'public',
                         passwordHash: passHash,
                         online: true,
                         createdAt: Date.now()
                     };
                     await set(userRef, newUser);
-                    const sessionPayload = { username, displayName, bio: '', photoUrl: '' };
+                    const sessionPayload = { username, displayName, bio: '', photoUrl: '', photoPrivacy: 'public' };
                     sessionStorage.setItem('tg_logged_in_user', JSON.stringify(sessionPayload));
                     enterMessengerWorkspace(sessionPayload);
                 } else {
@@ -1072,7 +1174,8 @@
                         username: userData.username,
                         displayName: userData.displayName || userData.username,
                         bio: userData.bio || '',
-                        photoUrl: userData.photoUrl || ''
+                        photoUrl: userData.photoUrl || '',
+                        photoPrivacy: userData.photoPrivacy || 'public'
                     };
                     sessionStorage.setItem('tg_logged_in_user', JSON.stringify(sessionPayload));
                     enterMessengerWorkspace(sessionPayload);
@@ -1124,12 +1227,27 @@
             const u = state.currentUser;
             if (!u) return;
             state.draftProfilePhoto = u.photoUrl || '';
+            state.draftPhotoPrivacy = u.photoPrivacy || 'public';
             dom.profileDisplayNameInput.value = u.displayName || u.username;
             dom.profileBioInput.value = u.bio || '';
             dom.profileBioCounter.textContent = `${dom.profileBioInput.value.length}/120`;
             dom.profileModalStatus.classList.add('hidden');
             updateProfileModalAvatarPreview();
+            updateProfilePrivacyUI();
             dom.editProfileModal.classList.remove('hidden');
+        }
+
+        function updateProfilePrivacyUI() {
+            const isFriendsOnly = state.draftPhotoPrivacy === 'friends';
+            if (isFriendsOnly) {
+                dom.privacyFriendsBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors';
+                dom.privacyPublicBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 transition-colors';
+                dom.privacyHelperText.textContent = 'Foto profil dikunci. Pengguna lain harus berteman dulu untuk melihat fotomu.';
+            } else {
+                dom.privacyPublicBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold border border-tg-accent bg-tg-accent text-white transition-colors';
+                dom.privacyFriendsBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 transition-colors';
+                dom.privacyHelperText.textContent = 'Semua pengguna dapat melihat foto profilmu.';
+            }
         }
 
         function updateProfileModalAvatarPreview() {
@@ -1148,6 +1266,7 @@
             const newDisplayName = dom.profileDisplayNameInput.value.trim() || u.username;
             const newBio = dom.profileBioInput.value.trim();
             const newPhotoUrl = state.draftProfilePhoto || '';
+            const newPhotoPrivacy = state.draftPhotoPrivacy || 'public';
 
             dom.saveProfileBtn.disabled = true;
             dom.saveProfileBtn.textContent = 'Menyimpan...';
@@ -1156,14 +1275,16 @@
                 await update(ref(rtdb, `tg_app/users/${u.username}`), {
                     displayName: newDisplayName,
                     bio: newBio,
-                    photoUrl: newPhotoUrl
+                    photoUrl: newPhotoUrl,
+                    photoPrivacy: newPhotoPrivacy
                 });
 
                 state.currentUser = {
                     ...u,
                     displayName: newDisplayName,
                     bio: newBio,
-                    photoUrl: newPhotoUrl
+                    photoUrl: newPhotoUrl,
+                    photoPrivacy: newPhotoPrivacy
                 };
                 sessionStorage.setItem('tg_logged_in_user', JSON.stringify(state.currentUser));
                 renderMySidebarProfile();
@@ -1184,13 +1305,203 @@
                 username: peerUsername,
                 displayName: peerUsername,
                 bio: '',
-                photoUrl: ''
+                photoUrl: '',
+                photoPrivacy: 'public'
             };
-            dom.peerModalAvatar.innerHTML = renderAvatarContent(peer.photoUrl, peer.displayName || peerUsername);
+            const isLocked = peer.photoPrivacy === 'friends' && !canViewUserPhoto(peer);
+            dom.peerModalAvatar.innerHTML = renderUserAvatarWithPrivacy(peer, peer.displayName || peerUsername);
             dom.peerModalName.textContent = peer.displayName || peerUsername;
             dom.peerModalUsername.textContent = `@${peerUsername}`;
+            dom.peerPrivacyNotice.classList.toggle('hidden', !isLocked);
             dom.peerModalBio.textContent = peer.bio && peer.bio.trim() ? peer.bio : 'Belum ada biodata.';
+
+            const fStatus = getFriendshipStatus(peerUsername);
+            if (fStatus === 'friends') {
+                dom.peerModalFriendBtn.textContent = 'Sudah Berteman (Hapus Teman)';
+                dom.peerModalFriendBtn.className = 'w-full py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors';
+                dom.peerModalFriendBtn.onclick = async () => {
+                    await removeFriendship(peerUsername);
+                    openPeerProfileModal(peerUsername);
+                };
+            } else if (fStatus === 'incoming') {
+                dom.peerModalFriendBtn.textContent = 'Terima Permintaan Pertemanan';
+                dom.peerModalFriendBtn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors';
+                dom.peerModalFriendBtn.onclick = async () => {
+                    await acceptFriendRequest(peerUsername);
+                    openPeerProfileModal(peerUsername);
+                };
+            } else if (fStatus === 'outgoing') {
+                dom.peerModalFriendBtn.textContent = 'Permintaan Terkirim (Batalkan)';
+                dom.peerModalFriendBtn.className = 'w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 text-xs font-semibold transition-colors';
+                dom.peerModalFriendBtn.onclick = async () => {
+                    await cancelFriendRequest(peerUsername);
+                    openPeerProfileModal(peerUsername);
+                };
+            } else {
+                dom.peerModalFriendBtn.textContent = '+ Tambah Teman';
+                dom.peerModalFriendBtn.className = 'w-full py-2.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-xs font-semibold transition-colors';
+                dom.peerModalFriendBtn.onclick = async () => {
+                    await sendFriendRequest(peerUsername);
+                    openPeerProfileModal(peerUsername);
+                };
+            }
+
             dom.viewPeerProfileModal.classList.remove('hidden');
+        }
+
+        // --- SISTEM PERTEMANAN (KIRIM, TERIMA, TOLAK, HAPUS) ---
+        async function sendFriendRequest(targetUsername) {
+            const me = state.currentUser;
+            if (!me || !targetUsername || targetUsername === me.username) return;
+            try {
+                const updates = {};
+                updates[`tg_app/friend_requests/${targetUsername}/${me.username}`] = {
+                    from: me.username,
+                    displayName: me.displayName,
+                    sentAt: Date.now()
+                };
+                updates[`tg_app/outgoing_requests/${me.username}/${targetUsername}`] = true;
+                await update(ref(rtdb), updates);
+            } catch (err) {
+                console.error('Gagal mengirim permintaan teman:', err);
+            }
+        }
+
+        async function acceptFriendRequest(senderUsername) {
+            const me = state.currentUser;
+            if (!me || !senderUsername) return;
+            try {
+                const updates = {};
+                updates[`tg_app/friends/${me.username}/${senderUsername}`] = true;
+                updates[`tg_app/friends/${senderUsername}/${me.username}`] = true;
+                updates[`tg_app/friend_requests/${me.username}/${senderUsername}`] = null;
+                updates[`tg_app/outgoing_requests/${senderUsername}/${me.username}`] = null;
+                await update(ref(rtdb), updates);
+            } catch (err) {
+                console.error('Gagal menerima permintaan teman:', err);
+            }
+        }
+
+        async function declineFriendRequest(senderUsername) {
+            const me = state.currentUser;
+            if (!me || !senderUsername) return;
+            try {
+                const updates = {};
+                updates[`tg_app/friend_requests/${me.username}/${senderUsername}`] = null;
+                updates[`tg_app/outgoing_requests/${senderUsername}/${me.username}`] = null;
+                await update(ref(rtdb), updates);
+            } catch (err) {
+                console.error('Gagal menolak permintaan teman:', err);
+            }
+        }
+
+        async function cancelFriendRequest(targetUsername) {
+            const me = state.currentUser;
+            if (!me || !targetUsername) return;
+            try {
+                const updates = {};
+                updates[`tg_app/friend_requests/${targetUsername}/${me.username}`] = null;
+                updates[`tg_app/outgoing_requests/${me.username}/${targetUsername}`] = null;
+                await update(ref(rtdb), updates);
+            } catch (err) {
+                console.error('Gagal membatalkan permintaan teman:', err);
+            }
+        }
+
+        async function removeFriendship(friendUsername) {
+            const me = state.currentUser;
+            if (!me || !friendUsername) return;
+            try {
+                const updates = {};
+                updates[`tg_app/friends/${me.username}/${friendUsername}`] = null;
+                updates[`tg_app/friends/${friendUsername}/${me.username}`] = null;
+                await update(ref(rtdb), updates);
+            } catch (err) {
+                console.error('Gagal menghapus teman:', err);
+            }
+        }
+
+        function renderFriendsSidebar() {
+            const incomingList = Object.values(state.incomingRequestsMap || {}).sort(
+                (a, b) => (b.sentAt || 0) - (a.sentAt || 0)
+            );
+            const friendUsernames = Object.keys(state.friendsMap || {});
+
+            // Update badge notifikasi di tab Teman
+            if (incomingList.length > 0) {
+                dom.friendReqBadge.textContent = String(incomingList.length);
+                dom.friendReqBadge.classList.remove('hidden');
+            } else {
+                dom.friendReqBadge.classList.add('hidden');
+            }
+
+            dom.incomingRequestsCount.textContent = String(incomingList.length);
+            dom.incomingRequestsList.innerHTML = '';
+
+            if (incomingList.length === 0) {
+                dom.incomingRequestsList.innerHTML = `<div class="p-3 rounded-xl bg-gray-50 dark:bg-tg-darkBg/60 text-center text-[11px] text-gray-400">Tidak ada permintaan pertemanan baru.</div>`;
+            } else {
+                incomingList.forEach((req) => {
+                    const userInfo = state.allUsersMap[req.from] || {
+                        username: req.from,
+                        displayName: req.displayName || req.from
+                    };
+                    const card = document.createElement('div');
+                    card.className = 'p-2.5 rounded-2xl bg-gray-50 dark:bg-tg-darkBg border border-gray-100 dark:border-gray-800 flex items-center justify-between gap-2';
+                    card.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                                ${renderUserAvatarWithPrivacy(userInfo, userInfo.displayName)}
+                            </div>
+                            <div class="truncate">
+                                <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(userInfo.displayName || req.from)}</div>
+                                <div class="text-[11px] text-tg-accent truncate">@${escapeHTML(req.from)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" class="accept-req-btn px-2.5 py-1.5 rounded-xl bg-tg-accent hover:bg-tg-accentHover text-white text-[11px] font-semibold transition-colors">Terima</button>
+                            <button type="button" class="decline-req-btn px-2 py-1.5 rounded-xl bg-gray-200 dark:bg-tg-darkHover text-gray-600 dark:text-gray-300 text-[11px] font-semibold transition-colors">Tolak</button>
+                        </div>
+                    `;
+                    card.querySelector('.accept-req-btn').addEventListener('click', () => acceptFriendRequest(req.from));
+                    card.querySelector('.decline-req-btn').addEventListener('click', () => declineFriendRequest(req.from));
+                    dom.incomingRequestsList.appendChild(card);
+                });
+            }
+
+            dom.friendsTotalCount.textContent = String(friendUsernames.length);
+            dom.friendsListContainer.innerHTML = '';
+
+            if (friendUsernames.length === 0) {
+                dom.friendsListContainer.innerHTML = `<div class="p-6 text-center text-xs text-gray-500 dark:text-[#708499] leading-relaxed">Belum ada teman.<br>Cari <strong>@username</strong> di tab Obrolan untuk menambahkan teman.</div>`;
+            } else {
+                friendUsernames.forEach((uname) => {
+                    const user = state.allUsersMap[uname] || { username: uname, displayName: uname };
+                    const row = document.createElement('div');
+                    row.className = 'p-2.5 rounded-2xl hover:bg-gray-100 dark:hover:bg-tg-darkHover flex items-center justify-between gap-2 transition-colors';
+                    row.innerHTML = `
+                        <button type="button" class="open-friend-chat-btn flex items-center gap-2.5 min-w-0 flex-1 text-left">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-xs flex items-center justify-center shrink-0 relative overflow-hidden">
+                                ${renderUserAvatarWithPrivacy(user, user.displayName)}
+                                ${user.online ? '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full"></span>' : ''}
+                            </div>
+                            <div class="truncate">
+                                <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || uname)}</div>
+                                <div class="text-[11px] text-gray-500 dark:text-[#708499] truncate">@${escapeHTML(uname)}</div>
+                            </div>
+                        </button>
+                        <button type="button" title="Lihat Profil" class="view-friend-prof-btn px-2.5 py-1.5 rounded-xl bg-gray-100 dark:bg-tg-darkBg text-[11px] font-semibold text-gray-600 dark:text-gray-300 hover:text-tg-accent shrink-0">
+                            Profil
+                        </button>
+                    `;
+                    row.querySelector('.open-friend-chat-btn').addEventListener('click', () => {
+                        switchSidebarTab('chats');
+                        startOrOpenPrivateChat(user);
+                    });
+                    row.querySelector('.view-friend-prof-btn').addEventListener('click', () => openPeerProfileModal(uname));
+                    dom.friendsListContainer.appendChild(row);
+                });
+            }
         }
 
         function logoutUser() {
@@ -1204,6 +1515,9 @@
             });
             state.globalUnsubscribers = [];
             state.currentUser = null;
+            state.friendsMap = {};
+            state.incomingRequestsMap = {};
+            state.outgoingRequestsMap = {};
             state.activeChatId = null;
             state.activeChatMeta = null;
             sessionStorage.removeItem('tg_logged_in_user');
@@ -1217,6 +1531,17 @@
         function subscribeGlobalUsersAndHistory() {
             const myUsername = state.currentUser.username;
 
+            const refreshAllPrivacyViews = () => {
+                renderChatHistoryList();
+                renderFriendsSidebar();
+                if (dom.usernameSearchInput.value.trim()) {
+                    handleUsernameSearch();
+                }
+                if (state.activeChatMeta && state.activeChatMeta.type === 'private') {
+                    updatePrivateHeaderStatus(state.activeChatMeta.peerUsername);
+                }
+            };
+
             // 1. Pantau semua pengguna terdaftar untuk pencarian username & status online
             const unsubUsers = onValue(ref(rtdb, 'tg_app/users'), (snap) => {
                 state.allUsersMap = snap.val() || {};
@@ -1225,18 +1550,31 @@
                     state.currentUser.displayName = freshMe.displayName || myUsername;
                     state.currentUser.bio = freshMe.bio || '';
                     state.currentUser.photoUrl = freshMe.photoUrl || '';
+                    state.currentUser.photoPrivacy = freshMe.photoPrivacy || 'public';
                     renderMySidebarProfile();
                 }
-                renderChatHistoryList();
-                if (dom.usernameSearchInput.value.trim()) {
-                    handleUsernameSearch();
-                }
-                // Update status online & foto header jika sedang membuka private chat
-                if (state.activeChatMeta && state.activeChatMeta.type === 'private') {
-                    updatePrivateHeaderStatus(state.activeChatMeta.peerUsername);
-                }
+                refreshAllPrivacyViews();
             });
             state.globalUnsubscribers.push(unsubUsers);
+
+            // 1b. Pantau daftar teman, permintaan masuk, dan permintaan keluar
+            const unsubFriends = onValue(ref(rtdb, `tg_app/friends/${myUsername}`), (snap) => {
+                state.friendsMap = snap.val() || {};
+                refreshAllPrivacyViews();
+            });
+            state.globalUnsubscribers.push(unsubFriends);
+
+            const unsubIncoming = onValue(ref(rtdb, `tg_app/friend_requests/${myUsername}`), (snap) => {
+                state.incomingRequestsMap = snap.val() || {};
+                refreshAllPrivacyViews();
+            });
+            state.globalUnsubscribers.push(unsubIncoming);
+
+            const unsubOutgoing = onValue(ref(rtdb, `tg_app/outgoing_requests/${myUsername}`), (snap) => {
+                state.outgoingRequestsMap = snap.val() || {};
+                refreshAllPrivacyViews();
+            });
+            state.globalUnsubscribers.push(unsubOutgoing);
 
             // 2. Pantau riwayat chat khusus milik akun ini
             const unsubHistory = onValue(ref(rtdb, `tg_app/user_chats/${myUsername}`), (snap) => {
@@ -1302,28 +1640,55 @@
             }
 
             matches.forEach((user) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'w-full p-2.5 rounded-2xl flex items-center gap-3 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors text-left';
-                btn.innerHTML = `
-                    <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden">
-                        ${renderAvatarContent(user.photoUrl, user.displayName || user.username)}
-                        ${user.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full"></span>' : ''}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</span>
-                            <span class="text-[11px] font-medium ${user.online ? 'text-tg-online' : 'text-gray-400'}">${user.online ? 'online' : 'offline'}</span>
+                const fStatus = getFriendshipStatus(user.username);
+                let friendBtnText = '+ Berteman';
+                let friendBtnClass = 'bg-tg-accent/15 hover:bg-tg-accent/25 text-tg-accent';
+                if (fStatus === 'friends') {
+                    friendBtnText = 'Teman';
+                    friendBtnClass = 'bg-emerald-500/15 text-emerald-500';
+                } else if (fStatus === 'incoming') {
+                    friendBtnText = 'Terima';
+                    friendBtnClass = 'bg-emerald-600 hover:bg-emerald-700 text-white';
+                } else if (fStatus === 'outgoing') {
+                    friendBtnText = 'Terkirim';
+                    friendBtnClass = 'bg-amber-500/15 text-amber-500';
+                }
+
+                const rowWrap = document.createElement('div');
+                rowWrap.className = 'w-full p-2.5 rounded-2xl flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-tg-darkHover transition-colors';
+                rowWrap.innerHTML = `
+                    <button type="button" class="open-search-chat-btn flex-1 min-w-0 flex items-center gap-3 text-left">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#2b5278] to-[#5288c1] text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden">
+                            ${renderUserAvatarWithPrivacy(user, user.displayName || user.username)}
+                            ${user.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 bg-tg-online border-2 border-white dark:border-tg-darkSidebar rounded-full"></span>' : ''}
                         </div>
-                        <div class="text-xs text-tg-accent truncate">@${escapeHTML(user.username)}${user.bio ? ` · <span class="text-gray-500 dark:text-[#708499]">${escapeHTML(user.bio)}</span>` : ''}</div>
-                    </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-sm font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</span>
+                            </div>
+                            <div class="text-xs text-tg-accent truncate">@${escapeHTML(user.username)}${user.bio ? ` · <span class="text-gray-500 dark:text-[#708499]">${escapeHTML(user.bio)}</span>` : ''}</div>
+                        </div>
+                    </button>
+                    <button type="button" class="search-friend-action-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition-colors ${friendBtnClass}">
+                        ${friendBtnText}
+                    </button>
                 `;
-                btn.addEventListener('click', () => {
+
+                rowWrap.querySelector('.open-search-chat-btn').addEventListener('click', () => {
                     dom.usernameSearchInput.value = '';
                     handleUsernameSearch();
                     startOrOpenPrivateChat(user);
                 });
-                dom.searchResultsList.appendChild(btn);
+
+                rowWrap.querySelector('.search-friend-action-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (fStatus === 'none') sendFriendRequest(user.username);
+                    else if (fStatus === 'incoming') acceptFriendRequest(user.username);
+                    else if (fStatus === 'outgoing') cancelFriendRequest(user.username);
+                    else openPeerProfileModal(user.username);
+                });
+
+                dom.searchResultsList.appendChild(rowWrap);
             });
         }
 
@@ -1410,7 +1775,7 @@
 
                 const avatarInner = isGroup
                     ? renderAvatarContent(item.photoUrl, displayTitle)
-                    : renderAvatarContent(peerInfo?.photoUrl, displayTitle);
+                    : renderUserAvatarWithPrivacy(peerInfo, displayTitle);
 
                 row.innerHTML = `
                     <div class="w-12 h-12 rounded-full ${avatarBg} font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden">
@@ -1516,7 +1881,7 @@
                 label.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
-                            ${renderAvatarContent(user.photoUrl, user.displayName || user.username)}
+                            ${renderUserAvatarWithPrivacy(user, user.displayName || user.username)}
                         </div>
                         <div class="truncate">
                             <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
@@ -1615,17 +1980,16 @@
         // --- ANONYMOUS RANDOM CHAT ENGINE ---
         function switchSidebarTab(tab) {
             state.sidebarTab = tab;
-            if (tab === 'chats') {
-                dom.navChatsTab.className = 'py-2 px-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1.5';
-                dom.navAnonTab.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1.5';
-                dom.sidebarChatsMode.classList.remove('hidden');
-                dom.sidebarAnonMode.classList.add('hidden');
-            } else {
-                dom.navAnonTab.className = 'py-2 px-2 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1.5';
-                dom.navChatsTab.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1.5';
-                dom.sidebarChatsMode.classList.add('hidden');
-                dom.sidebarAnonMode.classList.remove('hidden');
-            }
+            const activeClass = 'py-2 px-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-tg-darkHeader text-tg-accent shadow-xs transition-all flex items-center justify-center gap-1';
+            const inactiveClass = 'py-2 px-1.5 rounded-xl text-xs font-semibold text-gray-500 dark:text-[#8696a7] hover:text-gray-800 dark:hover:text-white transition-all flex items-center justify-center gap-1';
+
+            dom.navChatsTab.className = tab === 'chats' ? activeClass : inactiveClass;
+            dom.navFriendsTab.className = tab === 'friends' ? activeClass : inactiveClass;
+            dom.navAnonTab.className = tab === 'anon' ? activeClass : inactiveClass;
+
+            dom.sidebarChatsMode.classList.toggle('hidden', tab !== 'chats');
+            dom.sidebarFriendsMode.classList.toggle('hidden', tab !== 'friends');
+            dom.sidebarAnonMode.classList.toggle('hidden', tab !== 'anon');
         }
 
         function updateAnonSidebarUI() {
@@ -1841,6 +2205,7 @@
             dom.anonNextBtn.classList.toggle('hidden', !isAnonymous);
             dom.anonStopBtn.classList.toggle('hidden', !isAnonymous);
             dom.deletePrivateChatBtn.classList.toggle('hidden', isGroup || isAnonymous);
+            dom.headerFriendActionBtn.classList.toggle('hidden', isGroup || isAnonymous);
 
             if (isAnonymous) {
                 dom.roomTypeBadge.textContent = 'ANONIM';
@@ -1945,13 +2310,32 @@
             const peer = state.allUsersMap[peerUsername];
             const displayName = peer?.displayName || peerUsername;
             dom.roomTitle.textContent = displayName;
-            dom.roomAvatarText.innerHTML = renderAvatarContent(peer?.photoUrl, displayName);
+            dom.roomAvatarText.innerHTML = renderUserAvatarWithPrivacy(peer, displayName);
             if (peer && peer.online) {
                 dom.roomOnlineDot.classList.remove('hidden');
                 dom.roomSubtitle.innerHTML = `<span class="text-tg-online font-medium">online</span> &middot; @${escapeHTML(peerUsername)}`;
             } else {
                 dom.roomOnlineDot.classList.add('hidden');
                 dom.roomSubtitle.textContent = `@${peerUsername} · offline`;
+            }
+
+            const fStatus = getFriendshipStatus(peerUsername);
+            if (fStatus === 'friends') {
+                dom.headerFriendActionBtn.textContent = 'Teman';
+                dom.headerFriendActionBtn.className = 'px-3 py-1.5 rounded-xl bg-emerald-500/15 text-xs font-semibold text-emerald-500 transition-colors';
+                dom.headerFriendActionBtn.onclick = () => openPeerProfileModal(peerUsername);
+            } else if (fStatus === 'incoming') {
+                dom.headerFriendActionBtn.textContent = 'Terima Teman';
+                dom.headerFriendActionBtn.className = 'px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors';
+                dom.headerFriendActionBtn.onclick = () => acceptFriendRequest(peerUsername);
+            } else if (fStatus === 'outgoing') {
+                dom.headerFriendActionBtn.textContent = 'Terkirim';
+                dom.headerFriendActionBtn.className = 'px-3 py-1.5 rounded-xl bg-amber-500/15 text-xs font-semibold text-amber-500 transition-colors';
+                dom.headerFriendActionBtn.onclick = () => cancelFriendRequest(peerUsername);
+            } else {
+                dom.headerFriendActionBtn.textContent = '+ Berteman';
+                dom.headerFriendActionBtn.className = 'px-3 py-1.5 rounded-xl bg-tg-accent/15 hover:bg-tg-accent/25 text-xs font-semibold text-tg-accent transition-colors';
+                dom.headerFriendActionBtn.onclick = () => sendFriendRequest(peerUsername);
             }
         }
 
@@ -2133,7 +2517,7 @@
                 row.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-8 h-8 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
-                            ${renderAvatarContent(info.photoUrl, info.displayName)}
+                            ${renderUserAvatarWithPrivacy(info, info.displayName)}
                         </div>
                         <div class="truncate">
                             <div class="flex items-center gap-1.5">
@@ -2173,7 +2557,7 @@
                 row.innerHTML = `
                     <div class="flex items-center gap-2 min-w-0">
                         <div class="w-7 h-7 rounded-full bg-tg-accent/20 text-tg-accent font-bold text-[11px] flex items-center justify-center shrink-0 overflow-hidden">
-                            ${renderAvatarContent(user.photoUrl, user.displayName || user.username)}
+                            ${renderUserAvatarWithPrivacy(user, user.displayName || user.username)}
                         </div>
                         <div class="truncate">
                             <div class="text-xs font-semibold text-gray-900 dark:text-white truncate">${escapeHTML(user.displayName || user.username)}</div>
@@ -2758,6 +3142,7 @@
             dom.themeToggleBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
             dom.logoutBtn.addEventListener('click', logoutUser);
             dom.navChatsTab.addEventListener('click', () => switchSidebarTab('chats'));
+            dom.navFriendsTab.addEventListener('click', () => switchSidebarTab('friends'));
             dom.navAnonTab.addEventListener('click', () => switchSidebarTab('anon'));
 
             // Anonymous Chat Listeners
@@ -2807,6 +3192,14 @@
             dom.profileDisplayNameInput.addEventListener('input', updateProfileModalAvatarPreview);
             dom.profileBioInput.addEventListener('input', () => {
                 dom.profileBioCounter.textContent = `${dom.profileBioInput.value.length}/120`;
+            });
+            dom.privacyPublicBtn.addEventListener('click', () => {
+                state.draftPhotoPrivacy = 'public';
+                updateProfilePrivacyUI();
+            });
+            dom.privacyFriendsBtn.addEventListener('click', () => {
+                state.draftPhotoPrivacy = 'friends';
+                updateProfilePrivacyUI();
             });
             dom.saveProfileBtn.addEventListener('click', saveProfileChanges);
             dom.closePeerProfileBtn.addEventListener('click', () => dom.viewPeerProfileModal.classList.add('hidden'));
