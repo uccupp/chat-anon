@@ -51,155 +51,65 @@
         ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.6); }
 
-        /* Gradient Tegas & Mewah pada Ruang Obrolan */
+        /* Background Ruang Obrolan Lebih Gelap & Kontras */
         .tg-wallpaper-dark {
-            background-color: #070b14;
+            background-color: #03050a;
             background-image:
-                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.16), transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.12), transparent 50%),
-                linear-gradient(135deg, #070b14 0%, #0d1324 50%, #090d19 100%);
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.10), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.10), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(6, 95, 70, 0.12), transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2334d399' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M0 60 Q 30 20, 60 60 T 120 60'/%3E%3Cpath d='M0 90 Q 30 50, 60 90 T 120 90'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='90' cy='90' r='16'/%3E%3Cpath d='M85 20 L105 35 L90 50 Z'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(135deg, #020408 0%, #060a14 50%, #03060c 100%);
         }
 
         .tg-wallpaper-light {
-            background-color: #eef2ff;
+            background-color: #cbd5e1;
             background-image:
-                radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.16), transparent 45%),
-                radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.15), transparent 45%),
-                radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.12), transparent 50%),
-                linear-gradient(135deg, #f8faff 0%, #eef2ff 50%, #f5f3ff 100%);
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12), transparent 45%),
+                radial-gradient(circle at 88% 15%, rgba(71, 85, 105, 0.16), transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(15, 23, 42, 0.12), transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23334155' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M0 60 Q 30 20, 60 60 T 120 60'/%3E%3Cpath d='M0 90 Q 30 50, 60 90 T 120 90'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='90' cy='90' r='16'/%3E%3Cpath d='M85 20 L105 35 L90 50 Z'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(135deg, #cbd5e1 0%, #94a3b8 55%, #cbd5e1 100%);
         }
 
-        /* ==================== EFEK LOGIN 4D MEWAH ==================== */
-        .login-4d-stage {
-            perspective: 1400px;
+        /* ==================== LATAR LOGIN BERSIH (TANPA 4D) ==================== */
+        .login-clean-stage {
             background:
-                radial-gradient(ellipse at 18% 18%, rgba(56, 189, 248, 0.24), transparent 42%),
-                radial-gradient(ellipse at 82% 22%, rgba(168, 85, 247, 0.26), transparent 44%),
-                radial-gradient(ellipse at 50% 88%, rgba(14, 165, 233, 0.22), transparent 48%),
-                linear-gradient(135deg, #050811 0%, #0c1226 48%, #130d26 100%);
+                radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.14), transparent 45%),
+                linear-gradient(135deg, #060a14 0%, #0d1426 50%, #0a0f1f 100%);
         }
 
-        html:not(.dark) .login-4d-stage {
+        html:not(.dark) .login-clean-stage {
             background:
-                radial-gradient(ellipse at 18% 18%, rgba(59, 130, 246, 0.22), transparent 45%),
-                radial-gradient(ellipse at 82% 22%, rgba(139, 92, 246, 0.22), transparent 45%),
-                radial-gradient(ellipse at 50% 90%, rgba(6, 182, 212, 0.18), transparent 50%),
-                linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f3e8ff 100%);
+                radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.15), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.14), transparent 45%),
+                linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 50%, #f5f3ff 100%);
         }
 
-        .hyper-grid-4d {
-            position: absolute;
-            inset: -25%;
-            background-image:
-                linear-gradient(to right, rgba(129, 140, 248, 0.11) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(129, 140, 248, 0.11) 1px, transparent 1px);
-            background-size: 56px 56px;
-            transform: rotateX(54deg) translateZ(-120px);
-            transform-style: preserve-3d;
-            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 75%);
-            pointer-events: none;
-        }
-
-        .orb-4d {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(55px);
-            pointer-events: none;
-            will-change: transform;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .orb-4d-cyan {
-            width: 320px;
-            height: 320px;
-            top: 8%;
-            left: 12%;
-            background: linear-gradient(135deg, #06b6d4, #3b82f6);
-            opacity: 0.45;
-            animation: float4dA 9s ease-in-out infinite;
-        }
-
-        .orb-4d-violet {
-            width: 360px;
-            height: 360px;
-            bottom: 8%;
-            right: 10%;
-            background: linear-gradient(135deg, #8b5cf6, #ec4899);
-            opacity: 0.42;
-            animation: float4dB 11s ease-in-out infinite;
-        }
-
-        .orb-4d-gold {
-            width: 220px;
-            height: 220px;
-            top: 52%;
-            left: 55%;
-            background: linear-gradient(135deg, #f59e0b, #6366f1);
-            opacity: 0.25;
-            animation: float4dA 13s ease-in-out infinite reverse;
-        }
-
-        @keyframes float4dA {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(24px, -28px, 40px) scale(1.08); }
-        }
-
-        @keyframes float4dB {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(-28px, 22px, 35px) scale(1.06); }
-        }
-
-        .card-4d-wrapper {
-            transform-style: preserve-3d;
-            will-change: transform;
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .card-4d-surface {
+        .login-card-surface {
             position: relative;
-            transform-style: preserve-3d;
-            overflow: hidden;
             box-shadow:
-                0 30px 70px -15px rgba(2, 6, 23, 0.72),
-                0 0 0 1px rgba(255, 255, 255, 0.14),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+                0 24px 55px -12px rgba(2, 6, 23, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.12);
         }
 
-        html:not(.dark) .card-4d-surface {
+        html:not(.dark) .login-card-surface {
             box-shadow:
-                0 28px 65px -15px rgba(30, 41, 59, 0.24),
-                0 0 0 1px rgba(255, 255, 255, 0.8),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+                0 22px 50px -12px rgba(30, 41, 59, 0.18),
+                0 0 0 1px rgba(255, 255, 255, 0.85);
         }
 
-        .card-4d-glare {
-            position: absolute;
-            inset: -1px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            background: radial-gradient(
-                420px circle at var(--glare-x, 50%) var(--glare-y, 20%),
-                rgba(255, 255, 255, 0.26),
-                rgba(139, 92, 246, 0.12) 38%,
-                transparent 72%
-            );
-            z-index: 2;
+        /* ==================== ROBOT BERLEHER INTERAKTIF ==================== */
+        .robot-head-pivot {
+            transform-origin: center bottom;
+            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
 
-        .card-4d-wrapper:hover .card-4d-glare {
-            opacity: 1;
-        }
-
-        .depth-layer-1 { transform: translateZ(18px); }
-        .depth-layer-2 { transform: translateZ(34px); }
-        .depth-layer-3 { transform: translateZ(48px); }
-
-        /* ==================== ROBOT MINI INTERAKTIF ==================== */
-        .mini-robot-wrap {
-            transform-style: preserve-3d;
-            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        .robot-neck-column {
+            transform-origin: bottom center;
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
 
@@ -213,7 +123,7 @@
         }
 
         .robot-eye-pupil {
-            transition: transform 0.08s linear;
+            transition: transform 0.06s linear;
             will-change: transform;
         }
 
@@ -225,6 +135,14 @@
         @keyframes robotBlink {
             0%, 94%, 100% { transform: scaleY(0); }
             96%, 98% { transform: scaleY(1); }
+        }
+
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .robot-speech-bubble {
+            animation: bubbleFloat 3s ease-in-out infinite;
         }
 
         .gradient-btn-luxury {
@@ -255,55 +173,74 @@
 </head>
 <body class="bg-slate-100 dark:bg-[#050811] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-hidden h-screen flex items-center justify-center">
 
-    <!-- ==================== VIEW 1: LOGIN & REGISTER 4D SCREEN ==================== -->
-    <div id="auth-view" class="login-4d-stage relative w-full h-full flex items-center justify-center p-4 overflow-hidden">
-        <!-- Lapisan Kedalaman 4D -->
-        <div class="hyper-grid-4d" id="grid-4d-layer"></div>
-        <div class="orb-4d orb-4d-cyan" id="orb-cyan"></div>
-        <div class="orb-4d orb-4d-violet" id="orb-violet"></div>
-        <div class="orb-4d orb-4d-gold" id="orb-gold"></div>
+    <!-- ==================== VIEW 1: LOGIN & REGISTER SCREEN ==================== -->
+    <div id="auth-view" class="login-clean-stage relative w-full h-full flex items-center justify-center p-4 overflow-y-auto">
+        <!-- Widget Jam Analog & Digital di Login -->
+        <div class="fixed top-4 right-4 z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/85 dark:bg-[#0d1426]/85 backdrop-blur-xl border border-slate-200/80 dark:border-indigo-400/20 shadow-lg">
+            <canvas id="login-analog-clock" width="44" height="44" class="w-11 h-11 shrink-0"></canvas>
+            <div class="text-right">
+                <div id="login-digital-time" class="text-sm font-extrabold tracking-wider text-slate-900 dark:text-white tabular-nums">00:00:00</div>
+                <div id="login-digital-date" class="text-[10px] font-medium text-indigo-500 dark:text-indigo-300">Memuat tanggal...</div>
+            </div>
+        </div>
 
-        <!-- Kartu Login 4D -->
-        <div id="login-4d-card-wrapper" class="card-4d-wrapper relative z-10 max-w-md w-full">
-            <div class="card-4d-surface bg-white/80 dark:bg-[#0d1426]/80 backdrop-blur-2xl p-7 sm:p-8 rounded-[28px] border border-white/50 dark:border-indigo-400/20">
-                <div id="card-4d-glare" class="card-4d-glare"></div>
+        <!-- Kartu Login -->
+        <div class="relative z-10 max-w-md w-full my-auto">
+            <div class="login-card-surface bg-white/85 dark:bg-[#0d1426]/90 backdrop-blur-2xl p-6 sm:p-8 rounded-[28px] border border-white/50 dark:border-indigo-400/20">
 
-                <!-- Robot Mini Mengikuti Kursor -->
-                <div id="mini-robot-wrap" class="mini-robot-wrap depth-layer-3 relative z-10 flex flex-col items-center mb-3 select-none">
-                    <!-- Antena -->
-                    <div class="w-0.5 h-3 bg-gradient-to-t from-indigo-500 to-sky-400 relative">
-                        <span class="robot-antenna-tip w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-400 to-fuchsia-400 block -ml-1 -mt-2"></span>
+                <!-- Robot Berleher Mengikuti Kursor + Tersenyum + Bubble Selamat Datang -->
+                <div id="mini-robot-wrap" class="relative z-10 flex flex-col items-center mb-2 select-none">
+                    <!-- Speech Bubble Selamat Datang -->
+                    <div class="robot-speech-bubble relative mb-2 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white text-[11px] font-semibold shadow-md shadow-indigo-500/25">
+                        <span id="robot-welcome-text">Halo! Selamat datang di Ucup Messenger 👋</span>
+                        <span class="w-2.5 h-2.5 bg-indigo-600 rotate-45 absolute -bottom-1 left-1/2 -translate-x-1/2"></span>
                     </div>
-                    <!-- Kepala Robot -->
-                    <div class="w-20 h-14 rounded-2xl bg-gradient-to-br from-slate-800 via-[#101932] to-indigo-950 dark:from-[#121c36] dark:via-[#0b1224] dark:to-[#181033] p-2 shadow-xl shadow-indigo-600/30 border border-indigo-400/35 flex flex-col items-center justify-between relative">
-                        <!-- Telinga Samping -->
-                        <span class="w-1.5 h-5 rounded-l-md bg-gradient-to-b from-sky-400 to-indigo-500 absolute -left-1.5 top-4"></span>
-                        <span class="w-1.5 h-5 rounded-r-md bg-gradient-to-b from-violet-400 to-fuchsia-500 absolute -right-1.5 top-4"></span>
 
-                        <!-- Visor Mata -->
-                        <div class="w-full h-8 rounded-xl bg-[#050914] border border-white/10 flex items-center justify-around px-2 relative overflow-hidden">
-                            <!-- Mata Kiri -->
-                            <div class="w-5 h-5 rounded-full bg-sky-400/20 flex items-center justify-center relative overflow-hidden">
-                                <span id="robot-pupil-left" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-cyan-300 to-indigo-300 shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
-                                <span class="robot-eye-lid absolute inset-0 bg-indigo-950/95"></span>
-                            </div>
-                            <!-- Mata Kanan -->
-                            <div class="w-5 h-5 rounded-full bg-violet-400/20 flex items-center justify-center relative overflow-hidden">
-                                <span id="robot-pupil-right" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-violet-300 via-fuchsia-300 to-sky-300 shadow-[0_0_8px_rgba(192,132,252,0.9)]"></span>
-                                <span class="robot-eye-lid absolute inset-0 bg-indigo-950/95"></span>
+                    <!-- Kepala Robot (Pivot di atas leher) -->
+                    <div id="robot-head-pivot" class="robot-head-pivot flex flex-col items-center z-10">
+                        <!-- Antena -->
+                        <div class="w-0.5 h-3 bg-gradient-to-t from-indigo-500 to-sky-400 relative">
+                            <span class="robot-antenna-tip w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-400 to-fuchsia-400 block -ml-1 -mt-2"></span>
+                        </div>
+                        <!-- Kepala -->
+                        <div class="w-24 h-16 rounded-2xl bg-gradient-to-br from-slate-800 via-[#101932] to-indigo-950 dark:from-[#121c36] dark:via-[#0b1224] dark:to-[#181033] p-2 shadow-xl shadow-indigo-600/30 border border-indigo-400/40 flex flex-col items-center justify-between relative">
+                            <!-- Telinga Samping -->
+                            <span class="w-1.5 h-6 rounded-l-md bg-gradient-to-b from-sky-400 to-indigo-500 absolute -left-1.5 top-4"></span>
+                            <span class="w-1.5 h-6 rounded-r-md bg-gradient-to-b from-violet-400 to-fuchsia-500 absolute -right-1.5 top-4"></span>
+
+                            <!-- Visor Mata & Senyuman -->
+                            <div class="w-full h-11 rounded-xl bg-[#050914] border border-white/10 flex flex-col items-center justify-center px-2 py-1 relative overflow-hidden">
+                                <!-- Baris Mata -->
+                                <div class="w-full flex items-center justify-around">
+                                    <!-- Mata Kiri -->
+                                    <div class="w-5 h-5 rounded-full bg-sky-400/20 flex items-center justify-center relative overflow-hidden">
+                                        <span id="robot-pupil-left" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-cyan-300 to-indigo-300 shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
+                                        <span class="robot-eye-lid absolute inset-0 bg-indigo-950/95"></span>
+                                    </div>
+                                    <!-- Mata Kanan -->
+                                    <div class="w-5 h-5 rounded-full bg-violet-400/20 flex items-center justify-center relative overflow-hidden">
+                                        <span id="robot-pupil-right" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-violet-300 via-fuchsia-300 to-sky-300 shadow-[0_0_8px_rgba(192,132,252,0.9)]"></span>
+                                        <span class="robot-eye-lid absolute inset-0 bg-indigo-950/95"></span>
+                                    </div>
+                                </div>
+                                <!-- Mulut Tersenyum (SVG Curve) -->
+                                <svg class="w-8 h-3 -mt-0.5 overflow-visible" viewBox="0 0 36 12">
+                                    <path id="robot-smile-path" d="M 8 3 Q 18 11 28 3" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" class="transition-all duration-150" />
+                                </svg>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Indikator LED Mulut -->
-                        <div class="flex items-center gap-1">
-                            <span class="w-1.5 h-1 rounded-full bg-sky-400/80"></span>
-                            <span class="w-4 h-1 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400"></span>
-                            <span class="w-1.5 h-1 rounded-full bg-fuchsia-400/80"></span>
-                        </div>
+                    <!-- Leher Robot (Fleksibel mengikuti arah mouse) -->
+                    <div id="robot-neck-column" class="robot-neck-column flex flex-col items-center -mt-0.5 z-0">
+                        <div class="w-6 h-2 bg-gradient-to-r from-slate-700 via-indigo-500 to-slate-700 rounded-xs border-x border-sky-400/40"></div>
+                        <div class="w-5 h-2 bg-gradient-to-r from-slate-800 via-violet-500 to-slate-800 rounded-xs border-x border-violet-400/40 -mt-0.5"></div>
+                        <!-- Bahu / Kerah Dasar -->
+                        <div class="w-16 h-3 rounded-t-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 border-t border-white/30 shadow-md"></div>
                     </div>
                 </div>
 
-                <div class="depth-layer-2 relative z-10 text-center mb-6">
+                <div class="relative z-10 text-center mb-5">
                     <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-800 to-violet-800 dark:from-white dark:via-sky-200 dark:to-violet-200 bg-clip-text text-transparent">
                         Ucup Messenger
                     </h1>
@@ -313,7 +250,7 @@
                 </div>
 
                 <!-- Tab Switcher Login / Daftar -->
-                <div class="depth-layer-1 relative z-10 grid grid-cols-2 p-1 rounded-2xl bg-slate-200/75 dark:bg-[#070c18]/90 border border-slate-300/60 dark:border-white/10 mb-5">
+                <div class="relative z-10 grid grid-cols-2 p-1 rounded-2xl bg-slate-200/75 dark:bg-[#070c18]/90 border border-slate-300/60 dark:border-white/10 mb-5">
                     <button type="button" id="tab-login-btn" class="py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all">
                         Masuk (Login)
                     </button>
@@ -322,23 +259,23 @@
                     </button>
                 </div>
 
-                <form id="auth-form" class="depth-layer-1 relative z-10 space-y-4">
+                <form id="auth-form" class="relative z-10 space-y-4">
                     <div id="register-name-group" class="hidden">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Tampilan</label>
-                        <input type="text" id="auth-displayname" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-[#070c18]/85 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none transition-all">
+                        <input type="text" id="auth-displayname" placeholder="Contoh: Ucup Ganteng" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-[#070c18] text-sm text-slate-900 dark:text-white border border-slate-200/80 dark:border-white/10 focus:border-indigo-500 focus:outline-none">
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Username</label>
                         <div class="relative flex items-center">
-                            <span class="absolute left-3.5 text-sm font-bold text-indigo-500 dark:text-indigo-400">@</span>
-                            <input type="text" id="auth-username" required autocomplete="username" placeholder="username_kamu" class="w-full pl-8 pr-4 py-3 rounded-xl bg-white/80 dark:bg-[#070c18]/85 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none transition-all lowercase">
+                            <span class="absolute left-3.5 text-sm font-bold text-indigo-500">@</span>
+                            <input type="text" id="auth-username" required autocomplete="username" placeholder="username_kamu" class="w-full pl-8 pr-3.5 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-[#070c18] text-sm text-slate-900 dark:text-white border border-slate-200/80 dark:border-white/10 focus:border-indigo-500 focus:outline-none lowercase">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
-                        <input type="password" id="auth-password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-[#070c18]/85 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none transition-all">
+                        <input type="password" id="auth-password" required autocomplete="current-password" placeholder="Minimal 4 karakter" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-[#070c18] text-sm text-slate-900 dark:text-white border border-slate-200/80 dark:border-white/10 focus:border-indigo-500 focus:outline-none">
                     </div>
 
                     <div id="auth-error-box" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-500 font-medium"></div>
@@ -348,7 +285,7 @@
                     </button>
                 </form>
 
-                <div class="depth-layer-1 relative z-10 mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <div class="relative z-10 mt-5 pt-4 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <div class="flex items-center gap-1.5">
                         <span id="auth-server-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         <span id="auth-server-text">Menyambung server...</span>
@@ -411,9 +348,21 @@
                 </div>
             </div>
 
+            <!-- Jam Analog & Digital Mini di Beranda Sidebar -->
+            <div class="mx-3 mt-2.5 px-3 py-2 rounded-2xl bg-white/80 dark:bg-[#080d1a]/90 border border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-2.5 shrink-0 shadow-xs">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <canvas id="sidebar-analog-clock" width="38" height="38" class="w-9 h-9 shrink-0"></canvas>
+                    <div class="min-w-0">
+                        <div id="sidebar-digital-time" class="text-sm font-extrabold tracking-wider text-slate-900 dark:text-white tabular-nums leading-tight">00:00:00</div>
+                        <div id="sidebar-digital-date" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">Memuat tanggal...</div>
+                    </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 text-[10px] font-bold shrink-0">WIB</span>
+            </div>
+
             <!-- Menu Mode Navigasi Sidebar (Obrolan vs Teman vs Anonymous Random) -->
-            <div class="px-3 pt-3 pb-1 shrink-0">
-                <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#070b15] border border-slate-300/40 dark:border-white/5 gap-0.5">
+            <div class="px-3 pt-2.5 pb-1 shrink-0">
+                <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/75 dark:bg-[#070c18]/90 border border-slate-300/60 dark:border-white/10 gap-1">
                     <button type="button" id="nav-chats-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs transition-all flex items-center justify-center gap-1">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
@@ -435,6 +384,15 @@
                         <span id="anon-searching-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     </button>
                 </div>
+            </div>
+
+            <!-- BAR STATUS / STORY (KHUSUS TEMAN, LOKAL TANPA FIREBASE, 30 MENIT) -->
+            <div id="stories-strip-section" class="px-3 pt-2 pb-1.5 border-b border-slate-200/70 dark:border-tg-darkBorder shrink-0">
+                <div class="flex items-center justify-between mb-1.5 px-0.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Status / Story (30 Menit)</span>
+                    <span class="text-[10px] text-slate-400">Khusus Teman</span>
+                </div>
+                <div id="stories-horizontal-list" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
             </div>
 
             <!-- PANEL MODE 1: PENCARIAN USERNAME & HISTORY CHAT -->
@@ -566,8 +524,14 @@
         <!-- ========== RIGHT PANEL: ACTIVE CHAT ROOM ========== -->
         <main id="chat-main-panel" class="hidden md:flex flex-1 flex-col h-full min-w-0 tg-wallpaper-light dark:tg-wallpaper-dark relative">
             
-            <div id="empty-chat-placeholder" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
-                <div class="px-5 py-2.5 rounded-full bg-white/80 dark:bg-[#11192e]/90 backdrop-blur-md text-slate-700 dark:text-slate-200 text-sm font-medium border border-slate-200/80 dark:border-white/10 shadow-sm">
+            <div id="empty-chat-placeholder" class="flex-1 flex flex-col items-center justify-center p-6 text-center gap-4">
+                <!-- Jam Analog & Digital Besar di Beranda Chat -->
+                <div class="p-5 rounded-3xl bg-white/85 dark:bg-[#11192e]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-lg flex flex-col items-center gap-2.5">
+                    <canvas id="home-analog-clock" width="110" height="110" class="w-28 h-28"></canvas>
+                    <div id="home-digital-time" class="text-2xl font-extrabold tracking-widest bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500 bg-clip-text text-transparent tabular-nums">00:00:00</div>
+                    <div id="home-digital-date" class="text-xs font-medium text-slate-500 dark:text-slate-400">Memuat tanggal...</div>
+                </div>
+                <div class="px-5 py-2.5 rounded-full bg-white/85 dark:bg-[#11192e]/90 backdrop-blur-md text-slate-700 dark:text-slate-200 text-sm font-medium border border-slate-200/80 dark:border-white/10 shadow-sm">
                     Pilih obrolan di samping atau cari @username untuk mulai chat private
                 </div>
             </div>
@@ -658,32 +622,57 @@
                     </button>
                 </div>
 
+                <!-- Edit Message Preview Bar -->
+                <div id="edit-preview-bar" class="hidden px-4 py-2 bg-amber-500/10 dark:bg-amber-500/15 backdrop-blur-md border-t border-amber-500/30 flex items-center justify-between gap-3 shrink-0 z-20">
+                    <div class="flex items-center gap-2.5 min-w-0 border-l-2 border-amber-500 pl-2.5">
+                        <div class="truncate">
+                            <div class="text-xs font-semibold text-amber-600 dark:text-amber-400">Mengedit Pesan</div>
+                            <div id="edit-preview-text" class="text-xs text-slate-600 dark:text-slate-300 truncate">Isi pesan lama...</div>
+                        </div>
+                    </div>
+                    <button type="button" id="cancel-edit-btn" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-tg-darkHover shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
                 <!-- Input Area -->
-                <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white/85 dark:bg-tg-darkHeader/85 backdrop-blur-md border-t border-slate-200/80 dark:border-tg-darkBorder flex items-end gap-2 shrink-0 z-20 relative">
+                <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white/85 dark:bg-tg-darkHeader/85 backdrop-blur-md border-t border-slate-200/80 dark:border-tg-darkBorder flex items-end gap-1.5 sm:gap-2 shrink-0 z-20 relative">
                     <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+                    <input type="file" id="chat-doc-file-input" class="hidden">
 
                     <!-- Popover Timer Foto -->
-                    <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl p-2.5 z-30 w-56 animate-[msgPop_0.15s_ease-out]">
+                    <div id="photo-timer-popover" class="hidden absolute bottom-16 left-3 bg-white dark:bg-tg-darkHeader border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl p-2.5 z-30 w-64 animate-[msgPop_0.15s_ease-out]">
                         <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 pb-1.5">
-                            Timer Hapus Otomatis
+                            Durasi Tampil Foto
                         </div>
-                        <div class="grid grid-cols-4 gap-1.5 mb-2">
+                        <div class="grid grid-cols-5 gap-1 mb-2">
                             <button type="button" data-seconds="2" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-600 text-white transition-colors">2d</button>
                             <button type="button" data-seconds="3" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">3d</button>
                             <button type="button" data-seconds="5" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">5d</button>
                             <button type="button" data-seconds="10" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">10d</button>
+                            <button type="button" data-seconds="86400" class="timer-option-btn py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">1 Hari</button>
                         </div>
                         <button type="button" id="choose-photo-file-btn" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-                            <span>Pilih Foto (<span id="selected-timer-label">2</span> detik)</span>
+                            <span id="choose-photo-btn-label">Pilih Foto (2 detik)</span>
                         </button>
                     </div>
 
-                    <button type="button" id="attach-photo-btn" title="Kirim Foto Timer" class="p-2.5 rounded-full text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors shrink-0 relative">
+                    <button type="button" id="attach-photo-btn" title="Kirim Foto" class="p-2.5 rounded-full text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors shrink-0 relative">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
                         <span id="photo-timer-badge" class="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-4 rounded-full bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center shadow-xs">2d</span>
+                    </button>
+
+                    <!-- Tombol Kirim File (Maks 1 MB, Hapus Otomatis 1 Jam) -->
+                    <button type="button" id="attach-doc-btn" title="Kirim File (Maks 1 MB, Hapus 1 Jam)" class="p-2.5 rounded-full text-slate-500 hover:text-emerald-500 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors shrink-0 relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                        </svg>
+                        <span class="absolute -top-0.5 -right-0.5 px-1 h-4 rounded-full bg-emerald-700 text-white text-[8px] font-bold flex items-center justify-center shadow-xs">1j</span>
                     </button>
 
                     <!-- Popover Emoji Picker -->
@@ -847,21 +836,31 @@
                 <div id="profile-modal-avatar-preview" class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-bold text-2xl flex items-center justify-center overflow-hidden shadow-lg border-2 border-indigo-500/40 mb-3">
                     UM
                 </div>
-                <input type="file" id="profile-photo-input" accept="image/*" class="hidden">
+                <input type="file" id="profile-photo-input" accept="image/*,image/gif" class="hidden">
                 <div class="flex items-center gap-2">
                     <button type="button" id="change-profile-photo-btn" class="px-3.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-xs font-semibold transition-colors">
-                        Pasang Foto Profil
+                        Pasang Foto / GIF
                     </button>
                     <button type="button" id="remove-profile-photo-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
                         Hapus Foto
                     </button>
                 </div>
+                <p class="text-[10px] text-slate-400 mt-1.5">Mendukung gambar bergerak format .GIF (maks 1.5 MB)</p>
             </div>
 
             <div class="space-y-3.5">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Tampilan</label>
                     <input type="text" id="profile-displayname-input" placeholder="Nama tampilan kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-sm text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Username</label>
+                    <div class="relative flex items-center">
+                        <span class="absolute left-3.5 text-sm font-bold text-indigo-500">@</span>
+                        <input type="text" id="profile-username-input" placeholder="username_kamu" class="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-sm text-slate-900 dark:text-white border border-transparent focus:border-indigo-500 focus:outline-none lowercase">
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-1">Minimal 3 karakter (huruf kecil, angka, atau garis bawah).</p>
                 </div>
 
                 <div>
@@ -943,6 +942,105 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL BUAT STATUS / STORY (LOKAL TANPA FIREBASE) ==================== -->
+    <div id="create-story-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-white/10 animate-[msgPop_0.15s_ease-out]">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Buat Status / Story</h3>
+                    <p class="text-[11px] text-emerald-600 dark:text-emerald-400">Hanya terlihat oleh teman &bull; Terhapus otomatis dalam 30 menit</p>
+                </div>
+                <button type="button" id="close-create-story-btn" class="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <input type="file" id="story-media-input" accept="image/*,video/*" class="hidden">
+
+            <div id="story-preview-box" class="w-full h-56 rounded-2xl bg-slate-100 dark:bg-tg-darkBg border-2 border-dashed border-slate-300 dark:border-white/15 flex flex-col items-center justify-center overflow-hidden relative mb-3">
+                <div id="story-empty-placeholder" class="text-center p-4">
+                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Pilih Foto atau Video (Maks. 5 Detik)</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Media disimpan secara lokal di perangkat ini (tidak ke Firebase)</p>
+                </div>
+                <img id="story-preview-img" src="" alt="Preview Story" class="hidden w-full h-full object-contain">
+                <video id="story-preview-video" controls muted playsinline class="hidden w-full h-full object-contain"></video>
+            </div>
+
+            <div class="flex items-center gap-2 mb-3">
+                <button type="button" id="select-story-media-btn" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-600 dark:text-emerald-300 text-xs font-semibold transition-colors">
+                    Pilih Foto / Video (Maks 5d)
+                </button>
+            </div>
+
+            <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Keterangan Story (Opsional)</label>
+                <input type="text" id="story-caption-input" maxlength="100" placeholder="Tulis caption singkat..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-tg-darkBg text-xs text-slate-900 dark:text-white border border-transparent focus:border-emerald-500 focus:outline-none">
+            </div>
+
+            <div id="story-modal-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-500 font-medium"></div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-white/10">
+                <button type="button" id="cancel-create-story-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-tg-darkHover">Batal</button>
+                <button type="button" id="publish-story-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-md">Bagikan Story</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIHAT STATUS / STORY TEMAN ==================== -->
+    <div id="view-story-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-4 select-none">
+        <div class="w-full max-w-lg space-y-2">
+            <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+                <div id="story-view-progress" class="h-full bg-emerald-400 transition-all duration-100 ease-linear" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-white">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="story-viewer-avatar" class="w-9 h-9 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
+                    <div class="truncate">
+                        <div id="story-viewer-name" class="text-sm font-bold truncate">Nama Teman</div>
+                        <div id="story-viewer-time" class="text-[11px] text-slate-300">Sisa waktu 29 menit</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="delete-own-story-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-300 text-xs font-semibold">Hapus Story</button>
+                    <button type="button" id="close-view-story-btn" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center w-full max-w-xl my-3 overflow-hidden relative">
+            <img id="story-viewer-img" src="" alt="Story" class="hidden max-h-[70vh] max-w-full rounded-2xl object-contain shadow-2xl">
+            <video id="story-viewer-video" playsinline class="hidden max-h-[70vh] max-w-full rounded-2xl object-contain shadow-2xl"></video>
+            <div id="story-viewer-caption" class="hidden mt-3 px-4 py-2 rounded-2xl bg-black/70 text-white text-sm text-center max-w-md"></div>
+        </div>
+
+        <div class="text-[11px] text-slate-400 pb-1">Status hanya dapat dilihat teman &bull; Terhapus otomatis dalam 30 menit</div>
+    </div>
+
+    <!-- ==================== MODAL HAPUS PESAN INDIVIDUAL ==================== -->
+    <div id="delete-single-msg-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-tg-darkHeader rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-white/10 animate-[msgPop_0.15s_ease-out] space-y-4">
+            <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Hapus Pesan</h3>
+                <p id="delete-single-msg-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pilih cara penghapusan pesan ini:</p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <button type="button" id="btn-del-msg-for-me" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-tg-darkBg hover:bg-slate-200 dark:hover:bg-tg-darkHover text-slate-800 dark:text-slate-200 text-xs font-semibold text-left flex items-center justify-between transition-colors">
+                    <span>Hapus untuk Saya Sendiri</span>
+                    <span class="text-[10px] text-slate-400">Hanya di perangkat ini</span>
+                </button>
+                <button type="button" id="btn-del-msg-for-all" class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold text-left flex items-center justify-between transition-colors">
+                    <span>Hapus untuk Semua Orang</span>
+                    <span class="text-[10px] text-red-100">Hilang permanen</span>
+                </button>
+                <button type="button" id="btn-cancel-del-single-msg" class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white mt-1">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== FIREBASE REALTIME DATABASE ENGINE ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -991,9 +1089,15 @@
             activeChatMeta: null,
             selectedGroupMembers: new Set(),
             renderedMessageIds: new Set(),
+            hiddenMessageIds: new Set(),
+            pendingDeleteMsg: null,
             replyingTo: null,
+            editingMessage: null,
             selectedPhotoTimer: 2,
             viewOnceCountdownInterval: null,
+            draftStoryMedia: null,
+            activeViewingStoryId: null,
+            storyViewTimer: null,
             isTypingSent: false,
             typingTimeout: null,
             globalUnsubscribers: [],
@@ -1008,15 +1112,22 @@
         const dom = {
             html: document.documentElement,
             authView: document.getElementById('auth-view'),
-            login4dCardWrapper: document.getElementById('login-4d-card-wrapper'),
-            card4dGlare: document.getElementById('card-4d-glare'),
+            loginAnalogClock: document.getElementById('login-analog-clock'),
+            loginDigitalTime: document.getElementById('login-digital-time'),
+            loginDigitalDate: document.getElementById('login-digital-date'),
+            sidebarAnalogClock: document.getElementById('sidebar-analog-clock'),
+            sidebarDigitalTime: document.getElementById('sidebar-digital-time'),
+            sidebarDigitalDate: document.getElementById('sidebar-digital-date'),
+            homeAnalogClock: document.getElementById('home-analog-clock'),
+            homeDigitalTime: document.getElementById('home-digital-time'),
+            homeDigitalDate: document.getElementById('home-digital-date'),
             miniRobotWrap: document.getElementById('mini-robot-wrap'),
+            robotHeadPivot: document.getElementById('robot-head-pivot'),
+            robotNeckColumn: document.getElementById('robot-neck-column'),
+            robotWelcomeText: document.getElementById('robot-welcome-text'),
+            robotSmilePath: document.getElementById('robot-smile-path'),
             robotPupilLeft: document.getElementById('robot-pupil-left'),
             robotPupilRight: document.getElementById('robot-pupil-right'),
-            orbCyan: document.getElementById('orb-cyan'),
-            orbViolet: document.getElementById('orb-violet'),
-            orbGold: document.getElementById('orb-gold'),
-            grid4dLayer: document.getElementById('grid-4d-layer'),
             tabLoginBtn: document.getElementById('tab-login-btn'),
             tabRegisterBtn: document.getElementById('tab-register-btn'),
             authForm: document.getElementById('auth-form'),
@@ -1044,6 +1155,7 @@
             friendReqBadge: document.getElementById('friend-req-badge'),
             navAnonTab: document.getElementById('nav-anon-tab'),
             anonSearchingDot: document.getElementById('anon-searching-dot'),
+            storiesHorizontalList: document.getElementById('stories-horizontal-list'),
             sidebarChatsMode: document.getElementById('sidebar-chats-mode'),
             sidebarFriendsMode: document.getElementById('sidebar-friends-mode'),
             incomingRequestsCount: document.getElementById('incoming-requests-count'),
@@ -1092,12 +1204,17 @@
             replyPreviewSender: document.getElementById('reply-preview-sender'),
             replyPreviewText: document.getElementById('reply-preview-text'),
             cancelReplyBtn: document.getElementById('cancel-reply-btn'),
+            editPreviewBar: document.getElementById('edit-preview-bar'),
+            editPreviewText: document.getElementById('edit-preview-text'),
+            cancelEditBtn: document.getElementById('cancel-edit-btn'),
             chatInputForm: document.getElementById('chat-input-form'),
             photoFileInput: document.getElementById('photo-file-input'),
+            chatDocFileInput: document.getElementById('chat-doc-file-input'),
+            attachDocBtn: document.getElementById('attach-doc-btn'),
             photoTimerPopover: document.getElementById('photo-timer-popover'),
             timerOptionBtns: document.querySelectorAll('.timer-option-btn'),
             choosePhotoFileBtn: document.getElementById('choose-photo-file-btn'),
-            selectedTimerLabel: document.getElementById('selected-timer-label'),
+            choosePhotoBtnLabel: document.getElementById('choose-photo-btn-label'),
             attachPhotoBtn: document.getElementById('attach-photo-btn'),
             photoTimerBadge: document.getElementById('photo-timer-badge'),
             emojiPickerPopover: document.getElementById('emoji-picker-popover'),
@@ -1111,6 +1228,32 @@
             viewOnceProgressBar: document.getElementById('view-once-progress-bar'),
             viewOnceImg: document.getElementById('view-once-img'),
             closeViewOnceBtn: document.getElementById('close-view-once-btn'),
+            createStoryModal: document.getElementById('create-story-modal'),
+            closeCreateStoryBtn: document.getElementById('close-create-story-btn'),
+            cancelCreateStoryBtn: document.getElementById('cancel-create-story-btn'),
+            storyMediaInput: document.getElementById('story-media-input'),
+            selectStoryMediaBtn: document.getElementById('select-story-media-btn'),
+            storyEmptyPlaceholder: document.getElementById('story-empty-placeholder'),
+            storyPreviewImg: document.getElementById('story-preview-img'),
+            storyPreviewVideo: document.getElementById('story-preview-video'),
+            storyCaptionInput: document.getElementById('story-caption-input'),
+            storyModalError: document.getElementById('story-modal-error'),
+            publishStoryBtn: document.getElementById('publish-story-btn'),
+            viewStoryModal: document.getElementById('view-story-modal'),
+            storyViewProgress: document.getElementById('story-view-progress'),
+            storyViewerAvatar: document.getElementById('story-viewer-avatar'),
+            storyViewerName: document.getElementById('story-viewer-name'),
+            storyViewerTime: document.getElementById('story-viewer-time'),
+            deleteOwnStoryBtn: document.getElementById('delete-own-story-btn'),
+            closeViewStoryBtn: document.getElementById('close-view-story-btn'),
+            storyViewerImg: document.getElementById('story-viewer-img'),
+            storyViewerVideo: document.getElementById('story-viewer-video'),
+            storyViewerCaption: document.getElementById('story-viewer-caption'),
+            deleteSingleMsgModal: document.getElementById('delete-single-msg-modal'),
+            deleteSingleMsgDesc: document.getElementById('delete-single-msg-desc'),
+            btnDelMsgForMe: document.getElementById('btn-del-msg-for-me'),
+            btnDelMsgForAll: document.getElementById('btn-del-msg-for-all'),
+            btnCancelDelSingleMsg: document.getElementById('btn-cancel-del-single-msg'),
             editProfileModal: document.getElementById('edit-profile-modal'),
             closeProfileModalBtn: document.getElementById('close-profile-modal-btn'),
             cancelProfileBtn: document.getElementById('cancel-profile-btn'),
@@ -1119,6 +1262,7 @@
             changeProfilePhotoBtn: document.getElementById('change-profile-photo-btn'),
             removeProfilePhotoBtn: document.getElementById('remove-profile-photo-btn'),
             profileDisplayNameInput: document.getElementById('profile-displayname-input'),
+            profileUsernameInput: document.getElementById('profile-username-input'),
             profileBioInput: document.getElementById('profile-bio-input'),
             profileBioCounter: document.getElementById('profile-bio-counter'),
             profileModalStatus: document.getElementById('profile-modal-status'),
@@ -1165,7 +1309,89 @@
             doneMembersModalBtn: document.getElementById('done-members-modal-btn')
         };
 
-        // --- EFEK 4D INTERAKTIF HALAMAN LOGIN & ROBOT MINI ---
+        // --- PENYIMPANAN STORY LOKAL (INDEXEDDB - TIDAK DISIMPAN KE FIREBASE) ---
+        const STORY_DB_NAME = 'ucup_messenger_local_stories_db';
+        const STORY_STORE_NAME = 'stories';
+        const STORY_TTL_MS = 30 * 60 * 1000; // 30 Menit
+
+        function openLocalStoryDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(STORY_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORY_STORE_NAME)) {
+                        db.createObjectStore(STORY_STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveLocalStory(storyItem) {
+            const db = await openLocalStoryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORY_STORE_NAME, 'readwrite');
+                tx.objectStore(STORY_STORE_NAME).put(storyItem);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function deleteLocalStory(storyId) {
+            const db = await openLocalStoryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORY_STORE_NAME, 'readwrite');
+                tx.objectStore(STORY_STORE_NAME).delete(storyId);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getValidLocalStories() {
+            const db = await openLocalStoryDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORY_STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORY_STORE_NAME);
+                const req = store.getAll();
+                req.onsuccess = () => {
+                    const now = Date.now();
+                    const all = req.result || [];
+                    const valid = [];
+                    all.forEach((s) => {
+                        if (!s.expiresAt || now >= s.expiresAt) {
+                            store.delete(s.id);
+                        } else {
+                            valid.push(s);
+                        }
+                    });
+                    resolve(valid.sort((a, b) => b.createdAt - a.createdAt));
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function loadHiddenMessagesSet() {
+            if (!state.currentUser) return;
+            try {
+                const raw = localStorage.getItem(`ucup_hidden_msgs_${state.currentUser.username}`);
+                state.hiddenMessageIds = new Set(raw ? JSON.parse(raw) : []);
+            } catch (e) {
+                state.hiddenMessageIds = new Set();
+            }
+        }
+
+        function saveHiddenMessagesSet() {
+            if (!state.currentUser) return;
+            try {
+                localStorage.setItem(
+                    `ucup_hidden_msgs_${state.currentUser.username}`,
+                    JSON.stringify(Array.from(state.hiddenMessageIds))
+                );
+            } catch (e) {}
+        }
+
+        // --- ROBOT BERLEHER MENGIKUTI KURSOR + TERSENYUM (TANPA 4D) ---
         function updateRobotTracking(clientX, clientY) {
             if (dom.authView.classList.contains('hidden')) return;
 
@@ -1177,89 +1403,188 @@
                     const dx = clientX - eyeCenterX;
                     const dy = clientY - eyeCenterY;
                     const angle = Math.atan2(dy, dx);
-                    const maxOffset = 3.2;
-                    const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 45);
+                    const maxOffset = 3.4;
+                    const dist = Math.min(maxOffset, Math.hypot(dx, dy) / 40);
                     const px = Math.cos(angle) * dist;
                     const py = Math.sin(angle) * dist;
                     pupil.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
                 });
             }
 
-            if (dom.miniRobotWrap) {
-                const robotRect = dom.miniRobotWrap.getBoundingClientRect();
+            if (dom.robotHeadPivot && dom.robotNeckColumn) {
+                const robotRect = dom.robotHeadPivot.getBoundingClientRect();
                 const rCenterX = robotRect.left + robotRect.width / 2;
                 const rCenterY = robotRect.top + robotRect.height / 2;
-                const nx = Math.max(-1, Math.min(1, (clientX - rCenterX) / 260));
-                const ny = Math.max(-1, Math.min(1, (clientY - rCenterY) / 220));
-                const headTiltY = nx * 16;
-                const headTiltX = -ny * 12;
-                const headShiftX = nx * 7;
-                const headShiftY = ny * 4;
-                dom.miniRobotWrap.style.transform = `translate3d(${headShiftX.toFixed(1)}px, ${headShiftY.toFixed(1)}px, 52px) rotateX(${headTiltX.toFixed(1)}deg) rotateY(${headTiltY.toFixed(1)}deg)`;
+                const nx = Math.max(-1, Math.min(1, (clientX - rCenterX) / 280));
+                const ny = Math.max(-1, Math.min(1, (clientY - rCenterY) / 240));
+
+                // Leher condong sedikit mengikuti arah mouse
+                const neckTilt = nx * 8;
+                const neckShiftX = nx * 3.5;
+                dom.robotNeckColumn.style.transform = `translateX(${neckShiftX.toFixed(1)}px) rotate(${neckTilt.toFixed(1)}deg)`;
+
+                // Kepala berputar dan miring di atas leher
+                const headRotate = nx * 14;
+                const headShiftX = nx * 6;
+                const headShiftY = ny * 3.5;
+                dom.robotHeadPivot.style.transform = `translate(${headShiftX.toFixed(1)}px, ${headShiftY.toFixed(1)}px) rotate(${headRotate.toFixed(1)}deg)`;
+
+                // Senyuman melebar saat kursor mendekati robot
+                if (dom.robotSmilePath) {
+                    const distance = Math.hypot(clientX - rCenterX, clientY - rCenterY);
+                    if (distance < 190) {
+                        dom.robotSmilePath.setAttribute('d', 'M 6 2 Q 18 14 30 2');
+                        dom.robotSmilePath.setAttribute('stroke', '#34d399');
+                    } else {
+                        dom.robotSmilePath.setAttribute('d', 'M 8 3 Q 18 11 28 3');
+                        dom.robotSmilePath.setAttribute('stroke', '#38bdf8');
+                    }
+                }
             }
         }
 
         function resetRobotTracking() {
             if (dom.robotPupilLeft) dom.robotPupilLeft.style.transform = 'translate3d(0, 0, 0)';
             if (dom.robotPupilRight) dom.robotPupilRight.style.transform = 'translate3d(0, 0, 0)';
-            if (dom.miniRobotWrap) dom.miniRobotWrap.style.transform = 'translate3d(0, 0, 48px) rotateX(0deg) rotateY(0deg)';
+            if (dom.robotHeadPivot) dom.robotHeadPivot.style.transform = 'translate(0px, 0px) rotate(0deg)';
+            if (dom.robotNeckColumn) dom.robotNeckColumn.style.transform = 'translateX(0px) rotate(0deg)';
+            if (dom.robotSmilePath) {
+                dom.robotSmilePath.setAttribute('d', 'M 8 3 Q 18 11 28 3');
+                dom.robotSmilePath.setAttribute('stroke', '#38bdf8');
+            }
         }
 
-        function setup4dLoginEffect() {
+        function setupRobotPointerTracking() {
             const stage = dom.authView;
-            const wrapper = dom.login4dCardWrapper;
-            const glare = dom.card4dGlare;
-            if (!stage || !wrapper) return;
+            if (!stage) return;
 
-            const update4dPointer = (clientX, clientY) => {
-                if (dom.authView.classList.contains('hidden')) return;
-                const rect = stage.getBoundingClientRect();
-                const normX = ((clientX - rect.left) / rect.width) * 2 - 1;
-                const normY = ((clientY - rect.top) / rect.height) * 2 - 1;
-
-                const rotateY = normX * 9;
-                const rotateX = -normY * 8;
-                const translateZ = 18;
-
-                wrapper.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(${translateZ}px)`;
-
-                if (glare) {
-                    const cardRect = wrapper.getBoundingClientRect();
-                    const gx = ((clientX - cardRect.left) / cardRect.width) * 100;
-                    const gy = ((clientY - cardRect.top) / cardRect.height) * 100;
-                    glare.style.setProperty('--glare-x', `${gx.toFixed(1)}%`);
-                    glare.style.setProperty('--glare-y', `${gy.toFixed(1)}%`);
-                }
-
-                if (dom.orbCyan) {
-                    dom.orbCyan.style.transform = `translate3d(${(-normX * 26).toFixed(1)}px, ${(-normY * 22).toFixed(1)}px, 20px)`;
-                }
-                if (dom.orbViolet) {
-                    dom.orbViolet.style.transform = `translate3d(${(normX * 28).toFixed(1)}px, ${(normY * 24).toFixed(1)}px, 30px)`;
-                }
-                if (dom.orbGold) {
-                    dom.orbGold.style.transform = `translate3d(${(normX * 16).toFixed(1)}px, ${(-normY * 18).toFixed(1)}px, 15px)`;
-                }
-
-                updateRobotTracking(clientX, clientY);
-            };
-
-            const reset4dPointer = () => {
-                wrapper.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
-                if (dom.orbCyan) dom.orbCyan.style.transform = '';
-                if (dom.orbViolet) dom.orbViolet.style.transform = '';
-                if (dom.orbGold) dom.orbGold.style.transform = '';
-                resetRobotTracking();
-            };
-
-            stage.addEventListener('mousemove', (e) => update4dPointer(e.clientX, e.clientY));
+            stage.addEventListener('mousemove', (e) => updateRobotTracking(e.clientX, e.clientY));
             stage.addEventListener('touchmove', (e) => {
                 if (e.touches && e.touches[0]) {
-                    update4dPointer(e.touches[0].clientX, e.touches[0].clientY);
+                    updateRobotTracking(e.touches[0].clientX, e.touches[0].clientY);
                 }
             }, { passive: true });
-            stage.addEventListener('mouseleave', reset4dPointer);
-            stage.addEventListener('touchend', reset4dPointer);
+            stage.addEventListener('mouseleave', resetRobotTracking);
+            stage.addEventListener('touchend', resetRobotTracking);
+        }
+
+        // --- JAM ANALOG & DIGITAL REAL-TIME ---
+        function drawAnalogClock(canvas, now) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const size = canvas.width;
+            const radius = size / 2;
+            const isDark = dom.html.classList.contains('dark');
+
+            ctx.clearRect(0, 0, size, size);
+            ctx.save();
+            ctx.translate(radius, radius);
+
+            // Lingkaran luar & dial
+            const r = radius - 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.9)' : 'rgba(255, 255, 255, 0.95)';
+            ctx.fill();
+            ctx.lineWidth = size > 60 ? 2.5 : 1.8;
+            ctx.strokeStyle = isDark ? 'rgba(129, 140, 248, 0.55)' : 'rgba(79, 70, 229, 0.45)';
+            ctx.stroke();
+
+            // Penanda 12 jam
+            for (let i = 0; i < 12; i++) {
+                const ang = (i * Math.PI) / 6;
+                ctx.save();
+                ctx.rotate(ang);
+                ctx.beginPath();
+                const isMajor = i % 3 === 0;
+                ctx.moveTo(0, -r + 2);
+                ctx.lineTo(0, -r + (isMajor ? (size > 60 ? 8 : 4.5) : (size > 60 ? 5 : 3)));
+                ctx.strokeStyle = isMajor ? '#6366f1' : (isDark ? 'rgba(148, 163, 184, 0.5)' : 'rgba(100, 116, 139, 0.5)');
+                ctx.lineWidth = isMajor ? (size > 60 ? 2 : 1.3) : 1;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            const sec = now.getSeconds();
+            const min = now.getMinutes();
+            const hr = now.getHours() % 12;
+
+            // Jarum Jam
+            const hourAngle = ((hr + min / 60) * Math.PI) / 6;
+            ctx.save();
+            ctx.rotate(hourAngle);
+            ctx.beginPath();
+            ctx.moveTo(0, 3);
+            ctx.lineTo(0, -r * 0.52);
+            ctx.strokeStyle = isDark ? '#f8fafc' : '#0f172a';
+            ctx.lineWidth = size > 60 ? 3 : 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+
+            // Jarum Menit
+            const minuteAngle = ((min + sec / 60) * Math.PI) / 30;
+            ctx.save();
+            ctx.rotate(minuteAngle);
+            ctx.beginPath();
+            ctx.moveTo(0, 4);
+            ctx.lineTo(0, -r * 0.75);
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = size > 60 ? 2.2 : 1.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+
+            // Jarum Detik
+            const secondAngle = (sec * Math.PI) / 30;
+            ctx.save();
+            ctx.rotate(secondAngle);
+            ctx.beginPath();
+            ctx.moveTo(0, 5);
+            ctx.lineTo(0, -r * 0.84);
+            ctx.strokeStyle = '#ec4899';
+            ctx.lineWidth = size > 60 ? 1.4 : 1;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+
+            // Titik poros tengah
+            ctx.beginPath();
+            ctx.arc(0, 0, size > 60 ? 3 : 2, 0, Math.PI * 2);
+            ctx.fillStyle = '#ec4899';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function updateAllClocks() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const timeStr = `${hh}:${mm}:${ss}`;
+
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const dateStr = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+            if (dom.loginDigitalTime) dom.loginDigitalTime.textContent = timeStr;
+            if (dom.loginDigitalDate) dom.loginDigitalDate.textContent = dateStr;
+            if (dom.sidebarDigitalTime) dom.sidebarDigitalTime.textContent = timeStr;
+            if (dom.sidebarDigitalDate) dom.sidebarDigitalDate.textContent = dateStr;
+            if (dom.homeDigitalTime) dom.homeDigitalTime.textContent = timeStr;
+            if (dom.homeDigitalDate) dom.homeDigitalDate.textContent = dateStr;
+
+            drawAnalogClock(dom.loginAnalogClock, now);
+            drawAnalogClock(dom.sidebarAnalogClock, now);
+            drawAnalogClock(dom.homeAnalogClock, now);
+        }
+
+        function startClocks() {
+            updateAllClocks();
+            setInterval(updateAllClocks, 1000);
         }
 
         // --- HASH PASSWORD SEDERHANA (SHA-256) ---
@@ -1415,9 +1740,15 @@
 
         // --- INISIALISASI & CEK SESI LOGIN ---
         function init() {
-            setup4dLoginEffect();
+            setupRobotPointerTracking();
+            startClocks();
             setupEmojiPicker();
             setupEventListeners();
+            setInterval(() => {
+                if (state.currentUser) {
+                    renderStoriesStrip();
+                }
+            }, 15000);
 
             onValue(ref(rtdb, '.info/connected'), (snap) => {
                 const connected = snap.val() === true;
@@ -1453,11 +1784,13 @@
                 dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
                 dom.registerNameGroup.classList.add('hidden');
                 dom.authSubmitBtn.textContent = 'Masuk ke Akun';
+                if (dom.robotWelcomeText) dom.robotWelcomeText.textContent = 'Halo! Selamat datang di Ucup Messenger 👋';
             } else {
                 dom.tabRegisterBtn.className = 'py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all';
                 dom.tabLoginBtn.className = 'py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
                 dom.registerNameGroup.classList.remove('hidden');
                 dom.authSubmitBtn.textContent = 'Daftar & Masuk';
+                if (dom.robotWelcomeText) dom.robotWelcomeText.textContent = 'Yuk buat akun barumu sekarang! ✨';
             }
         }
 
@@ -1482,53 +1815,49 @@
             dom.authSubmitBtn.textContent = 'Memproses...';
 
             try {
+                const passwordHash = await hashPassword(password);
                 const userRef = ref(rtdb, `tg_app/users/${username}`);
                 const snap = await get(userRef);
-                const passHash = await hashPassword(password);
 
                 if (state.authMode === 'register') {
                     if (snap.exists()) {
-                        showAuthError(`Username @${username} sudah digunakan. Silakan pilih username lain.`);
+                        showAuthError(`Username @${username} sudah digunakan. Silakan pilih yang lain.`);
                         return;
                     }
                     const displayName = displayNameInput || username;
                     const newUser = {
                         username,
                         displayName,
+                        passwordHash,
                         bio: '',
                         photoUrl: '',
                         photoPrivacy: 'friends',
-                        passwordHash: passHash,
                         online: true,
                         createdAt: Date.now()
                     };
                     await set(userRef, newUser);
-                    const sessionPayload = { username, displayName, bio: '', photoUrl: '', photoPrivacy: 'friends' };
-                    sessionStorage.setItem('tg_logged_in_user', JSON.stringify(sessionPayload));
-                    enterMessengerWorkspace(sessionPayload);
+                    enterMessengerWorkspace(newUser);
                 } else {
                     if (!snap.exists()) {
-                        showAuthError(`Akun @${username} tidak ditemukan. Silakan daftar baru terlebih dahulu.`);
+                        showAuthError(`Akun @${username} tidak ditemukan. Silakan daftar baru.`);
                         return;
                     }
                     const userData = snap.val();
-                    if (userData.passwordHash !== passHash) {
+                    if (userData.passwordHash !== passwordHash) {
                         showAuthError('Password salah. Silakan periksa kembali.');
                         return;
                     }
-                    const sessionPayload = {
-                        username: userData.username,
-                        displayName: userData.displayName || userData.username,
+                    enterMessengerWorkspace({
+                        username,
+                        displayName: userData.displayName || username,
                         bio: userData.bio || '',
                         photoUrl: userData.photoUrl || '',
                         photoPrivacy: 'friends'
-                    };
-                    sessionStorage.setItem('tg_logged_in_user', JSON.stringify(sessionPayload));
-                    enterMessengerWorkspace(sessionPayload);
+                    });
                 }
             } catch (err) {
                 console.error('Auth error:', err);
-                showAuthError('Gagal terhubung ke Firebase Realtime Database. Pastikan Rules mengizinkan baca/tulis.');
+                showAuthError('Gagal terhubung ke server. Coba lagi.');
             } finally {
                 dom.authSubmitBtn.disabled = false;
                 dom.authSubmitBtn.textContent = state.authMode === 'login' ? 'Masuk ke Akun' : 'Daftar & Masuk';
@@ -1541,44 +1870,274 @@
         }
 
         function setOnlinePresence(username) {
+            if (!username) return;
             const onlineRef = ref(rtdb, `tg_app/users/${username}/online`);
-            const lastSeenRef = ref(rtdb, `tg_app/users/${username}/lastSeen`);
             onDisconnect(onlineRef).set(false).catch(() => {});
-            onDisconnect(lastSeenRef).set(serverTimestamp()).catch(() => {});
             set(onlineRef, true).catch(() => {});
         }
 
-        // --- MASUK KE WORKSPACE UTAMA ---
         function renderMySidebarProfile() {
             const u = state.currentUser;
             if (!u) return;
-            dom.myAvatarBadge.innerHTML = renderAvatarContent(u.photoUrl, u.displayName);
-            dom.myDisplayName.textContent = u.displayName;
-            dom.myBioPreview.textContent = u.bio ? u.bio : `@${u.username}`;
+            dom.myDisplayName.textContent = u.displayName || u.username;
+            dom.myBioPreview.textContent = u.bio && u.bio.trim() ? u.bio : `@${u.username}`;
+            dom.myAvatarBadge.innerHTML = renderAvatarContent(u.photoUrl, u.displayName || u.username);
         }
 
-        function enterMessengerWorkspace(userSession) {
-            state.currentUser = userSession;
-            initialMessagesSnapshotDone = false;
-            initialUserChatsSnapshotDone = false;
-            lastNotifiedChatTime.clear();
+        function enterMessengerWorkspace(userObj) {
+            state.currentUser = {
+                username: userObj.username,
+                displayName: userObj.displayName || userObj.username,
+                bio: userObj.bio || '',
+                photoUrl: userObj.photoUrl || '',
+                photoPrivacy: 'friends'
+            };
+            sessionStorage.setItem('tg_logged_in_user', JSON.stringify(state.currentUser));
+            loadHiddenMessagesSet();
+
+            renderMySidebarProfile();
+            renderStoriesStrip();
 
             dom.authView.classList.add('hidden');
             dom.messengerView.classList.remove('hidden');
 
-            renderMySidebarProfile();
             requestNotificationPermission();
-
-            setOnlinePresence(userSession.username);
+            setOnlinePresence(state.currentUser.username);
             subscribeGlobalUsersAndHistory();
         }
 
-        // --- MODAL EDIT PROFIL & BIODATA ---
+        // --- FITUR STATUS / STORY (LOKAL TANPA FIREBASE, VIDEO MAKS 5 DETIK, HAPUS 30 MENIT) ---
+        async function renderStoriesStrip() {
+            if (!state.currentUser || !dom.storiesHorizontalList) return;
+            const me = state.currentUser;
+            const allStories = await getValidLocalStories();
+
+            // Hanya tampilkan story milik sendiri atau user yang SUDAH BERTEMAN
+            const visibleStories = allStories.filter(
+                (s) => s.authorUsername === me.username || Boolean(state.friendsMap[s.authorUsername])
+            );
+
+            dom.storiesHorizontalList.innerHTML = '';
+
+            // Tombol Buat Story Baru
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'flex flex-col items-center gap-1 shrink-0 group';
+            addBtn.innerHTML = `
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-800 to-teal-600 p-0.5 relative shadow-sm">
+                    <div class="w-full h-full rounded-full bg-slate-100 dark:bg-tg-darkBg flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-lg group-hover:scale-105 transition-transform">
+                        +
+                    </div>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-300 max-w-[56px] truncate">Buat Story</span>
+            `;
+            addBtn.addEventListener('click', openCreateStoryModal);
+            dom.storiesHorizontalList.appendChild(addBtn);
+
+            visibleStories.forEach((story) => {
+                const isMine = story.authorUsername === me.username;
+                const userInfo = isMine
+                    ? me
+                    : (state.allUsersMap[story.authorUsername] || {
+                        username: story.authorUsername,
+                        displayName: story.authorName || story.authorUsername
+                    });
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'flex flex-col items-center gap-1 shrink-0 group';
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-500 via-teal-400 to-lime-400 p-[2px] shadow-sm">
+                        <div class="w-full h-full rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center overflow-hidden">
+                            ${isMine ? renderAvatarContent(me.photoUrl, me.displayName) : renderUserAvatarWithPrivacy(userInfo, userInfo.displayName)}
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-medium text-slate-700 dark:text-slate-300 max-w-[56px] truncate">${isMine ? 'Story Saya' : escapeHTML(userInfo.displayName || story.authorUsername)}</span>
+                `;
+                btn.addEventListener('click', () => openViewStoryModal(story));
+                dom.storiesHorizontalList.appendChild(btn);
+            });
+        }
+
+        function openCreateStoryModal() {
+            state.draftStoryMedia = null;
+            dom.storyMediaInput.value = '';
+            dom.storyCaptionInput.value = '';
+            dom.storyModalError.classList.add('hidden');
+            dom.storyEmptyPlaceholder.classList.remove('hidden');
+            dom.storyPreviewImg.classList.add('hidden');
+            dom.storyPreviewVideo.classList.add('hidden');
+            dom.storyPreviewVideo.src = '';
+            dom.createStoryModal.classList.remove('hidden');
+        }
+
+        function handleStoryFileSelection(file) {
+            if (!file) return;
+            dom.storyModalError.classList.add('hidden');
+
+            const isVideo = file.type.startsWith('video/');
+            const isImage = file.type.startsWith('image/');
+
+            if (!isVideo && !isImage) {
+                dom.storyModalError.textContent = 'Format tidak didukung. Pilih file foto atau video.';
+                dom.storyModalError.classList.remove('hidden');
+                return;
+            }
+
+            if (isVideo) {
+                const tempUrl = URL.createObjectURL(file);
+                const probeVideo = document.createElement('video');
+                probeVideo.preload = 'metadata';
+                probeVideo.onloadedmetadata = () => {
+                    URL.revokeObjectURL(tempUrl);
+                    if (probeVideo.duration > 5.3) {
+                        dom.storyModalError.textContent = `Durasi video ${probeVideo.duration.toFixed(1)} detik. Maksimal video story adalah 5 detik!`;
+                        dom.storyModalError.classList.remove('hidden');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        state.draftStoryMedia = {
+                            mediaType: 'video',
+                            dataUrl: ev.target.result
+                        };
+                        dom.storyEmptyPlaceholder.classList.add('hidden');
+                        dom.storyPreviewImg.classList.add('hidden');
+                        dom.storyPreviewVideo.src = ev.target.result;
+                        dom.storyPreviewVideo.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                };
+                probeVideo.onerror = () => {
+                    URL.revokeObjectURL(tempUrl);
+                    dom.storyModalError.textContent = 'Gagal membaca file video.';
+                    dom.storyModalError.classList.remove('hidden');
+                };
+                probeVideo.src = tempUrl;
+            } else {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.draftStoryMedia = {
+                        mediaType: 'image',
+                        dataUrl: ev.target.result
+                    };
+                    dom.storyEmptyPlaceholder.classList.add('hidden');
+                    dom.storyPreviewVideo.classList.add('hidden');
+                    dom.storyPreviewImg.src = ev.target.result;
+                    dom.storyPreviewImg.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function publishLocalStory() {
+            if (!state.currentUser) return;
+            if (!state.draftStoryMedia) {
+                dom.storyModalError.textContent = 'Pilih foto atau video (maks. 5 detik) terlebih dahulu.';
+                dom.storyModalError.classList.remove('hidden');
+                return;
+            }
+
+            const now = Date.now();
+            const storyObj = {
+                id: `story_${now}_${Math.random().toString(36).substring(2, 7)}`,
+                authorUsername: state.currentUser.username,
+                authorName: state.currentUser.displayName,
+                mediaType: state.draftStoryMedia.mediaType,
+                dataUrl: state.draftStoryMedia.dataUrl,
+                caption: dom.storyCaptionInput.value.trim(),
+                createdAt: now,
+                expiresAt: now + STORY_TTL_MS
+            };
+
+            try {
+                await saveLocalStory(storyObj);
+                dom.createStoryModal.classList.add('hidden');
+                dom.storyPreviewVideo.pause();
+                await renderStoriesStrip();
+            } catch (err) {
+                console.error('Gagal menyimpan story lokal:', err);
+                dom.storyModalError.textContent = 'Gagal menyimpan story di penyimpanan lokal browser.';
+                dom.storyModalError.classList.remove('hidden');
+            }
+        }
+
+        function openViewStoryModal(story) {
+            if (!story || Date.now() >= story.expiresAt) {
+                renderStoriesStrip();
+                return;
+            }
+            const me = state.currentUser;
+            const isMine = story.authorUsername === me.username;
+            if (!isMine && !state.friendsMap[story.authorUsername]) {
+                return;
+            }
+
+            clearInterval(state.storyViewTimer);
+            state.activeViewingStoryId = story.id;
+
+            const userInfo = isMine
+                ? me
+                : (state.allUsersMap[story.authorUsername] || { username: story.authorUsername, displayName: story.authorName });
+
+            const remainingMins = Math.max(1, Math.ceil((story.expiresAt - Date.now()) / 60000));
+            dom.storyViewerAvatar.innerHTML = isMine
+                ? renderAvatarContent(me.photoUrl, me.displayName)
+                : renderUserAvatarWithPrivacy(userInfo, userInfo.displayName);
+            dom.storyViewerName.textContent = isMine ? 'Story Saya' : (userInfo.displayName || story.authorUsername);
+            dom.storyViewerTime.textContent = `Otomatis terhapus dalam ${remainingMins} menit`;
+            dom.deleteOwnStoryBtn.classList.toggle('hidden', !isMine);
+
+            if (story.caption) {
+                dom.storyViewerCaption.textContent = story.caption;
+                dom.storyViewerCaption.classList.remove('hidden');
+            } else {
+                dom.storyViewerCaption.classList.add('hidden');
+            }
+
+            dom.storyViewProgress.style.width = '0%';
+            dom.viewStoryModal.classList.remove('hidden');
+
+            if (story.mediaType === 'video') {
+                dom.storyViewerImg.classList.add('hidden');
+                dom.storyViewerVideo.src = story.dataUrl;
+                dom.storyViewerVideo.classList.remove('hidden');
+                dom.storyViewerVideo.play().catch(() => {});
+            } else {
+                dom.storyViewerVideo.classList.add('hidden');
+                dom.storyViewerVideo.pause();
+                dom.storyViewerImg.src = story.dataUrl;
+                dom.storyViewerImg.classList.remove('hidden');
+            }
+
+            const durationMs = 5000;
+            const start = Date.now();
+            state.storyViewTimer = setInterval(() => {
+                const pct = Math.min(100, ((Date.now() - start) / durationMs) * 100);
+                dom.storyViewProgress.style.width = `${pct}%`;
+                if (pct >= 100) {
+                    closeViewStoryModal();
+                }
+            }, 60);
+        }
+
+        function closeViewStoryModal() {
+            clearInterval(state.storyViewTimer);
+            state.storyViewTimer = null;
+            state.activeViewingStoryId = null;
+            dom.storyViewerVideo.pause();
+            dom.storyViewerVideo.src = '';
+            dom.storyViewerImg.src = '';
+            dom.viewStoryModal.classList.add('hidden');
+        }
+
+        // --- MODAL EDIT PROFIL, NAMA & USERNAME ---
         function openEditProfileModal() {
             const u = state.currentUser;
             if (!u) return;
             state.draftProfilePhoto = u.photoUrl || '';
             dom.profileDisplayNameInput.value = u.displayName || u.username;
+            dom.profileUsernameInput.value = u.username || '';
             dom.profileBioInput.value = u.bio || '';
             dom.profileBioCounter.textContent = `${dom.profileBioInput.value.length}/120`;
             dom.profileModalStatus.classList.add('hidden');
@@ -1599,23 +2158,117 @@
         async function saveProfileChanges() {
             const u = state.currentUser;
             if (!u) return;
-            const newDisplayName = dom.profileDisplayNameInput.value.trim() || u.username;
+            const oldUsername = u.username;
+            const newUsername = sanitizeUsername(dom.profileUsernameInput.value);
+            const newDisplayName = dom.profileDisplayNameInput.value.trim() || newUsername;
             const newBio = dom.profileBioInput.value.trim();
             const newPhotoUrl = state.draftProfilePhoto || '';
+
+            if (newUsername.length < 3) {
+                dom.profileModalStatus.textContent = 'Username minimal 3 karakter (huruf, angka, atau garis bawah).';
+                dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-red-500';
+                dom.profileModalStatus.classList.remove('hidden');
+                return;
+            }
 
             dom.saveProfileBtn.disabled = true;
             dom.saveProfileBtn.textContent = 'Menyimpan...';
 
             try {
-                await update(ref(rtdb, `tg_app/users/${u.username}`), {
-                    displayName: newDisplayName,
-                    bio: newBio,
-                    photoUrl: newPhotoUrl,
-                    photoPrivacy: 'friends'
-                });
+                if (newUsername === oldUsername) {
+                    await update(ref(rtdb, `tg_app/users/${oldUsername}`), {
+                        displayName: newDisplayName,
+                        bio: newBio,
+                        photoUrl: newPhotoUrl,
+                        photoPrivacy: 'friends'
+                    });
+                } else {
+                    const targetUserRef = ref(rtdb, `tg_app/users/${newUsername}`);
+                    const targetSnap = await get(targetUserRef);
+                    if (targetSnap.exists()) {
+                        dom.profileModalStatus.textContent = `Username @${newUsername} sudah dipakai pengguna lain.`;
+                        dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-red-500';
+                        dom.profileModalStatus.classList.remove('hidden');
+                        return;
+                    }
+
+                    const oldUserSnap = await get(ref(rtdb, `tg_app/users/${oldUsername}`));
+                    const oldUserData = oldUserSnap.exists() ? oldUserSnap.val() : {};
+
+                    const updates = {};
+                    updates[`tg_app/users/${newUsername}`] = {
+                        ...oldUserData,
+                        username: newUsername,
+                        displayName: newDisplayName,
+                        bio: newBio,
+                        photoUrl: newPhotoUrl,
+                        photoPrivacy: 'friends',
+                        online: true
+                    };
+                    updates[`tg_app/users/${oldUsername}`] = null;
+
+                    // Migrasi daftar teman
+                    const friendsSnap = await get(ref(rtdb, `tg_app/friends/${oldUsername}`));
+                    if (friendsSnap.exists()) {
+                        const friendsObj = friendsSnap.val();
+                        updates[`tg_app/friends/${newUsername}`] = friendsObj;
+                        updates[`tg_app/friends/${oldUsername}`] = null;
+                        Object.keys(friendsObj).forEach((fUname) => {
+                            updates[`tg_app/friends/${fUname}/${newUsername}`] = true;
+                            updates[`tg_app/friends/${fUname}/${oldUsername}`] = null;
+                        });
+                    }
+
+                    // Migrasi permintaan pertemanan masuk & keluar
+                    const inReqSnap = await get(ref(rtdb, `tg_app/friend_requests/${oldUsername}`));
+                    if (inReqSnap.exists()) {
+                        updates[`tg_app/friend_requests/${newUsername}`] = inReqSnap.val();
+                        updates[`tg_app/friend_requests/${oldUsername}`] = null;
+                    }
+                    const outReqSnap = await get(ref(rtdb, `tg_app/outgoing_requests/${oldUsername}`));
+                    if (outReqSnap.exists()) {
+                        const outObj = outReqSnap.val();
+                        updates[`tg_app/outgoing_requests/${newUsername}`] = outObj;
+                        updates[`tg_app/outgoing_requests/${oldUsername}`] = null;
+                        Object.keys(outObj).forEach((targetUname) => {
+                            updates[`tg_app/friend_requests/${targetUname}/${newUsername}`] = {
+                                from: newUsername,
+                                displayName: newDisplayName,
+                                sentAt: Date.now()
+                            };
+                            updates[`tg_app/friend_requests/${targetUname}/${oldUsername}`] = null;
+                        });
+                    }
+
+                    // Migrasi riwayat obrolan & keanggotaan grup
+                    const userChatsSnap = await get(ref(rtdb, `tg_app/user_chats/${oldUsername}`));
+                    if (userChatsSnap.exists()) {
+                        const chatsObj = userChatsSnap.val();
+                        updates[`tg_app/user_chats/${newUsername}`] = chatsObj;
+                        updates[`tg_app/user_chats/${oldUsername}`] = null;
+
+                        Object.entries(chatsObj).forEach(([cId, cItem]) => {
+                            updates[`tg_app/chats/${cId}/members/${newUsername}`] = true;
+                            updates[`tg_app/chats/${cId}/members/${oldUsername}`] = null;
+                            if (cItem && cItem.type === 'private' && cItem.peerUsername) {
+                                updates[`tg_app/user_chats/${cItem.peerUsername}/${cId}/peerUsername`] = newUsername;
+                                updates[`tg_app/user_chats/${cItem.peerUsername}/${cId}/title`] = newDisplayName;
+                            }
+                        });
+                    }
+
+                    await update(ref(rtdb), updates);
+
+                    // Ulangi listener global dengan username baru
+                    state.globalUnsubscribers.forEach((unsub) => {
+                        try { unsub(); } catch (e) {}
+                    });
+                    state.globalUnsubscribers = [];
+                }
 
                 state.currentUser = {
                     ...u,
+                    username: newUsername,
                     displayName: newDisplayName,
                     bio: newBio,
                     photoUrl: newPhotoUrl,
@@ -1623,6 +2276,12 @@
                 };
                 sessionStorage.setItem('tg_logged_in_user', JSON.stringify(state.currentUser));
                 renderMySidebarProfile();
+
+                if (newUsername !== oldUsername) {
+                    setOnlinePresence(newUsername);
+                    subscribeGlobalUsersAndHistory();
+                }
+
                 dom.editProfileModal.classList.add('hidden');
             } catch (err) {
                 console.error('Gagal menyimpan profil:', err);
@@ -1875,6 +2534,7 @@
             const refreshAllPrivacyViews = () => {
                 renderChatHistoryList();
                 renderFriendsSidebar();
+                renderStoriesStrip();
                 if (dom.usernameSearchInput.value.trim()) {
                     handleUsernameSearch();
                 }
@@ -1992,6 +2652,7 @@
         function handleUsernameSearch() {
             const rawQuery = dom.usernameSearchInput.value.trim();
             const query = sanitizeUsername(rawQuery);
+            const lowerRaw = rawQuery.replace(/^@+/, '').toLowerCase();
 
             if (!rawQuery) {
                 dom.clearSearchBtn.classList.add('hidden');
@@ -2005,19 +2666,29 @@
             dom.searchResultsSection.classList.remove('hidden');
 
             const myUsername = state.currentUser.username;
-            const matches = Object.values(state.allUsersMap).filter((u) => {
-                if (!u || !u.username || u.username === myUsername) return false;
-                return (
-                    u.username.includes(query) ||
-                    (u.displayName && u.displayName.toLowerCase().includes(rawQuery.toLowerCase()))
-                );
+            const allOtherUsers = Object.entries(state.allUsersMap || {})
+                .map(([key, val]) => ({
+                    ...(val || {}),
+                    username: (val && val.username) ? val.username : key
+                }))
+                .filter((u) => u && u.username && u.username !== myUsername);
+
+            const matches = allOtherUsers.filter((u) => {
+                if (!query && !lowerRaw) return true;
+                const matchUname = query ? u.username.toLowerCase().includes(query) : false;
+                const matchName = lowerRaw && u.displayName ? u.displayName.toLowerCase().includes(lowerRaw) : false;
+                return matchUname || matchName;
             });
 
             dom.searchResultsList.innerHTML = '';
             if (matches.length === 0) {
+                const emptyHint = allOtherUsers.length === 0
+                    ? `Belum ada pengguna lain yang terdaftar di database. Coba daftarkan akun kedua di tab Incognito terlebih dahulu.`
+                    : `Tidak ada pengguna ditemukan dengan username "<strong>${escapeHTML(rawQuery)}</strong>" (total ${allOtherUsers.length} pengguna lain terdaftar).`;
+
                 dom.searchResultsList.innerHTML = `
-                    <div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400">
-                        Tidak ada pengguna ditemukan dengan username "<strong>${escapeHTML(rawQuery)}</strong>"
+                    <div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        ${emptyHint}
                     </div>
                 `;
                 return;
@@ -2555,6 +3226,7 @@
         async function openChatRoom(chatMeta) {
             cleanupActiveRoomListeners();
             clearReplyState();
+            clearEditState();
             dom.deleteChatConfirmBanner.classList.add('hidden');
 
             initialMessagesSnapshotDone = false;
@@ -2742,8 +3414,42 @@
                     .map(([id, data]) => ({ id, ...data }))
                     .sort((a, b) => (a.clientTime || 0) - (b.clientTime || 0));
 
+                const activeIdsSet = new Set(entries.map((m) => m.id));
+                Array.from(state.renderedMessageIds).forEach((renderedId) => {
+                    if (!activeIdsSet.has(renderedId)) {
+                        const removedEl = document.getElementById(`msg-wrapper-${renderedId}`);
+                        if (removedEl) removedEl.remove();
+                        state.renderedMessageIds.delete(renderedId);
+                    }
+                });
+
+                const now = Date.now();
                 entries.forEach((msg) => {
+                    if (state.hiddenMessageIds.has(msg.id)) {
+                        const hiddenEl = document.getElementById(`msg-wrapper-${msg.id}`);
+                        if (hiddenEl) hiddenEl.remove();
+                        return;
+                    }
+
                     const isMine = msg.senderUsername === myUsername;
+
+                    // Cek otomatis hapus foto 1 hari (24 jam) yang sudah kedaluwarsa
+                    if (msg.type === 'daily_photo' && msg.expiresAt && now >= msg.expiresAt) {
+                        remove(ref(rtdb, `tg_app/messages/${chatId}/${msg.id}`)).catch(() => {});
+                        const expiredEl = document.getElementById(`msg-wrapper-${msg.id}`);
+                        if (expiredEl) expiredEl.remove();
+                        state.renderedMessageIds.delete(msg.id);
+                        return;
+                    }
+
+                    // Cek otomatis hapus file 1 jam (60 menit) yang sudah kedaluwarsa
+                    if (msg.type === 'timed_file' && msg.expiresAt && now >= msg.expiresAt) {
+                        remove(ref(rtdb, `tg_app/messages/${chatId}/${msg.id}`)).catch(() => {});
+                        const expiredEl = document.getElementById(`msg-wrapper-${msg.id}`);
+                        if (expiredEl) expiredEl.remove();
+                        state.renderedMessageIds.delete(msg.id);
+                        return;
+                    }
 
                     if (state.renderedMessageIds.has(msg.id)) {
                         if (isMine && msg.read) {
@@ -2751,6 +3457,16 @@
                             if (checkEl && checkEl.dataset.read !== 'true') {
                                 checkEl.dataset.read = 'true';
                                 checkEl.className = 'inline-flex items-center ml-1 text-emerald-400 dark:text-sky-300';
+                            }
+                        }
+                        if (msg.type === 'text') {
+                            const textEl = document.getElementById(`msg-text-${msg.id}`);
+                            if (textEl && textEl.textContent !== msg.text) {
+                                textEl.textContent = msg.text;
+                            }
+                            const editedTagEl = document.getElementById(`msg-edited-${msg.id}`);
+                            if (editedTagEl) {
+                                editedTagEl.classList.toggle('hidden', !msg.edited);
                             }
                         }
                         if (msg.type === 'view_once_photo' && msg.opened) {
@@ -2782,6 +3498,10 @@
                                 const previewBody =
                                     msg.type === 'view_once_photo'
                                         ? `Mengirim foto timer (${msg.timerSeconds || 2}d)`
+                                        : msg.type === 'daily_photo'
+                                        ? 'Mengirim foto (hapus otomatis 1 hari)'
+                                        : msg.type === 'timed_file'
+                                        ? `Mengirim file: ${msg.fileName || 'Berkas'}`
                                         : (msg.text || 'Pesan baru');
 
                                 const senderProfile = msg.senderUsername ? state.allUsersMap[msg.senderUsername] : null;
@@ -3099,28 +3819,49 @@
                     });
                 }
 
-                cleanupActiveRoomListeners();
-                state.activeChatId = null;
-                state.activeChatMeta = null;
-                state.activeGroupData = null;
                 dom.groupMembersModal.classList.add('hidden');
-                dom.activeRoomContainer.classList.add('hidden');
-                dom.activeRoomContainer.classList.remove('flex');
-                dom.emptyChatPlaceholder.classList.remove('hidden');
-                dom.sidebarPanel.classList.remove('hidden');
-                renderChatHistoryList();
+                if (state.activeChatId === groupId) {
+                    cleanupActiveRoomListeners();
+                    state.activeChatId = null;
+                    state.activeChatMeta = null;
+                    dom.activeRoomContainer.classList.add('hidden');
+                    dom.activeRoomContainer.classList.remove('flex');
+                    dom.emptyChatPlaceholder.classList.remove('hidden');
+                    dom.sidebarPanel.classList.remove('hidden');
+                }
             } catch (err) {
                 console.error('Gagal menghapus/keluar grup:', err);
             }
         }
 
-        // --- KIRIM PESAN ---
+        // --- KIRIM & EDIT PESAN ---
         async function sendTextMessage(text) {
             const trimmed = text.trim();
             if (!trimmed || !state.activeChatId || !state.currentUser) return;
 
             const chatId = state.activeChatId;
             const me = state.currentUser;
+
+            // Mode Edit Pesan
+            if (state.editingMessage) {
+                const targetMsgId = state.editingMessage.id;
+                dom.messageInput.value = '';
+                clearEditState();
+                sendTypingState(false);
+
+                try {
+                    await update(ref(rtdb, `tg_app/messages/${chatId}/${targetMsgId}`), {
+                        text: trimmed,
+                        edited: true,
+                        editedAt: Date.now()
+                    });
+                    await syncChatHistoryForParticipants(chatId, `(diedit) ${trimmed}`, Date.now());
+                } catch (err) {
+                    console.error('Gagal mengedit pesan:', err);
+                }
+                return;
+            }
+
             const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
 
             dom.messageInput.value = '';
@@ -3142,63 +3883,134 @@
             await syncChatHistoryForParticipants(chatId, trimmed, now);
         }
 
-        async function syncChatHistoryForParticipants(chatId, previewText, timestamp) {
-            const me = state.currentUser;
+        async function syncChatHistoryForParticipants(chatId, lastMessageText, timestamp) {
             const meta = state.activeChatMeta;
-            if (!meta || meta.type === 'anonymous') return;
+            const me = state.currentUser;
+            if (!meta || !me || meta.type === 'anonymous') return;
 
-            const chatSnap = await get(ref(rtdb, `tg_app/chats/${chatId}`));
-            const members = chatSnap.exists() ? Object.keys(chatSnap.val().members || {}) : [];
+            try {
+                if (meta.type === 'private' && meta.peerUsername) {
+                    const peerUsername = meta.peerUsername;
+                    const peerInfo = state.allUsersMap[peerUsername];
+                    const updates = {};
 
-            const updates = {};
-            if (meta.type === 'private' && meta.peerUsername) {
-                const peerInfo = state.allUsersMap[meta.peerUsername];
-                updates[`tg_app/user_chats/${me.username}/${chatId}`] = {
-                    chatId,
-                    type: 'private',
-                    peerUsername: meta.peerUsername,
-                    title: peerInfo?.displayName || meta.title || meta.peerUsername,
-                    lastMessage: `Anda: ${previewText}`,
-                    lastTime: timestamp,
-                    unreadCount: 0
-                };
-                const peerHistorySnap = await get(ref(rtdb, `tg_app/user_chats/${meta.peerUsername}/${chatId}`));
-                const prevUnread = peerHistorySnap.exists() ? (peerHistorySnap.val().unreadCount || 0) : 0;
-                updates[`tg_app/user_chats/${meta.peerUsername}/${chatId}`] = {
-                    chatId,
-                    type: 'private',
-                    peerUsername: me.username,
-                    title: me.displayName,
-                    lastMessage: previewText,
-                    lastTime: timestamp,
-                    unreadCount: prevUnread + 1
-                };
-            } else if (meta.type === 'group') {
-                for (const memberUname of members) {
-                    const isMe = memberUname === me.username;
-                    let prevUnread = 0;
-                    if (!isMe) {
-                        const hSnap = await get(ref(rtdb, `tg_app/user_chats/${memberUname}/${chatId}`));
-                        prevUnread = hSnap.exists() ? (hSnap.val().unreadCount || 0) : 0;
-                    }
-                    updates[`tg_app/user_chats/${memberUname}/${chatId}`] = {
+                    updates[`tg_app/user_chats/${me.username}/${chatId}`] = {
                         chatId,
-                        type: 'group',
-                        title: state.activeGroupData?.title || meta.title,
-                        photoUrl: state.activeGroupData?.photoUrl || meta.photoUrl || '',
-                        lastMessage: `${isMe ? 'Anda' : me.displayName}: ${previewText}`,
+                        type: 'private',
+                        peerUsername,
+                        title: peerInfo?.displayName || meta.title || peerUsername,
+                        lastMessage: lastMessageText,
                         lastTime: timestamp,
-                        unreadCount: isMe ? 0 : prevUnread + 1
+                        unreadCount: 0
                     };
-                }
-            }
 
-            if (Object.keys(updates).length > 0) {
-                await update(ref(rtdb), updates);
+                    const peerChatSnap = await get(ref(rtdb, `tg_app/user_chats/${peerUsername}/${chatId}/unreadCount`));
+                    const currentPeerUnread = peerChatSnap.exists() ? (peerChatSnap.val() || 0) : 0;
+
+                    updates[`tg_app/user_chats/${peerUsername}/${chatId}`] = {
+                        chatId,
+                        type: 'private',
+                        peerUsername: me.username,
+                        title: me.displayName || me.username,
+                        lastMessage: lastMessageText,
+                        lastTime: timestamp,
+                        unreadCount: currentPeerUnread + 1
+                    };
+
+                    await update(ref(rtdb), updates);
+                } else if (meta.type === 'group') {
+                    const groupSnap = await get(ref(rtdb, `tg_app/chats/${chatId}`));
+                    if (!groupSnap.exists()) return;
+                    const groupData = groupSnap.val();
+                    const memberUsernames = Object.keys(groupData.members || {});
+                    const updates = {};
+
+                    for (const uname of memberUsernames) {
+                        const isSender = uname === me.username;
+                        let nextUnread = 0;
+                        if (!isSender) {
+                            const memberChatSnap = await get(ref(rtdb, `tg_app/user_chats/${uname}/${chatId}/unreadCount`));
+                            nextUnread = (memberChatSnap.exists() ? (memberChatSnap.val() || 0) : 0) + 1;
+                        }
+
+                        updates[`tg_app/user_chats/${uname}/${chatId}`] = {
+                            chatId,
+                            type: 'group',
+                            title: groupData.title || meta.title || 'Grup',
+                            photoUrl: groupData.photoUrl || '',
+                            lastMessage: `${me.displayName}: ${lastMessageText}`,
+                            lastTime: timestamp,
+                            unreadCount: nextUnread
+                        };
+                    }
+
+                    await update(ref(rtdb), updates);
+                }
+            } catch (err) {
+                console.error('Gagal menyinkronkan riwayat obrolan:', err);
             }
         }
 
-        // --- FOTO TIMER ---
+        // --- FOTO TIMER & FILE 1 JAM (MAKS 1 MB) ---
+        function formatFileSize(bytes) {
+            if (!bytes || bytes <= 0) return '0 B';
+            if (bytes < 1024) return `${bytes} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function sendTimedDocumentFile(file) {
+            if (!state.activeChatId || !state.currentUser || !file) return;
+
+            const MAX_FILE_BYTES = 1024 * 1024; // 1 MB
+            if (file.size > MAX_FILE_BYTES) {
+                appendSystemMessage(`Gagal mengirim "${file.name}": Ukuran file (${formatFileSize(file.size)}) melebihi batas maksimal 1 MB.`);
+                return;
+            }
+
+            const chatId = state.activeChatId;
+            const me = state.currentUser;
+            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
+            clearReplyState();
+            clearEditState();
+
+            try {
+                const fileDataUrl = await readFileAsDataUrl(file);
+                const now = Date.now();
+                const oneHourMs = 60 * 60 * 1000; // 1 Jam
+                const newMsgRef = push(ref(rtdb, `tg_app/messages/${chatId}`));
+
+                await set(newMsgRef, {
+                    type: 'timed_file',
+                    senderUsername: me.username,
+                    senderName: me.displayName,
+                    text: `File: ${file.name}`,
+                    fileName: file.name,
+                    fileSize: file.size,
+                    fileMime: file.type || 'application/octet-stream',
+                    fileData: fileDataUrl,
+                    expiresAt: now + oneHourMs,
+                    replyTo: replyPayload,
+                    read: false,
+                    clientTime: now
+                });
+
+                await syncChatHistoryForParticipants(chatId, `File: ${file.name} (1 jam)`, now);
+            } catch (err) {
+                console.error('Gagal mengirim file:', err);
+                appendSystemMessage('Terjadi kesalahan saat mengunggah file.');
+            }
+        }
+
         function compressImageToDataUrl(file, maxDimension = 960, quality = 0.72) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -3237,11 +4049,31 @@
             const timerSeconds = state.selectedPhotoTimer || 2;
             const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
             clearReplyState();
+            clearEditState();
 
             try {
                 const compressedDataUrl = await compressImageToDataUrl(file);
                 const now = Date.now();
                 const newMsgRef = push(ref(rtdb, `tg_app/messages/${chatId}`));
+
+                // Jika pilihan 1 Hari (86400 detik): kirim foto langsung tanpa timer sekali lihat, terhapus otomatis dalam 24 jam
+                if (timerSeconds === 86400) {
+                    const oneDayMs = 24 * 60 * 60 * 1000;
+                    await set(newMsgRef, {
+                        type: 'daily_photo',
+                        senderUsername: me.username,
+                        senderName: me.displayName,
+                        text: 'Foto (otomatis terhapus 24 jam)',
+                        imageData: compressedDataUrl,
+                        expiresAt: now + oneDayMs,
+                        replyTo: replyPayload,
+                        read: false,
+                        clientTime: now
+                    });
+                    await syncChatHistoryForParticipants(chatId, 'Foto (hapus otomatis 1 hari)', now);
+                    return;
+                }
+
                 await set(newMsgRef, {
                     type: 'view_once_photo',
                     senderUsername: me.username,
@@ -3360,16 +4192,18 @@
 
         function appendChatBubble(msgData, isMine, isGroup) {
             const wrapper = document.createElement('div');
+            wrapper.id = `msg-wrapper-${msgData.id}`;
             wrapper.className = `group flex items-end gap-1.5 ${isMine ? 'justify-end' : 'justify-start'} msg-animate`;
 
             const timeStr = formatTime(msgData.clientTime || Date.now());
+            // Warna bubble chat terkirim: hijau gradien gelap baik pada mode terang maupun mode gelap
             const bubbleClasses = isMine
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl rounded-br-xs shadow-md shadow-indigo-600/15'
-                : 'bg-white/95 dark:bg-tg-darkBubbleRecv text-slate-900 dark:text-white border border-slate-200/70 dark:border-white/10 rounded-2xl rounded-bl-xs';
+                ? 'bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#047857] text-white rounded-2xl rounded-br-xs shadow-md shadow-emerald-950/35 border border-emerald-500/25'
+                : 'bg-white/95 dark:bg-[#0f172a] text-slate-900 dark:text-white border border-slate-300/80 dark:border-white/10 rounded-2xl rounded-bl-xs shadow-sm';
 
             const senderHeaderHTML =
                 !isMine && isGroup
-                    ? `<div class="text-[11px] font-semibold text-indigo-500 dark:text-indigo-300 mb-0.5">${escapeHTML(msgData.senderName || msgData.senderUsername)}</div>`
+                    ? `<div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-300 mb-0.5">${escapeHTML(msgData.senderName || msgData.senderUsername)}</div>`
                     : '';
 
             const checkIconHTML = isMine
@@ -3383,25 +4217,76 @@
 
             const replyQuoteHTML =
                 msgData.replyTo && typeof msgData.replyTo === 'object'
-                    ? `<div class="mb-1.5 px-2.5 py-1 rounded-lg bg-black/10 dark:bg-black/25 border-l-2 ${isMine ? 'border-sky-200' : 'border-indigo-500'} text-xs">
-                            <div class="font-semibold ${isMine ? 'text-sky-100' : 'text-indigo-500'} text-[11px]">${escapeHTML(msgData.replyTo.senderName || 'Pesan')}</div>
+                    ? `<div class="mb-1.5 px-2.5 py-1 rounded-lg bg-black/20 dark:bg-black/30 border-l-2 ${isMine ? 'border-emerald-300' : 'border-emerald-600'} text-xs">
+                            <div class="font-semibold ${isMine ? 'text-emerald-200' : 'text-emerald-600 dark:text-emerald-400'} text-[11px]">${escapeHTML(msgData.replyTo.senderName || 'Pesan')}</div>
                             <div class="truncate opacity-85 max-w-[220px]">${escapeHTML(msgData.replyTo.text || '')}</div>
                        </div>`
                     : '';
 
-            const replyBtnHTML = `
-                <button type="button" title="Balas pesan" class="reply-action-btn opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 rounded-full bg-white/80 dark:bg-tg-darkHeader/80 text-slate-500 hover:text-indigo-500 shadow-xs transition-opacity shrink-0">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
-                    </svg>
-                </button>
+            const isViewOncePhoto = msgData.type === 'view_once_photo';
+            const isDailyPhoto = msgData.type === 'daily_photo';
+            const isTimedFile = msgData.type === 'timed_file';
+            const canEditThisMsg = isMine && msgData.type === 'text';
+
+            const actionBtnsHTML = `
+                <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
+                    ${canEditThisMsg ? `
+                    <button type="button" title="Edit pesan" class="edit-action-btn p-1.5 rounded-full bg-white/90 dark:bg-tg-darkHeader/90 text-slate-600 dark:text-slate-300 hover:text-amber-500 shadow-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                        </svg>
+                    </button>` : ''}
+                    <button type="button" title="Balas pesan" class="reply-action-btn p-1.5 rounded-full bg-white/90 dark:bg-tg-darkHeader/90 text-slate-600 dark:text-slate-300 hover:text-emerald-500 shadow-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                        </svg>
+                    </button>
+                    <button type="button" title="Hapus pesan" class="delete-msg-action-btn p-1.5 rounded-full bg-white/90 dark:bg-tg-darkHeader/90 text-slate-600 dark:text-slate-300 hover:text-red-500 shadow-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
             `;
 
-            const isViewOncePhoto = msgData.type === 'view_once_photo';
             const photoTimer = msgData.timerSeconds || 2;
             let messageBodyHTML = '';
 
-            if (isViewOncePhoto) {
+            if (isTimedFile) {
+                const remainingMins = msgData.expiresAt ? Math.max(1, Math.ceil((msgData.expiresAt - Date.now()) / 60000)) : 60;
+                messageBodyHTML = `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl ${isMine ? 'bg-black/25' : 'bg-slate-100 dark:bg-white/5'} min-w-[200px]">
+                        <div class="w-10 h-10 rounded-xl ${isMine ? 'bg-emerald-500/25 text-emerald-200' : 'bg-emerald-600/15 text-emerald-600 dark:text-emerald-400'} flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold truncate">${escapeHTML(msgData.fileName || 'Berkas')}</div>
+                            <div class="text-[10px] ${isMine ? 'text-emerald-100/80' : 'text-slate-500 dark:text-slate-400'}">
+                                ${formatFileSize(msgData.fileSize)} &bull; Hapus dlm ${remainingMins}m
+                            </div>
+                        </div>
+                        <a href="${msgData.fileData || '#'}" download="${escapeHTML(msgData.fileName || 'file')}" class="p-2 rounded-xl ${isMine ? 'bg-emerald-500/30 hover:bg-emerald-500/45 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} transition-colors shrink-0" title="Unduh File">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                `;
+            } else if (isDailyPhoto) {
+                messageBodyHTML = `
+                    <div class="space-y-1.5">
+                        <img src="${msgData.imageData || ''}" alt="Foto 24 Jam" class="max-h-64 max-w-full rounded-xl object-cover shadow-xs">
+                        <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${isMine ? 'bg-black/25 text-emerald-100' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'} text-[10px] font-medium">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Terhapus otomatis dalam 24 jam</span>
+                        </div>
+                    </div>
+                `;
+            } else if (isViewOncePhoto) {
                 if (msgData.opened) {
                     messageBodyHTML = `
                         <button type="button" id="view-once-btn-${msgData.id}" data-opened="true" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-black/25 text-slate-500 dark:text-slate-400 cursor-default select-none">
@@ -3415,36 +4300,37 @@
                     `;
                 } else if (isMine) {
                     messageBodyHTML = `
-                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/15 text-white cursor-default select-none">
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" disabled class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-black/20 text-white cursor-default select-none">
                             <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-white text-white text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
                             <span class="text-xs font-semibold">Foto timer ${photoTimer} detik terkirim</span>
                         </button>
                     `;
                 } else {
                     messageBodyHTML = `
-                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-white transition-colors select-none">
-                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-indigo-500 text-indigo-500 dark:text-indigo-300 text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
+                        <button type="button" id="view-once-btn-${msgData.id}" data-opened="false" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-white transition-colors select-none">
+                            <span class="px-1.5 min-w-[26px] h-6 rounded-full border border-dashed border-emerald-500 text-emerald-600 dark:text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0">${photoTimer}d</span>
                             <span class="text-xs font-semibold">Lihat Foto (${photoTimer} detik)</span>
                         </button>
                     `;
                 }
             } else {
-                messageBodyHTML = `<p class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(msgData.text)}</p>`;
+                messageBodyHTML = `<p id="msg-text-${msgData.id}" class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(msgData.text)}</p>`;
             }
 
             const bubbleHTML = `
-                <div class="max-w-[78%] sm:max-w-[65%] px-3.5 py-2 shadow-xs ${bubbleClasses} break-words relative cursor-pointer select-text">
+                <div class="bubble-card max-w-[78%] sm:max-w-[65%] px-3.5 py-2 shadow-xs ${bubbleClasses} break-words relative cursor-pointer select-text">
                     ${senderHeaderHTML}
                     ${replyQuoteHTML}
                     ${messageBodyHTML}
-                    <div class="flex items-center justify-end gap-0.5 mt-1 -mb-0.5 select-none">
+                    <div class="flex items-center justify-end gap-1 mt-1 -mb-0.5 select-none">
+                        <span id="msg-edited-${msgData.id}" class="${msgData.edited ? '' : 'hidden'} text-[10px] italic ${isMine ? 'text-white/75' : 'text-slate-400'}">diedit</span>
                         <span class="text-[10px] ${isMine ? 'text-white/75' : 'text-slate-400'}">${timeStr}</span>
                         ${checkIconHTML}
                     </div>
                 </div>
             `;
 
-            wrapper.innerHTML = isMine ? `${replyBtnHTML}${bubbleHTML}` : `${bubbleHTML}${replyBtnHTML}`;
+            wrapper.innerHTML = isMine ? `${actionBtnsHTML}${bubbleHTML}` : `${bubbleHTML}${actionBtnsHTML}`;
 
             if (isViewOncePhoto && !isMine && !msgData.opened && msgData.imageData) {
                 const viewBtn = wrapper.querySelector(`#view-once-btn-${msgData.id}`);
@@ -3458,13 +4344,32 @@
                 }
             }
 
+            const previewLabel = isTimedFile
+                ? `File: ${msgData.fileName || 'Berkas'}`
+                : isDailyPhoto
+                ? 'Foto (hapus 24 jam)'
+                : isViewOncePhoto
+                ? `Foto timer ${photoTimer} detik`
+                : (document.getElementById(`msg-text-${msgData.id}`)?.textContent || msgData.text);
+
             const triggerReply = () => {
+                clearEditState();
                 setReplyState({
                     id: msgData.id,
                     senderName: isMine
                         ? 'Anda'
                         : (state.activeChatMeta?.type === 'anonymous' ? 'Partner Anonim' : (msgData.senderName || msgData.senderUsername)),
-                    text: isViewOncePhoto ? `Foto timer ${photoTimer} detik` : msgData.text
+                    text: previewLabel
+                });
+            };
+
+            const triggerEdit = () => {
+                if (!canEditThisMsg) return;
+                clearReplyState();
+                const currentText = document.getElementById(`msg-text-${msgData.id}`)?.textContent || msgData.text;
+                setEditState({
+                    id: msgData.id,
+                    text: currentText
                 });
             };
 
@@ -3472,10 +4377,70 @@
                 e.stopPropagation();
                 triggerReply();
             });
-            wrapper.querySelector('div')?.addEventListener('dblclick', triggerReply);
+            wrapper.querySelector('.edit-action-btn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                triggerEdit();
+            });
+            wrapper.querySelector('.delete-msg-action-btn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openDeleteSingleMessageModal(msgData, isMine);
+            });
+            wrapper.querySelector('.bubble-card')?.addEventListener('dblclick', triggerReply);
 
             dom.messagesContainer.appendChild(wrapper);
             scrollToBottom();
+        }
+
+        function openDeleteSingleMessageModal(msgData, isMine) {
+            state.pendingDeleteMsg = {
+                id: msgData.id,
+                chatId: state.activeChatId,
+                isMine
+            };
+            dom.btnDelMsgForAll.classList.toggle('hidden', !isMine);
+            dom.deleteSingleMsgDesc.textContent = isMine
+                ? 'Hapus pesan ini hanya untuk diri sendiri atau untuk semua orang di obrolan?'
+                : 'Hapus pesan ini dari tampilan obrolan Anda sendiri?';
+            dom.deleteSingleMsgModal.classList.remove('hidden');
+        }
+
+        async function executeDeleteSingleMessage(forEveryone = false) {
+            const pending = state.pendingDeleteMsg;
+            dom.deleteSingleMsgModal.classList.add('hidden');
+            if (!pending || !pending.id || !pending.chatId) return;
+
+            state.pendingDeleteMsg = null;
+
+            if (forEveryone && pending.isMine) {
+                try {
+                    await remove(ref(rtdb, `tg_app/messages/${pending.chatId}/${pending.id}`));
+                    const el = document.getElementById(`msg-wrapper-${pending.id}`);
+                    if (el) el.remove();
+                    state.renderedMessageIds.delete(pending.id);
+                } catch (err) {
+                    console.error('Gagal menghapus pesan untuk semua:', err);
+                }
+            } else {
+                state.hiddenMessageIds.add(pending.id);
+                saveHiddenMessagesSet();
+                const el = document.getElementById(`msg-wrapper-${pending.id}`);
+                if (el) el.remove();
+            }
+        }
+
+        function setEditState(editObj) {
+            state.editingMessage = editObj;
+            dom.editPreviewText.textContent = editObj.text;
+            dom.editPreviewBar.classList.remove('hidden');
+            dom.messageInput.value = editObj.text;
+            dom.messageInput.focus();
+            dom.messageInput.setSelectionRange(editObj.text.length, editObj.text.length);
+        }
+
+        function clearEditState() {
+            state.editingMessage = null;
+            dom.editPreviewBar.classList.add('hidden');
+            dom.editPreviewText.textContent = '';
         }
 
         function setReplyState(replyObj) {
@@ -3547,9 +4512,15 @@
             dom.tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
             dom.tabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
             dom.authForm.addEventListener('submit', handleAuthSubmit);
-            dom.authThemeBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
+            dom.authThemeBtn.addEventListener('click', () => {
+                dom.html.classList.toggle('dark');
+                updateAllClocks();
+            });
 
-            dom.themeToggleBtn.addEventListener('click', () => dom.html.classList.toggle('dark'));
+            dom.themeToggleBtn.addEventListener('click', () => {
+                dom.html.classList.toggle('dark');
+                updateAllClocks();
+            });
             dom.logoutBtn.addEventListener('click', logoutUser);
             dom.navChatsTab.addEventListener('click', () => switchSidebarTab('chats'));
             dom.navFriendsTab.addEventListener('click', () => switchSidebarTab('friends'));
@@ -3589,11 +4560,22 @@
                 e.target.value = '';
                 if (!file) return;
                 try {
-                    const compressed = await compressImageToDataUrl(file, 360, 0.78);
-                    state.draftProfilePhoto = compressed;
+                    if (file.type === 'image/gif') {
+                        if (file.size > 1.5 * 1024 * 1024) {
+                            dom.profileModalStatus.textContent = 'Ukuran GIF maksimal 1.5 MB agar animasi tetap lancar.';
+                            dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-red-500';
+                            dom.profileModalStatus.classList.remove('hidden');
+                            return;
+                        }
+                        dom.profileModalStatus.classList.add('hidden');
+                        state.draftProfilePhoto = await readFileAsDataUrl(file);
+                    } else {
+                        dom.profileModalStatus.classList.add('hidden');
+                        state.draftProfilePhoto = await compressImageToDataUrl(file, 360, 0.78);
+                    }
                     updateProfileModalAvatarPreview();
                 } catch (err) {
-                    console.error('Gagal memproses foto profil:', err);
+                    console.error('Gagal memproses foto/GIF profil:', err);
                 }
             });
             dom.profileDisplayNameInput.addEventListener('input', updateProfileModalAvatarPreview);
@@ -3675,6 +4657,10 @@
             });
             dom.messageInput.addEventListener('input', handleInputTyping);
             dom.cancelReplyBtn.addEventListener('click', clearReplyState);
+            dom.cancelEditBtn.addEventListener('click', () => {
+                clearEditState();
+                dom.messageInput.value = '';
+            });
 
             dom.attachPhotoBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -3693,8 +4679,13 @@
                     e.stopPropagation();
                     const seconds = Number(btn.dataset.seconds);
                     state.selectedPhotoTimer = seconds;
-                    dom.photoTimerBadge.textContent = `${seconds}d`;
-                    dom.selectedTimerLabel.textContent = String(seconds);
+                    if (seconds === 86400) {
+                        dom.photoTimerBadge.textContent = '1h';
+                        dom.choosePhotoBtnLabel.textContent = 'Pilih Foto (Hapus 1 Hari)';
+                    } else {
+                        dom.photoTimerBadge.textContent = `${seconds}d`;
+                        dom.choosePhotoBtnLabel.textContent = `Pilih Foto (${seconds} detik)`;
+                    }
 
                     dom.timerOptionBtns.forEach((b) => {
                         b.classList.remove('border-indigo-500', 'bg-indigo-600', 'text-white');
@@ -3725,6 +4716,48 @@
                 e.target.value = '';
                 if (!file) return;
                 await sendTimedPhoto(file);
+            });
+
+            dom.attachDocBtn.addEventListener('click', () => {
+                dom.photoTimerPopover.classList.add('hidden');
+                dom.emojiPickerPopover.classList.add('hidden');
+                dom.chatDocFileInput.click();
+            });
+            dom.chatDocFileInput.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file) return;
+                await sendTimedDocumentFile(file);
+            });
+
+            dom.closeCreateStoryBtn.addEventListener('click', () => {
+                dom.storyPreviewVideo.pause();
+                dom.createStoryModal.classList.add('hidden');
+            });
+            dom.cancelCreateStoryBtn.addEventListener('click', () => {
+                dom.storyPreviewVideo.pause();
+                dom.createStoryModal.classList.add('hidden');
+            });
+            dom.selectStoryMediaBtn.addEventListener('click', () => dom.storyMediaInput.click());
+            dom.storyMediaInput.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (file) handleStoryFileSelection(file);
+            });
+            dom.publishStoryBtn.addEventListener('click', publishLocalStory);
+            dom.closeViewStoryBtn.addEventListener('click', closeViewStoryModal);
+            dom.deleteOwnStoryBtn.addEventListener('click', async () => {
+                if (state.activeViewingStoryId) {
+                    await deleteLocalStory(state.activeViewingStoryId);
+                    closeViewStoryModal();
+                    renderStoriesStrip();
+                }
+            });
+
+            dom.btnDelMsgForMe.addEventListener('click', () => executeDeleteSingleMessage(false));
+            dom.btnDelMsgForAll.addEventListener('click', () => executeDeleteSingleMessage(true));
+            dom.btnCancelDelSingleMsg.addEventListener('click', () => {
+                state.pendingDeleteMsg = null;
+                dom.deleteSingleMsgModal.classList.add('hidden');
             });
 
             dom.closeViewOnceBtn.addEventListener('click', closeViewOnceModal);
