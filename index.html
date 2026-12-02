@@ -101,8 +101,18 @@
         }
 
         /* ==================== ROBOT BERLEHER INTERAKTIF ==================== */
+        #mini-robot-wrap {
+            perspective: 520px;
+        }
+
         .robot-head-pivot {
             transform-origin: center bottom;
+            transform-style: preserve-3d;
+            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .robot-glasses-frame {
             transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
@@ -210,8 +220,22 @@
 
                             <!-- Visor Mata & Senyuman -->
                             <div class="w-full h-11 rounded-xl bg-[#050914] border border-white/10 flex flex-col items-center justify-center px-2 py-1 relative overflow-hidden">
+                                <!-- Kacamata Keren Robot -->
+                                <div id="robot-glasses-frame" class="robot-glasses-frame absolute top-1.5 inset-x-1.5 h-5 flex items-center justify-between z-20 pointer-events-none">
+                                    <!-- Lensa Kiri -->
+                                    <div class="w-8 h-5 rounded-md border-[2px] border-amber-400 bg-sky-400/15 shadow-[0_0_8px_rgba(251,191,36,0.45)] relative overflow-hidden">
+                                        <span class="absolute -left-1 top-0 w-2 h-full bg-white/30 -skew-x-12"></span>
+                                    </div>
+                                    <!-- Jembatan Kacamata (Bridge) -->
+                                    <div class="flex-1 h-[2.5px] bg-amber-400 -mt-1"></div>
+                                    <!-- Lensa Kanan -->
+                                    <div class="w-8 h-5 rounded-md border-[2px] border-amber-400 bg-violet-400/15 shadow-[0_0_8px_rgba(251,191,36,0.45)] relative overflow-hidden">
+                                        <span class="absolute -left-1 top-0 w-2 h-full bg-white/30 -skew-x-12"></span>
+                                    </div>
+                                </div>
+
                                 <!-- Baris Mata -->
-                                <div class="w-full flex items-center justify-around">
+                                <div class="w-full flex items-center justify-around relative z-10">
                                     <!-- Mata Kiri -->
                                     <div class="w-5 h-5 rounded-full bg-sky-400/20 flex items-center justify-center relative overflow-hidden">
                                         <span id="robot-pupil-left" class="robot-eye-pupil w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-sky-300 via-cyan-300 to-indigo-300 shadow-[0_0_8px_rgba(56,189,248,0.9)]"></span>
@@ -224,7 +248,7 @@
                                     </div>
                                 </div>
                                 <!-- Mulut Tersenyum (SVG Curve) -->
-                                <svg class="w-8 h-3 -mt-0.5 overflow-visible" viewBox="0 0 36 12">
+                                <svg class="w-8 h-3 -mt-0.5 overflow-visible relative z-10" viewBox="0 0 36 12">
                                     <path id="robot-smile-path" d="M 8 3 Q 18 11 28 3" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" class="transition-all duration-150" />
                                 </svg>
                             </div>
@@ -422,6 +446,27 @@
 
                 <!-- Daftar History Chat (Private & Grup) -->
                 <div id="chat-history-section" class="flex-1 overflow-y-auto">
+                    <!-- Pilihan Chat Gemini AI (Tanpa Membebani Kuota Firebase) -->
+                    <div class="px-2 pt-2.5 pb-1">
+                        <button type="button" id="open-gemini-chat-btn" class="w-full p-2.5 rounded-2xl flex items-center gap-3 bg-gradient-to-r from-sky-500/10 via-indigo-500/15 to-fuchsia-500/10 hover:from-sky-500/20 hover:to-fuchsia-500/20 border border-indigo-400/25 transition-all text-left group">
+                            <div class="relative w-11 h-11 shrink-0">
+                                <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-sky-500 via-indigo-500 to-fuchsia-500 text-white font-bold text-sm flex items-center justify-center shadow-md shadow-indigo-500/25">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                                    </svg>
+                                </div>
+                                <span class="w-3 h-3 bg-emerald-400 border-2 border-white dark:border-tg-darkSidebar rounded-full absolute -bottom-0.5 -right-0.5"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white truncate">Gemini AI</span>
+                                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 dark:text-indigo-300">Asisten AI</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Tanya apa saja, ide, atau bantu menulis...</p>
+                            </div>
+                        </button>
+                    </div>
+
                     <div class="px-4 py-2 flex items-center justify-between">
                         <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Riwayat Obrolan</span>
                         <button type="button" id="quick-group-link" class="text-[11px] font-semibold text-indigo-500 hover:underline">+ Buat Grup</button>
@@ -578,6 +623,9 @@
                         </button>
                         <button type="button" id="anon-clear-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-tg-darkHover hover:text-red-500 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
                             Hapus Chat
+                        </button>
+                        <button type="button" id="gemini-clear-chat-btn" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-tg-darkHover hover:text-red-500 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+                            Bersihkan
                         </button>
                         <button type="button" id="anon-next-btn" class="hidden px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-xs font-semibold text-indigo-500 transition-colors">
                             Next
@@ -962,7 +1010,6 @@
             <div id="story-preview-box" class="w-full h-56 rounded-2xl bg-slate-100 dark:bg-tg-darkBg border-2 border-dashed border-slate-300 dark:border-white/15 flex flex-col items-center justify-center overflow-hidden relative mb-3">
                 <div id="story-empty-placeholder" class="text-center p-4">
                     <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Pilih Foto atau Video (Maks. 5 Detik)</p>
-                    <p class="text-[10px] text-slate-400 mt-1">Media disimpan secara lokal di perangkat ini (tidak ke Firebase)</p>
                 </div>
                 <img id="story-preview-img" src="" alt="Preview Story" class="hidden w-full h-full object-contain">
                 <video id="story-preview-video" controls muted playsinline class="hidden w-full h-full object-contain"></video>
@@ -1105,7 +1152,8 @@
             anonStatus: 'idle',
             anonRoomId: null,
             anonRoomEndedHandled: false,
-            anonUnsubscribers: []
+            anonUnsubscribers: [],
+            geminiHistory: []
         };
 
         // --- REFERENSI DOM ---
@@ -1123,6 +1171,7 @@
             homeDigitalDate: document.getElementById('home-digital-date'),
             miniRobotWrap: document.getElementById('mini-robot-wrap'),
             robotHeadPivot: document.getElementById('robot-head-pivot'),
+            robotGlassesFrame: document.getElementById('robot-glasses-frame'),
             robotNeckColumn: document.getElementById('robot-neck-column'),
             robotWelcomeText: document.getElementById('robot-welcome-text'),
             robotSmilePath: document.getElementById('robot-smile-path'),
@@ -1176,6 +1225,7 @@
             searchResultsSection: document.getElementById('search-results-section'),
             searchResultsList: document.getElementById('search-results-list'),
             chatHistorySection: document.getElementById('chat-history-section'),
+            openGeminiChatBtn: document.getElementById('open-gemini-chat-btn'),
             chatHistoryList: document.getElementById('chat-history-list'),
             chatMainPanel: document.getElementById('chat-main-panel'),
             emptyChatPlaceholder: document.getElementById('empty-chat-placeholder'),
@@ -1192,6 +1242,7 @@
             deletePrivateChatBtn: document.getElementById('delete-private-chat-btn'),
             groupInfoBtn: document.getElementById('group-info-btn'),
             anonClearChatBtn: document.getElementById('anon-clear-chat-btn'),
+            geminiClearChatBtn: document.getElementById('gemini-clear-chat-btn'),
             anonNextBtn: document.getElementById('anon-next-btn'),
             anonStopBtn: document.getElementById('anon-stop-btn'),
             deleteChatConfirmBanner: document.getElementById('delete-chat-confirm-banner'),
@@ -1415,19 +1466,28 @@
                 const robotRect = dom.robotHeadPivot.getBoundingClientRect();
                 const rCenterX = robotRect.left + robotRect.width / 2;
                 const rCenterY = robotRect.top + robotRect.height / 2;
-                const nx = Math.max(-1, Math.min(1, (clientX - rCenterX) / 280));
-                const ny = Math.max(-1, Math.min(1, (clientY - rCenterY) / 240));
+                const nx = Math.max(-1, Math.min(1, (clientX - rCenterX) / 260));
+                const ny = Math.max(-1, Math.min(1, (clientY - rCenterY) / 220));
 
                 // Leher condong sedikit mengikuti arah mouse
-                const neckTilt = nx * 8;
-                const neckShiftX = nx * 3.5;
+                const neckTilt = nx * 9;
+                const neckShiftX = nx * 4;
                 dom.robotNeckColumn.style.transform = `translateX(${neckShiftX.toFixed(1)}px) rotate(${neckTilt.toFixed(1)}deg)`;
 
-                // Kepala berputar dan miring di atas leher
-                const headRotate = nx * 14;
-                const headShiftX = nx * 6;
-                const headShiftY = ny * 3.5;
-                dom.robotHeadPivot.style.transform = `translate(${headShiftX.toFixed(1)}px, ${headShiftY.toFixed(1)}px) rotate(${headRotate.toFixed(1)}deg)`;
+                // Kepala menoleh (rotateY & rotateX) sekaligus miring (rotateZ) mengikuti arah kursor
+                const headTurnY = nx * 26;
+                const headTiltX = -ny * 18;
+                const headTiltZ = nx * 11;
+                const headShiftX = nx * 7;
+                const headShiftY = ny * 4;
+                dom.robotHeadPivot.style.transform = `translate3d(${headShiftX.toFixed(1)}px, ${headShiftY.toFixed(1)}px, 0) rotateY(${headTurnY.toFixed(1)}deg) rotateX(${headTiltX.toFixed(1)}deg) rotateZ(${headTiltZ.toFixed(1)}deg)`;
+
+                // Kacamata ikut bergeser sedikit (efek paralaks menoleh)
+                if (dom.robotGlassesFrame) {
+                    const glassShiftX = nx * 2.5;
+                    const glassShiftY = ny * 1.5;
+                    dom.robotGlassesFrame.style.transform = `translate3d(${glassShiftX.toFixed(1)}px, ${glassShiftY.toFixed(1)}px, 6px)`;
+                }
 
                 // Senyuman melebar saat kursor mendekati robot
                 if (dom.robotSmilePath) {
@@ -1446,7 +1506,8 @@
         function resetRobotTracking() {
             if (dom.robotPupilLeft) dom.robotPupilLeft.style.transform = 'translate3d(0, 0, 0)';
             if (dom.robotPupilRight) dom.robotPupilRight.style.transform = 'translate3d(0, 0, 0)';
-            if (dom.robotHeadPivot) dom.robotHeadPivot.style.transform = 'translate(0px, 0px) rotate(0deg)';
+            if (dom.robotHeadPivot) dom.robotHeadPivot.style.transform = 'translate3d(0px, 0px, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg)';
+            if (dom.robotGlassesFrame) dom.robotGlassesFrame.style.transform = 'translate3d(0px, 0px, 0px)';
             if (dom.robotNeckColumn) dom.robotNeckColumn.style.transform = 'translateX(0px) rotate(0deg)';
             if (dom.robotSmilePath) {
                 dom.robotSmilePath.setAttribute('d', 'M 8 3 Q 18 11 28 3');
@@ -3256,14 +3317,29 @@
 
             const isGroup = chatMeta.type === 'group';
             const isAnonymous = chatMeta.type === 'anonymous';
+            const isGemini = chatMeta.type === 'gemini';
 
             dom.anonClearChatBtn.classList.toggle('hidden', !isAnonymous);
+            dom.geminiClearChatBtn.classList.toggle('hidden', !isGemini);
             dom.anonNextBtn.classList.toggle('hidden', !isAnonymous);
             dom.anonStopBtn.classList.toggle('hidden', !isAnonymous);
-            dom.deletePrivateChatBtn.classList.toggle('hidden', isGroup || isAnonymous);
-            dom.headerFriendActionBtn.classList.toggle('hidden', isGroup || isAnonymous);
+            dom.deletePrivateChatBtn.classList.toggle('hidden', isGroup || isAnonymous || isGemini);
+            dom.headerFriendActionBtn.classList.toggle('hidden', isGroup || isAnonymous || isGemini);
+            dom.attachPhotoBtn.classList.toggle('hidden', isGemini);
+            dom.attachDocBtn.classList.toggle('hidden', isGemini);
 
-            if (isAnonymous) {
+            if (isGemini) {
+                dom.roomTypeBadge.textContent = 'AI';
+                dom.roomTypeBadge.classList.remove('hidden');
+                dom.roomOnlineDot.classList.remove('hidden');
+                dom.peerProfileBtn.classList.add('hidden');
+                dom.groupInfoBtn.classList.add('hidden');
+                dom.roomAvatar.className = 'w-10 h-10 rounded-full bg-gradient-to-tr from-sky-500 via-indigo-500 to-fuchsia-500 text-white font-bold text-sm flex items-center justify-center shrink-0 relative overflow-hidden';
+                dom.roomAvatarText.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>`;
+                dom.roomSubtitle.innerHTML = `<span class="text-emerald-400 font-medium">online</span> &middot; Asisten Gemini AI (Hemat kuota Firebase)`;
+                renderGeminiConversation();
+                return;
+            } else if (isAnonymous) {
                 dom.roomTypeBadge.textContent = 'ANONIM';
                 dom.roomTypeBadge.classList.remove('hidden');
                 dom.roomOnlineDot.classList.remove('hidden');
@@ -3298,22 +3374,152 @@
             subscribeRoomTyping(chatMeta.chatId);
         }
 
-        // --- HAPUS CHAT ---
+        // --- GEMINI AI CHAT (CLIENT-SIDE TANPA MEMAKAI DATABASE FIREBASE) ---
+        function loadGeminiHistoryFromSession() {
+            if (!state.currentUser) return [];
+            try {
+                const raw = sessionStorage.getItem(`ucup_gemini_chat_${state.currentUser.username}`);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveGeminiHistoryToSession() {
+            if (!state.currentUser) return;
+            try {
+                sessionStorage.setItem(
+                    `ucup_gemini_chat_${state.currentUser.username}`,
+                    JSON.stringify(state.geminiHistory.slice(-30))
+                );
+            } catch (e) {}
+        }
+
+        function renderGeminiConversation() {
+            dom.messagesContainer.innerHTML = '';
+            appendSystemMessage('Chat langsung dengan Gemini AI. Percakapan ini berjalan lokal & tidak menggunakan kuota database Firebase.');
+            state.geminiHistory = loadGeminiHistoryFromSession();
+            if (state.geminiHistory.length === 0) {
+                const welcomeMsg = {
+                    id: 'gemini_welcome',
+                    type: 'text',
+                    senderUsername: 'gemini_ai',
+                    senderName: 'Gemini AI',
+                    text: `Halo ${state.currentUser?.displayName || 'Teman'}! 👋 Saya Gemini AI di Ucup Messenger. Ada yang bisa saya bantu hari ini?`,
+                    clientTime: Date.now()
+                };
+                appendChatBubble(welcomeMsg, false, false);
+                return;
+            }
+            state.geminiHistory.forEach((msg) => {
+                appendChatBubble(msg, msg.senderUsername === state.currentUser?.username, false);
+            });
+        }
+
+        async function callGeminiWithRetry(contentsPayload, retries = 3) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: contentsPayload,
+                systemInstruction: {
+                    parts: [{ text: "Kamu adalah Gemini AI, asisten virtual yang ramah, cerdas, dan membantu di dalam aplikasi Ucup Messenger. Jawablah dalam Bahasa Indonesia yang santai, jelas, dan ringkas." }]
+                }
+            };
+
+            for (let attempt = 0; attempt <= retries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    const result = await response.json();
+                    const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (replyText) return replyText;
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt === retries) throw err;
+                    await new Promise((res) => setTimeout(res, Math.pow(2, attempt) * 1000));
+                }
+            }
+        }
+
+        async function handleSendGeminiMessage(trimmedText) {
+            const me = state.currentUser;
+            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
+
+            dom.messageInput.value = '';
+            clearReplyState();
+            clearEditState();
+
+            const userMsg = {
+                id: `gem_u_${Date.now()}`,
+                type: 'text',
+                senderUsername: me.username,
+                senderName: me.displayName,
+                text: trimmedText,
+                replyTo: replyPayload,
+                read: true,
+                clientTime: Date.now()
+            };
+
+            state.geminiHistory.push(userMsg);
+            saveGeminiHistoryToSession();
+            appendChatBubble(userMsg, true, false);
+
+            dom.roomSubtitle.innerHTML = `<span class="text-indigo-400 font-medium">Gemini sedang mengetik...</span>`;
+
+            const contents = state.geminiHistory.slice(-12).map((m) => ({
+                role: m.senderUsername === 'gemini_ai' ? 'model' : 'user',
+                parts: [{ text: m.text }]
+            }));
+
+            try {
+                const aiReplyText = await callGeminiWithRetry(contents);
+                if (state.activeChatId !== 'gemini_ai_room') return;
+
+                const aiMsg = {
+                    id: `gem_ai_${Date.now()}`,
+                    type: 'text',
+                    senderUsername: 'gemini_ai',
+                    senderName: 'Gemini AI',
+                    text: aiReplyText,
+                    read: true,
+                    clientTime: Date.now()
+                };
+                state.geminiHistory.push(aiMsg);
+                saveGeminiHistoryToSession();
+                appendChatBubble(aiMsg, false, false);
+                playSoftTone();
+            } catch (err) {
+                if (state.activeChatId === 'gemini_ai_room') {
+                    appendSystemMessage('Maaf, Gemini AI sedang sibuk atau koneksi terputus. Silakan coba lagi.');
+                }
+            } finally {
+                if (state.activeChatId === 'gemini_ai_room') {
+                    dom.roomSubtitle.innerHTML = `<span class="text-emerald-400 font-medium">online</span> &middot; Asisten Gemini AI (Hemat kuota Firebase)`;
+                }
+            }
+        }
+
         function promptDeleteCurrentChat() {
             const meta = state.activeChatMeta;
             if (!meta) return;
 
             if (meta.type === 'anonymous') {
-                dom.deleteChatConfirmMsg.textContent = 'Bersihkan seluruh isi chat anonymous ini sekarang?';
+                dom.deleteChatConfirmMsg.textContent = 'Hapus seluruh isi obrolan anonim saat ini?';
                 dom.confirmDeleteForMeBtn.classList.add('hidden');
-                dom.confirmDeleteForAllBtn.textContent = 'Bersihkan Chat';
-                dom.deleteChatConfirmBanner.classList.remove('hidden');
-            } else if (meta.type === 'private') {
-                dom.deleteChatConfirmMsg.textContent = `Hapus obrolan dengan ${meta.title}?`;
+                dom.confirmDeleteForAllBtn.textContent = 'Ya, Hapus Isi Chat';
+            } else {
+                dom.deleteChatConfirmMsg.textContent = `Hapus riwayat obrolan dengan ${meta.title || 'pengguna ini'}?`;
                 dom.confirmDeleteForMeBtn.classList.remove('hidden');
-                dom.confirmDeleteForAllBtn.textContent = 'Hapus untuk Semua';
-                dom.deleteChatConfirmBanner.classList.remove('hidden');
+                dom.confirmDeleteForAllBtn.textContent = 'Hapus Semua';
             }
+
+            dom.deleteChatConfirmBanner.classList.remove('hidden');
         }
 
         async function executeDeleteCurrentChat(deleteForEveryone = false) {
@@ -3835,128 +4041,11 @@
         }
 
         // --- KIRIM & EDIT PESAN ---
-        async function sendTextMessage(text) {
-            const trimmed = text.trim();
-            if (!trimmed || !state.activeChatId || !state.currentUser) return;
-
-            const chatId = state.activeChatId;
-            const me = state.currentUser;
-
-            // Mode Edit Pesan
-            if (state.editingMessage) {
-                const targetMsgId = state.editingMessage.id;
-                dom.messageInput.value = '';
-                clearEditState();
-                sendTypingState(false);
-
-                try {
-                    await update(ref(rtdb, `tg_app/messages/${chatId}/${targetMsgId}`), {
-                        text: trimmed,
-                        edited: true,
-                        editedAt: Date.now()
-                    });
-                    await syncChatHistoryForParticipants(chatId, `(diedit) ${trimmed}`, Date.now());
-                } catch (err) {
-                    console.error('Gagal mengedit pesan:', err);
-                }
-                return;
-            }
-
-            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
-
-            dom.messageInput.value = '';
-            clearReplyState();
-            sendTypingState(false);
-
-            const now = Date.now();
-            const newMsgRef = push(ref(rtdb, `tg_app/messages/${chatId}`));
-            await set(newMsgRef, {
-                type: 'text',
-                senderUsername: me.username,
-                senderName: me.displayName,
-                text: trimmed,
-                replyTo: replyPayload,
-                read: false,
-                clientTime: now
-            });
-
-            await syncChatHistoryForParticipants(chatId, trimmed, now);
-        }
-
-        async function syncChatHistoryForParticipants(chatId, lastMessageText, timestamp) {
-            const meta = state.activeChatMeta;
-            const me = state.currentUser;
-            if (!meta || !me || meta.type === 'anonymous') return;
-
-            try {
-                if (meta.type === 'private' && meta.peerUsername) {
-                    const peerUsername = meta.peerUsername;
-                    const peerInfo = state.allUsersMap[peerUsername];
-                    const updates = {};
-
-                    updates[`tg_app/user_chats/${me.username}/${chatId}`] = {
-                        chatId,
-                        type: 'private',
-                        peerUsername,
-                        title: peerInfo?.displayName || meta.title || peerUsername,
-                        lastMessage: lastMessageText,
-                        lastTime: timestamp,
-                        unreadCount: 0
-                    };
-
-                    const peerChatSnap = await get(ref(rtdb, `tg_app/user_chats/${peerUsername}/${chatId}/unreadCount`));
-                    const currentPeerUnread = peerChatSnap.exists() ? (peerChatSnap.val() || 0) : 0;
-
-                    updates[`tg_app/user_chats/${peerUsername}/${chatId}`] = {
-                        chatId,
-                        type: 'private',
-                        peerUsername: me.username,
-                        title: me.displayName || me.username,
-                        lastMessage: lastMessageText,
-                        lastTime: timestamp,
-                        unreadCount: currentPeerUnread + 1
-                    };
-
-                    await update(ref(rtdb), updates);
-                } else if (meta.type === 'group') {
-                    const groupSnap = await get(ref(rtdb, `tg_app/chats/${chatId}`));
-                    if (!groupSnap.exists()) return;
-                    const groupData = groupSnap.val();
-                    const memberUsernames = Object.keys(groupData.members || {});
-                    const updates = {};
-
-                    for (const uname of memberUsernames) {
-                        const isSender = uname === me.username;
-                        let nextUnread = 0;
-                        if (!isSender) {
-                            const memberChatSnap = await get(ref(rtdb, `tg_app/user_chats/${uname}/${chatId}/unreadCount`));
-                            nextUnread = (memberChatSnap.exists() ? (memberChatSnap.val() || 0) : 0) + 1;
-                        }
-
-                        updates[`tg_app/user_chats/${uname}/${chatId}`] = {
-                            chatId,
-                            type: 'group',
-                            title: groupData.title || meta.title || 'Grup',
-                            photoUrl: groupData.photoUrl || '',
-                            lastMessage: `${me.displayName}: ${lastMessageText}`,
-                            lastTime: timestamp,
-                            unreadCount: nextUnread
-                        };
-                    }
-
-                    await update(ref(rtdb), updates);
-                }
-            } catch (err) {
-                console.error('Gagal menyinkronkan riwayat obrolan:', err);
-            }
-        }
-
-        // --- FOTO TIMER & FILE 1 JAM (MAKS 1 MB) ---
         function formatFileSize(bytes) {
             if (!bytes || bytes <= 0) return '0 B';
-            if (bytes < 1024) return `${bytes} B`;
-            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+            const units = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+            return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
         }
 
         function readFileAsDataUrl(file) {
@@ -3968,12 +4057,138 @@
             });
         }
 
+        async function syncChatHistoryForParticipants(chatId, lastMessagePreview, timestamp) {
+            const meta = state.activeChatMeta;
+            const me = state.currentUser;
+            if (!meta || !me || meta.type === 'anonymous' || meta.type === 'gemini') return;
+
+            try {
+                if (meta.type === 'private' && meta.peerUsername) {
+                    const peerUsername = meta.peerUsername;
+                    const peerInfo = state.allUsersMap[peerUsername] || {};
+                    const peerUnreadRef = ref(rtdb, `tg_app/user_chats/${peerUsername}/${chatId}/unreadCount`);
+                    let currentUnread = 0;
+                    try {
+                        const snap = await get(peerUnreadRef);
+                        if (snap.exists()) currentUnread = Number(snap.val()) || 0;
+                    } catch (e) {}
+
+                    const updates = {};
+                    updates[`tg_app/user_chats/${me.username}/${chatId}`] = {
+                        chatId,
+                        type: 'private',
+                        peerUsername,
+                        title: peerInfo.displayName || peerUsername,
+                        lastMessage: lastMessagePreview,
+                        lastTime: timestamp,
+                        unreadCount: 0
+                    };
+                    updates[`tg_app/user_chats/${peerUsername}/${chatId}`] = {
+                        chatId,
+                        type: 'private',
+                        peerUsername: me.username,
+                        title: me.displayName || me.username,
+                        lastMessage: lastMessagePreview,
+                        lastTime: timestamp,
+                        unreadCount: currentUnread + 1
+                    };
+                    await update(ref(rtdb), updates);
+                } else if (meta.type === 'group') {
+                    const chatSnap = await get(ref(rtdb, `tg_app/chats/${chatId}`));
+                    if (!chatSnap.exists()) return;
+                    const groupData = chatSnap.val();
+                    const members = Object.keys(groupData.members || {});
+                    const updates = {};
+
+                    for (const memberUname of members) {
+                        let unread = 0;
+                        if (memberUname !== me.username) {
+                            try {
+                                const uSnap = await get(ref(rtdb, `tg_app/user_chats/${memberUname}/${chatId}/unreadCount`));
+                                if (uSnap.exists()) unread = (Number(uSnap.val()) || 0) + 1;
+                                else unread = 1;
+                            } catch (e) {
+                                unread = 1;
+                            }
+                        }
+                        updates[`tg_app/user_chats/${memberUname}/${chatId}`] = {
+                            chatId,
+                            type: 'group',
+                            title: groupData.title,
+                            photoUrl: groupData.photoUrl || '',
+                            lastMessage: `${me.displayName}: ${lastMessagePreview}`,
+                            lastTime: timestamp,
+                            unreadCount: unread
+                        };
+                    }
+                    await update(ref(rtdb), updates);
+                }
+            } catch (err) {
+                console.error('Gagal menyinkronkan riwayat obrolan:', err);
+            }
+        }
+
+        async function sendTextMessage(text) {
+            const trimmed = text.trim();
+            if (!trimmed || !state.activeChatId || !state.currentUser) return;
+
+            if (state.activeChatMeta?.type === 'gemini') {
+                await handleSendGeminiMessage(trimmed);
+                return;
+            }
+
+            const chatId = state.activeChatId;
+            const me = state.currentUser;
+
+            // Mode Edit Pesan
+            if (state.editingMessage && state.editingMessage.id) {
+                const targetMsgId = state.editingMessage.id;
+                dom.messageInput.value = '';
+                clearEditState();
+                sendTypingState(false);
+
+                try {
+                    await update(ref(rtdb, `tg_app/messages/${chatId}/${targetMsgId}`), {
+                        text: trimmed,
+                        edited: true
+                    });
+                } catch (err) {
+                    console.error('Gagal mengedit pesan:', err);
+                }
+                return;
+            }
+
+            const replyPayload = state.replyingTo ? { ...state.replyingTo } : false;
+            dom.messageInput.value = '';
+            clearReplyState();
+            clearEditState();
+            sendTypingState(false);
+
+            try {
+                const now = Date.now();
+                const newMsgRef = push(ref(rtdb, `tg_app/messages/${chatId}`));
+                await set(newMsgRef, {
+                    type: 'text',
+                    senderUsername: me.username,
+                    senderName: me.displayName,
+                    text: trimmed,
+                    replyTo: replyPayload,
+                    read: false,
+                    clientTime: now
+                });
+
+                await syncChatHistoryForParticipants(chatId, trimmed, now);
+            } catch (err) {
+                console.error('Gagal mengirim pesan:', err);
+            }
+        }
+
         async function sendTimedDocumentFile(file) {
             if (!state.activeChatId || !state.currentUser || !file) return;
 
-            const MAX_FILE_BYTES = 1024 * 1024; // 1 MB
-            if (file.size > MAX_FILE_BYTES) {
-                appendSystemMessage(`Gagal mengirim "${file.name}": Ukuran file (${formatFileSize(file.size)}) melebihi batas maksimal 1 MB.`);
+            const maxBytes = 1024 * 1024; // 1 MB
+            if (file.size > maxBytes) {
+                appendSystemMessage(`Ukuran file "${file.name}" (${formatFileSize(file.size)}) melebihi batas maksimal 1 MB.`);
                 return;
             }
 
@@ -4539,6 +4754,19 @@
             });
             dom.sidebarStopAnonBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(false));
             dom.anonClearChatBtn.addEventListener('click', promptDeleteCurrentChat);
+            dom.geminiClearChatBtn.addEventListener('click', () => {
+                if (!state.currentUser) return;
+                state.geminiHistory = [];
+                saveGeminiHistoryToSession();
+                renderGeminiConversation();
+            });
+            dom.openGeminiChatBtn.addEventListener('click', () => {
+                openChatRoom({
+                    chatId: 'gemini_ai_room',
+                    type: 'gemini',
+                    title: 'Gemini AI'
+                });
+            });
             dom.anonNextBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(true));
             dom.anonStopBtn.addEventListener('click', () => stopOrLeaveAnonymousSession(false));
 
