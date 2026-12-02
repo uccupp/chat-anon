@@ -248,6 +248,192 @@
         .typing-dot:nth-child(2) { animation: typingBounce 1.4s infinite ease-in-out 0.2s; }
         .typing-dot:nth-child(3) { animation: typingBounce 1.4s infinite ease-in-out 0.4s; }
     </style>
+
+    <style id="cross-device-responsive-fixes">
+        /* Fondasi layout: cegah overflow horizontal dan gunakan tinggi viewport dinamis */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { width: 100%; min-width: 0; min-height: 100%; }
+        body { min-height: 100vh; min-height: 100dvh; }
+        img, video, canvas, svg { max-width: 100%; }
+        input, textarea, select, button { max-width: 100%; font: inherit; }
+        button { touch-action: manipulation; }
+        .min-w-0 { min-width: 0 !important; }
+        .break-anywhere, #messages-container, #messages-container * {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Login: kartu dapat discroll pada layar pendek, jam tidak menutupi konten */
+        #auth-view {
+            min-height: 100vh;
+            min-height: 100dvh;
+            align-items: flex-start;
+            padding-top: max(5.25rem, env(safe-area-inset-top));
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+        #auth-view > .relative.z-10 {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+        #auth-view .login-card-surface {
+            width: 100%;
+            padding: clamp(1rem, 4vw, 2rem);
+        }
+        #login-analog-clock { width: 2.25rem; height: 2.25rem; }
+        #auth-view > .fixed {
+            top: max(.5rem, env(safe-area-inset-top));
+            right: max(.5rem, env(safe-area-inset-right));
+            padding: .45rem .65rem;
+        }
+
+        /* Messenger: panel fleksibel, setiap area scroll secara mandiri */
+        #messenger-view {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+        #sidebar-panel {
+            width: min(24rem, 100%);
+            max-width: 100%;
+            min-width: 0;
+            height: 100%;
+            min-height: 0;
+        }
+        #chat-main-panel {
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #messages-container {
+            min-width: 0;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        #active-room-container { min-width: 0; min-height: 0; }
+        #chat-input-form { min-width: 0; }
+        #message-input { min-width: 0; }
+
+        /* Modal selalu berada dalam viewport dan kontennya bisa discroll */
+        body > [id$="-modal"],
+        body > [id$="-overlay"] {
+            max-height: 100vh;
+            max-height: 100dvh;
+        }
+        body > [id$="-modal"] > :first-child,
+        body > [id$="-overlay"] > :first-child {
+            max-height: calc(100vh - 2rem);
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        @media (max-width: 767px) {
+            body { overflow: hidden; }
+            #auth-view { padding-left: .75rem; padding-right: .75rem; }
+            #auth-view .login-card-surface { border-radius: 1.25rem; }
+            #auth-view > .fixed { gap: .4rem; }
+            #auth-view #login-digital-date { max-width: 7.5rem; }
+
+            #messenger-view { position: relative; }
+            #sidebar-panel {
+                width: 100%;
+                max-width: 100%;
+                flex: 1 1 100%;
+                border-right: 0;
+            }
+            /* Panel chat tampil hanya setelah ruang obrolan dibuka */
+            #chat-main-panel { display: none; width: 100%; flex: 1 1 100%; }
+            #chat-main-panel.mobile-chat-open { display: flex !important; }
+            #sidebar-panel.hidden { display: none !important; }
+
+            #chat-main-panel header {
+                min-height: 3.5rem;
+                height: auto;
+                padding-top: max(.5rem, env(safe-area-inset-top));
+                padding-bottom: .5rem;
+                gap: .35rem;
+            }
+            #chat-main-panel header > div:last-child {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                max-width: 52%;
+                gap: .25rem;
+            }
+            #chat-main-panel header > div:last-child button {
+                padding: .4rem .5rem;
+                font-size: .68rem;
+                line-height: 1.15;
+            }
+            #room-title { font-size: .9rem; }
+            #room-subtitle { font-size: .68rem; }
+
+            #messages-container {
+                padding-left: .65rem;
+                padding-right: .65rem;
+                padding-top: .75rem;
+                padding-bottom: .75rem;
+            }
+            #chat-input-form {
+                padding-left: max(.5rem, env(safe-area-inset-left));
+                padding-right: max(.5rem, env(safe-area-inset-right));
+                padding-bottom: max(.5rem, env(safe-area-inset-bottom));
+                gap: .35rem;
+            }
+            #chat-input-form > button { padding: .6rem; }
+            #chat-input-form > div.flex-1 { min-width: 0; }
+            #message-input { font-size: 16px; } /* cegah auto-zoom iOS */
+            #empty-chat-placeholder { padding: 1rem; }
+            #home-robot-card { max-width: 100%; padding: 1.1rem; }
+            #empty-chat-placeholder > div:last-child {
+                max-width: 100%;
+                white-space: normal;
+                line-height: 1.5;
+            }
+
+            /* Daftar panjang dan label tidak mendorong lebar layar */
+            #stories-horizontal-list,
+            #chat-history-list,
+            #friends-list-container,
+            #incoming-requests-list { min-width: 0; max-width: 100%; }
+            #sidebar-panel * { min-width: 0; }
+        }
+
+        @media (max-width: 380px) {
+            #auth-view > .relative.z-10 { max-width: 100%; }
+            #auth-view .login-card-surface { padding: 1rem; }
+            #auth-view > .fixed { transform: scale(.9); transform-origin: top right; }
+            #chat-main-panel header { padding-left: .45rem; padding-right: .45rem; }
+            #chat-main-panel header > div:last-child { max-width: 48%; }
+            #chat-main-panel header > div:last-child button { padding: .35rem; }
+            #room-avatar { width: 2.25rem; height: 2.25rem; }
+        }
+
+        @media (min-width: 768px) {
+            #sidebar-panel { width: clamp(18rem, 27vw, 24rem); }
+            #chat-main-panel { display: flex !important; }
+        }
+
+        @media (max-height: 620px) {
+            #auth-view { align-items: flex-start; }
+            #auth-view .login-card-surface { padding-top: 1rem; padding-bottom: 1rem; }
+            #mini-robot-wrap { transform: scale(.82); transform-origin: top center; margin-bottom: -.6rem; }
+            #auth-view .login-card-surface > .text-center { margin-bottom: .65rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
 </head>
 <body class="bg-slate-100 dark:bg-[#050811] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-hidden h-screen flex items-center justify-center">
 
@@ -4304,6 +4490,7 @@
 
             if (window.innerWidth < 768) {
                 dom.sidebarPanel.classList.add('hidden');
+                dom.chatMainPanel.classList.add('mobile-chat-open');
             }
 
             const isGroup = meta.type === 'group';
@@ -5664,6 +5851,7 @@
                 state.activeChatId = null;
                 state.activeChatMeta = null;
                 dom.sidebarPanel.classList.remove('hidden');
+                dom.chatMainPanel.classList.remove('mobile-chat-open');
                 dom.activeRoomContainer.classList.add('hidden');
                 dom.activeRoomContainer.classList.remove('flex');
                 dom.emptyChatPlaceholder.classList.remove('hidden');
