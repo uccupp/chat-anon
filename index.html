@@ -761,6 +761,9 @@
 
                     <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">Ucup Messenger</h1>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pesan pribadi, grup, panggilan suara & video</p>
+                    <button type="button" id="open-app-info" class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1.5 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/20 transition-colors" aria-haspopup="dialog" aria-controls="app-info-modal">
+                        <span aria-hidden="true">ⓘ</span> Tentang Aplikasi & Aturan
+                    </button>
                 </div>
 
                 <!-- Tab Switcher Masuk / Daftar -->
@@ -811,8 +814,13 @@
                 </div>
             </div>
 
-            <!-- Informasi aplikasi dan aturan komunitas di luar kartu login -->
-            <section class="mx-auto mt-5 w-full max-w-2xl space-y-3" aria-label="Informasi dan aturan Ucup Messenger">
+            <!-- Informasi aplikasi dan aturan dibuka sebagai panel sematan, tanpa scroll halaman -->
+            <section id="app-info-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-slate-950/75 p-3 sm:p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="app-info-title" aria-label="Informasi dan aturan Ucup Messenger"> 
+                <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto space-y-3 rounded-2xl border border-slate-700/70 bg-slate-950 p-3 sm:p-5 shadow-2xl">
+                    <div class="sticky top-0 z-10 -mx-1 flex items-center justify-between gap-3 border-b border-slate-700/70 bg-slate-950/95 px-1 pb-3 backdrop-blur">
+                        <h2 id="app-info-title" class="text-sm font-bold text-white">Tentang Aplikasi & Aturan</h2>
+                        <button type="button" id="close-app-info" class="shrink-0 rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700" aria-label="Tutup informasi">Tutup ✕</button>
+                    </div>
                 <div class="rounded-2xl border border-slate-700/60 bg-slate-900/80 p-4 sm:p-5 text-slate-200 shadow-xl backdrop-blur-md">
                     <div class="flex items-center gap-2 mb-2">
                         <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">✦</span>
@@ -848,6 +856,7 @@
                         <a href="https://jdih.komdigi.go.id/produk_hukum/view/id/884/t/undangundang%2Bnomor%2B1%2Btahun%2B2024"
                            target="_blank" rel="noopener noreferrer" class="text-sky-300 underline underline-offset-2">Baca UU No. 1 Tahun 2024</a>.
                     </p>
+                </div>
                 </div>
             </section>
         </div>
@@ -3788,7 +3797,26 @@
             const isMine = msg.senderUsername === state.currentUser?.username;
             const wrapper = document.createElement('div');
             wrapper.setAttribute('data-msg-id', msg.id);
-            wrapper.className = `msg-animate flex flex-col max-w-[82%] sm:max-w-[70%] ${isMine ? 'self-end items-end' : 'self-start items-start'}`;
+            wrapper.className = `msg-animate flex items-end gap-2 w-fit max-w-[94%] sm:max-w-[82%] ${isMine ? 'self-end flex-row-reverse' : 'self-start flex-row'}`;
+
+            // Foto profil di samping bubble; privasi foto tetap mengikuti aturan pertemanan.
+            const senderUser = isMine
+                ? state.currentUser
+                : (state.allUsersMap[msg.senderUsername] || {
+                    username: msg.senderUsername || '',
+                    displayName: msg.senderName || msg.senderUsername || 'Pengguna'
+                });
+            const avatarLabel = isMine
+                ? (state.currentUser?.displayName || state.currentUser?.username || 'Saya')
+                : (senderUser.displayName || msg.senderName || msg.senderUsername || 'Pengguna');
+            const avatarContent = state.activeChatMeta?.type === 'anonymous'
+                ? '?'
+                : renderUserAvatarWithPrivacy(senderUser, avatarLabel);
+            const avatarHtml = `
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 overflow-hidden bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-100 text-[10px] font-bold flex items-center justify-center border border-black/5 dark:border-white/10 shadow-sm" title="${escapeHTML(avatarLabel)}">
+                    ${avatarContent}
+                </div>
+            `;
 
             const bubbleBg = isMine
                 ? 'bg-tg-lightBubbleSent dark:bg-tg-darkBubbleSent text-slate-900 dark:text-slate-100 rounded-2xl rounded-br-xs'
@@ -3857,7 +3885,8 @@
                 : '';
 
             wrapper.innerHTML = `
-                <div class="group relative px-3.5 py-2 shadow-xs ${bubbleBg}">
+                ${avatarHtml}
+                <div class="group relative min-w-0 max-w-[calc(100%-2.5rem)] px-3.5 py-2 shadow-xs ${bubbleBg}">
                     ${senderHeader}
                     ${replyBlock}
                     ${bodyHtml}
@@ -3866,7 +3895,7 @@
                         <span>${formatTime(msg.clientTime)}</span>
                         ${readTick}
                     </div>
-                    <div class="hidden group-hover:flex items-center gap-1 mt-1 pt-1 border-t border-black/10 dark:border-white/10 text-[10px]">
+                    <div class="flex sm:hidden sm:group-hover:flex items-center gap-1 mt-1 pt-1 border-t border-black/10 dark:border-white/10 text-[10px]">
                         <button type="button" class="msg-reply-btn px-1.5 py-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 font-medium">Balas</button>
                         ${isMine && (!msg.type || msg.type === 'text') ? '<button type="button" class="msg-edit-btn px-1.5 py-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 font-medium">Edit</button>' : ''}
                         <button type="button" class="msg-delete-btn px-1.5 py-0.5 rounded hover:bg-red-500/20 text-red-400 font-medium">Hapus</button>
@@ -4842,6 +4871,28 @@
                 });
             });
         }
+
+        // Panel informasi aplikasi: tampil sebagai overlay agar tidak perlu scroll halaman login.
+        const appInfoModal = document.getElementById('app-info-modal');
+        const openAppInfoBtn = document.getElementById('open-app-info');
+        const closeAppInfoBtn = document.getElementById('close-app-info');
+        const closeAppInfo = () => {
+            appInfoModal?.classList.add('hidden');
+            appInfoModal?.classList.remove('flex');
+            openAppInfoBtn?.focus();
+        };
+        openAppInfoBtn?.addEventListener('click', () => {
+            appInfoModal?.classList.remove('hidden');
+            appInfoModal?.classList.add('flex');
+            closeAppInfoBtn?.focus();
+        });
+        closeAppInfoBtn?.addEventListener('click', closeAppInfo);
+        appInfoModal?.addEventListener('click', (event) => {
+            if (event.target === appInfoModal) closeAppInfo();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && appInfoModal && !appInfoModal.classList.contains('hidden')) closeAppInfo();
+        });
 
         // Bootstrap Aplikasi
         if (localStorage.getItem('tg_theme') === 'light') {
