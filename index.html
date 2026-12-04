@@ -1767,7 +1767,6 @@
     <!-- ==================== FIREBASE REALTIME DATABASE + WEBRTC ENGINE ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
         import {
             getDatabase,
             ref,
@@ -1795,7 +1794,6 @@
 
         const app = initializeApp(firebaseConfig);
         const rtdb = getDatabase(app);
-        const storage = getStorage(app);
 
         // --- STATE APLIKASI ---
         const state = {
@@ -4731,68 +4729,10 @@
                 dom.editProfileModal.classList.add('hidden');
             });
 
-            // Kompres foto statis grup otomatis hingga <= 500 KB. GIF dipertahankan utuh.
-            // Hasil berupa Blob, bukan Base64, agar lebih hemat memori dan lebih cepat diunggah.
-            async function compressGroupPhoto(file, targetBytes = 500 * 1024) {
-                if (!file || !file.type?.startsWith('image/')) throw new Error('Pilih berkas gambar yang valid.');
-                if (file.type.toLowerCase() === 'image/gif' || file.size <= targetBytes) return file;
-                const objectUrl = URL.createObjectURL(file);
-                try {
-                    const img = new Image();
-                    await new Promise((resolve, reject) => {
-                        img.onload = resolve;
-                        img.onerror = () => reject(new Error('Format foto tidak dapat diproses.'));
-                        img.src = objectUrl;
-                    });
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    if (!ctx) throw new Error('Browser tidak mendukung kompresi foto.');
-                    let scale = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
-                    let quality = 0.78;
-                    let output = null;
-                    for (let attempt = 0; attempt < 14; attempt++) {
-                        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-                        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-                        ctx.clearRect(0, 0, canvas.width, canvas.height);
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        output = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
-                        if (output && output.size <= targetBytes) break;
-                        if (quality > 0.48) quality -= 0.10;
-                        else scale *= 0.78;
-                    }
-                    if (!output || output.size > targetBytes) throw new Error('Foto tidak dapat dikompres hingga 500 KB.');
-                    return output;
-                } finally {
-                    URL.revokeObjectURL(objectUrl);
-                }
-            }
-
-            // Upload Blob/File langsung (tanpa konversi Base64/fetch) dengan progress nyata.
-            // Upload resumable lebih stabil untuk GIF besar dan koneksi yang tidak konsisten.
-            function uploadGroupPhotoData(photoBlob, groupId, onProgress = () => {}) {
-                if (!photoBlob) return Promise.resolve('');
-                if (!(photoBlob instanceof Blob)) return Promise.reject(new Error('Data foto grup tidak valid. Silakan pilih ulang foto.'));
-                const mime = photoBlob.type || 'image/jpeg';
-                const extension = mime.includes('gif') ? 'gif' : mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
-                const safeGroupId = String(groupId).replace(/[^a-zA-Z0-9_-]/g, '_');
-                const fileRef = storageRef(storage, `group_photos/${safeGroupId}_${Date.now()}.${extension}`);
-                return new Promise((resolve, reject) => {
-                    const task = uploadBytesResumable(fileRef, photoBlob, { contentType: mime, cacheControl: 'public,max-age=31536000' });
-                    task.on('state_changed', snapshot => {
-                        const percent = snapshot.totalBytes ? Math.round(snapshot.bytesTransferred / snapshot.totalBytes * 100) : 0;
-                        onProgress(percent, snapshot.bytesTransferred, snapshot.totalBytes);
-                    }, reject, async () => {
-                        try { resolve(await getDownloadURL(task.snapshot.ref)); }
-                        catch (error) { reject(error); }
-                    });
-                });
-            }
-
             // Create Group Modal
             const openCreateGroupModal = () => {
                 state.selectedGroupMembers.clear();
                 state.draftCreateGroupPhoto = '';
-                if (state.draftCreateGroupPhotoPreview) { URL.revokeObjectURL(state.draftCreateGroupPhotoPreview); state.draftCreateGroupPhotoPreview = ''; }
                 dom.groupNameInput.value = '';
                 dom.groupMemberFilter.value = '';
                 dom.groupModalError.classList.add('hidden');
@@ -4807,26 +4747,19 @@
             dom.cancelGroupBtn?.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
             dom.groupMemberFilter?.addEventListener('input', renderGroupUsersChecklist);
             dom.selectCreateGroupPhotoBtn?.addEventListener('click', () => dom.createGroupPhotoInput.click());
-            dom.createGroupPhotoInput?.addEventListener('change', async (e) => {
+            dom.createGroupPhotoInput?.addEventListener('change', (e) => {
                 const file = e.target.files?.[0];
                 if (!file) return;
-                try {
-                    const photoBlob = await compressGroupPhoto(file);
-                    state.draftCreateGroupPhoto = photoBlob;
-                    if (state.draftCreateGroupPhotoPreview) URL.revokeObjectURL(state.draftCreateGroupPhotoPreview);
-                    state.draftCreateGroupPhotoPreview = URL.createObjectURL(photoBlob);
-                    dom.createGroupAvatarPreview.innerHTML = `<img src="${state.draftCreateGroupPhotoPreview}" class="w-full h-full object-cover">`;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.draftCreateGroupPhoto = ev.target.result;
+                    dom.createGroupAvatarPreview.innerHTML = `<img src="${ev.target.result}" class="w-full h-full object-cover">`;
                     dom.removeCreateGroupPhotoBtn.classList.remove('hidden');
-                } catch (err) {
-                    console.error('Kompresi foto grup gagal:', err);
-                    alert(err.message || 'Foto gagal diproses.');
-                } finally {
-                    e.target.value = '';
-                }
+                };
+                reader.readAsDataURL(file);
             });
             dom.removeCreateGroupPhotoBtn?.addEventListener('click', () => {
                 state.draftCreateGroupPhoto = '';
-                if (state.draftCreateGroupPhotoPreview) { URL.revokeObjectURL(state.draftCreateGroupPhotoPreview); state.draftCreateGroupPhotoPreview = ''; }
                 dom.createGroupAvatarPreview.innerHTML = 'GR';
                 dom.removeCreateGroupPhotoBtn.classList.add('hidden');
             });
@@ -4849,27 +4782,11 @@
                     members[u] = 'member';
                 });
                 const now = Date.now();
-                let uploadedGroupPhotoUrl = '';
-                try {
-                    if (state.draftCreateGroupPhoto) {
-                        dom.submitCreateGroupBtn.disabled = true;
-                        dom.groupModalError.textContent = 'Mengunggah foto grup: 0%';
-                        dom.groupModalError.classList.remove('hidden');
-                        uploadedGroupPhotoUrl = await uploadGroupPhotoData(state.draftCreateGroupPhoto, groupId, (percent) => { dom.groupModalError.textContent = `Mengunggah foto grup: ${percent}%`; });
-                    }
-                } catch (uploadError) {
-                    console.error('Upload foto grup gagal:', uploadError);
-                    dom.groupModalError.textContent = 'Foto grup gagal diunggah ke Firebase Storage. Periksa konfigurasi dan aturan Storage.';
-                    dom.groupModalError.classList.remove('hidden');
-                    if (dom.submitCreateGroupBtn) dom.submitCreateGroupBtn.disabled = false;
-                    return;
-                }
-                if (dom.submitCreateGroupBtn) dom.submitCreateGroupBtn.disabled = false;
                 const updates = {
                     [`tg_app/groups/${groupId}`]: {
                         id: groupId,
                         name,
-                        photoUrl: uploadedGroupPhotoUrl,
+                        photoUrl: state.draftCreateGroupPhoto || '',
                         createdBy: me,
                         createdAt: now,
                         members
@@ -4879,7 +4796,7 @@
                     updates[`tg_app/user_chats/${m}/${groupId}`] = {
                         type: 'group',
                         title: name,
-                        photoUrl: uploadedGroupPhotoUrl,
+                        photoUrl: state.draftCreateGroupPhoto || '',
                         lastMessage: 'Grup dibuat',
                         lastSender: me,
                         updatedAt: now
@@ -4891,7 +4808,7 @@
                     chatId: groupId,
                     type: 'group',
                     title: name,
-                    photoUrl: uploadedGroupPhotoUrl
+                    photoUrl: state.draftCreateGroupPhoto || ''
                 });
             });
 
@@ -4954,36 +4871,49 @@
                 }
                 dom.manageGroupPhotoInput?.click();
             });
-            dom.manageGroupPhotoInput?.addEventListener('change', async (e) => {
+            dom.manageGroupPhotoInput?.addEventListener('change', (e) => {
                 const file = e.target.files?.[0];
                 if (!file) return;
-                try {
-                    if (!file.type.startsWith('image/')) throw new Error('Pilih berkas gambar yang valid.');
-                    const compressedPhotoData = await compressGroupPhoto(file, 500 * 1024);
+                if (!file.type.startsWith('image/')) {
+                    showGroupFeedback('Pilih berkas gambar yang valid.', true);
+                    e.target.value = '';
+                    return;
+                }
+                if (file.size > 1.5 * 1024 * 1024) {
+                    showGroupFeedback('Ukuran foto maksimal 1.5 MB.', true);
+                    e.target.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    const photoUrl = ev.target?.result;
                     const g = state.activeGroupData;
                     const chatId = state.activeChatId;
-                    if (!compressedPhotoData || !g || !chatId || !currentGroupIsAdmin()) return;
-                    showGroupFeedback('Mengunggah foto grup: 0%');
-                    const photoUrl = await uploadGroupPhotoData(compressedPhotoData, chatId, (percent) => showGroupFeedback(`Mengunggah foto grup: ${percent}%`));
-                    const updates = { [`tg_app/groups/${chatId}/photoUrl`]: photoUrl };
-                    Object.keys(g.members || {}).forEach((u) => {
-                        updates[`tg_app/user_chats/${u}/${chatId}/photoUrl`] = photoUrl;
-                    });
-                    await update(ref(rtdb), updates);
-                    g.photoUrl = photoUrl;
-                    if (state.activeChatMeta) state.activeChatMeta.photoUrl = photoUrl;
-                    dom.manageGroupAvatarPreview.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
-                    dom.removeGroupPhotoBtn?.classList.remove('hidden');
-                    dom.roomAvatarText.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
-                    showGroupFeedback(file.type.toLowerCase() === 'image/gif'
-                        ? 'GIF berhasil diunggah ke penyimpanan. Animasi asli tetap dipertahankan.'
-                        : (file.size > 500 * 1024 ? 'Foto berhasil dikompres otomatis hingga maksimal 500 KB dan diperbarui.' : 'Foto grup berhasil diperbarui.'));
-                } catch (err) {
-                    console.error('Update foto grup gagal:', err);
-                    showGroupFeedback(err.message || 'Foto gagal disimpan. Periksa koneksi dan izin database.', true);
-                } finally {
+                    if (!photoUrl || !g || !chatId || !currentGroupIsAdmin()) return;
+                    try {
+                        const updates = { [`tg_app/groups/${chatId}/photoUrl`]: photoUrl };
+                        Object.keys(g.members || {}).forEach((u) => {
+                            updates[`tg_app/user_chats/${u}/${chatId}/photoUrl`] = photoUrl;
+                        });
+                        await update(ref(rtdb), updates);
+                        g.photoUrl = photoUrl;
+                        if (state.activeChatMeta) state.activeChatMeta.photoUrl = photoUrl;
+                        dom.manageGroupAvatarPreview.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
+                        dom.removeGroupPhotoBtn?.classList.remove('hidden');
+                        dom.roomAvatarText.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
+                        showGroupFeedback('Foto grup berhasil diperbarui.');
+                    } catch (err) {
+                        console.error('Update foto grup gagal:', err);
+                        showGroupFeedback('Foto gagal disimpan. Periksa koneksi, izin database, dan ukuran foto.', true);
+                    } finally {
+                        e.target.value = '';
+                    }
+                };
+                reader.onerror = () => {
+                    showGroupFeedback('Berkas foto tidak dapat dibaca.', true);
                     e.target.value = '';
-                }
+                };
+                reader.readAsDataURL(file);
             });
             dom.removeGroupPhotoBtn?.addEventListener('click', async () => {
                 const g = state.activeGroupData;
