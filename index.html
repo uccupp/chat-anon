@@ -318,6 +318,21 @@
         .typing-dot:nth-child(1) { animation: typingBounce 1.4s infinite ease-in-out; }
         .typing-dot:nth-child(2) { animation: typingBounce 1.4s infinite ease-in-out 0.2s; }
         .typing-dot:nth-child(3) { animation: typingBounce 1.4s infinite ease-in-out 0.4s; }
+
+        /* Menu percakapan dan swipe balas */
+        .msg-action-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:60;min-width:132px;padding:5px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:#18202c;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+        .msg-action-menu button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:12px;color:#e2e8f0}
+        .msg-action-menu button:hover{background:rgba(148,163,184,.15)}
+        .msg-more-btn{width:25px;height:25px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.08);font-size:17px;line-height:1}
+        .msg-swipe-hint{transition:transform .18s ease}
+        #app-overflow-menu{position:fixed;z-index:150;top:4.5rem;right:.75rem;width:220px;padding:7px;border:1px solid rgba(148,163,184,.2);border-radius:16px;background:#18202c;box-shadow:0 18px 45px rgba(0,0,0,.35);color:#e2e8f0}
+        #app-overflow-menu button{display:flex;width:100%;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;text-align:left;font-size:13px}
+        #app-overflow-menu button:hover{background:rgba(148,163,184,.13)}
+        #app-settings-panel{position:fixed;inset:0;z-index:160;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,.72);backdrop-filter:blur(5px)}
+        #app-settings-panel.open{display:flex}
+        #app-settings-panel .settings-card{width:min(100%,420px);border:1px solid rgba(148,163,184,.22);border-radius:20px;background:#18202c;color:#e2e8f0;padding:18px;box-shadow:0 20px 55px rgba(0,0,0,.4)}
+        @media(max-width:767px){.msg-action-menu{position:fixed;right:12px;top:auto;min-width:150px}}
+
     </style>
 
     <style id="cross-device-responsive-fixes">
@@ -891,6 +906,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
                         </svg>
                     </button>
+                    <button type="button" id="app-more-menu-btn" title="Menu lainnya" aria-label="Menu lainnya" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-tg-darkHover transition-colors">⋮</button>
                     <button type="button" id="logout-btn" title="Keluar Akun" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-red-500/10 hover:text-red-500 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
@@ -1490,6 +1506,12 @@
             </div>
 
             <div id="manage-group-feedback" class="hidden px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-500"></div>
+            <div id="group-admin-settings" class="hidden space-y-2 rounded-xl border border-slate-200 dark:border-tg-darkBorder p-3">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Pengaturan Grup</label>
+                <input id="edit-group-name-input" type="text" maxlength="60" placeholder="Nama grup" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-tg-darkInput text-xs text-slate-900 dark:text-slate-100 border border-transparent focus:border-blue-500 focus:outline-none">
+                <button id="save-group-settings-btn" type="button" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Simpan Pengaturan</button>
+                <p class="text-[10px] text-slate-500">Hanya admin yang dapat mengubah pengaturan dan mengelola anggota.</p>
+            </div>
 
             <div class="space-y-2">
                 <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Tambah Anggota (@username)</label>
@@ -1511,9 +1533,10 @@
             </div>
 
             <div class="pt-2 border-t border-slate-200 dark:border-tg-darkBorder flex items-center justify-between gap-2">
-                <button type="button" id="trigger-delete-group-btn" class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
-                    Hapus Grup
-                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="leave-group-btn" class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 text-xs font-semibold transition-colors">Keluar Grup</button>
+                    <button type="button" id="trigger-delete-group-btn" class="hidden px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">Hapus Grup</button>
+                </div>
                 <button type="button" id="done-members-modal-btn" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-tg-darkInput hover:bg-slate-200 dark:hover:bg-tg-darkHover text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors">
                     Selesai
                 </button>
@@ -2056,6 +2079,10 @@
             changeGroupPhotoBtn: document.getElementById('change-group-photo-btn'),
             removeGroupPhotoBtn: document.getElementById('remove-group-photo-btn'),
             manageGroupFeedback: document.getElementById('manage-group-feedback'),
+            groupAdminSettings: document.getElementById('group-admin-settings'),
+            editGroupNameInput: document.getElementById('edit-group-name-input'),
+            saveGroupSettingsBtn: document.getElementById('save-group-settings-btn'),
+            leaveGroupBtn: document.getElementById('leave-group-btn'),
             addMemberSearchInput: document.getElementById('add-member-search-input'),
             addMemberCandidatesList: document.getElementById('add-member-candidates-list'),
             modalMembersCountLabel: document.getElementById('modal-members-count-label'),
@@ -3895,29 +3922,50 @@
                         <span>${formatTime(msg.clientTime)}</span>
                         ${readTick}
                     </div>
-                    <div class="flex sm:hidden sm:group-hover:flex items-center gap-1 mt-1 pt-1 border-t border-black/10 dark:border-white/10 text-[10px]">
-                        <button type="button" class="msg-reply-btn px-1.5 py-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 font-medium">Balas</button>
-                        ${isMine && (!msg.type || msg.type === 'text') ? '<button type="button" class="msg-edit-btn px-1.5 py-0.5 rounded hover:bg-black/10 dark:hover:bg-white/10 font-medium">Edit</button>' : ''}
-                        <button type="button" class="msg-delete-btn px-1.5 py-0.5 rounded hover:bg-red-500/20 text-red-400 font-medium">Hapus</button>
+                    <div class="flex justify-end mt-1">
+                        <button type="button" class="msg-more-btn" aria-label="Aksi pesan" title="Balas, edit, atau hapus">⋮</button>
                     </div>
                 </div>
             `;
 
-            wrapper.querySelector('.msg-reply-btn')?.addEventListener('click', () => {
-                setReplyState({
-                    id: msg.id,
-                    senderName: msg.senderName || msg.senderUsername,
-                    text: msg.text || 'Media'
+            const openMessageActions = () => {
+                document.querySelectorAll('.msg-action-menu').forEach(menu => menu.remove());
+                const menu = document.createElement('div');
+                menu.className = 'msg-action-menu';
+                menu.innerHTML = `<button type="button" data-action="reply">↩ Balas</button>
+                    ${isMine && (!msg.type || msg.type === 'text') ? '<button type="button" data-action="edit">✎ Edit pesan</button>' : ''}
+                    <button type="button" data-action="delete" style="color:#f87171">⌫ Hapus</button>`;
+                wrapper.querySelector('.msg-more-btn').parentElement.style.position = 'relative';
+                wrapper.querySelector('.msg-more-btn').parentElement.appendChild(menu);
+                menu.addEventListener('click', (event) => {
+                    const action = event.target.closest('button')?.dataset.action;
+                    if (!action) return;
+                    menu.remove();
+                    if (action === 'reply') setReplyState({id:msg.id,senderName:msg.senderName || msg.senderUsername,text:msg.text || 'Media'});
+                    if (action === 'edit') setEditState(msg);
+                    if (action === 'delete') openDeleteSingleMessageModal(msg);
                 });
-            });
+                setTimeout(() => document.addEventListener('click', function closeMenu(e) {
+                    if (!menu.contains(e.target)) { menu.remove(); document.removeEventListener('click', closeMenu); }
+                }, {once:true}), 0);
+            };
+            wrapper.querySelector('.msg-more-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openMessageActions(); });
 
-            wrapper.querySelector('.msg-edit-btn')?.addEventListener('click', () => {
-                setEditState(msg);
-            });
-
-            wrapper.querySelector('.msg-delete-btn')?.addEventListener('click', () => {
-                openDeleteSingleMessageModal(msg);
-            });
+            // Geser bubble ke kiri untuk langsung membalas, nyaman di layar sentuh.
+            let touchStartX = 0, touchStartY = 0;
+            wrapper.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) { touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY; }
+            }, {passive:true});
+            wrapper.addEventListener('touchend', e => {
+                if (!touchStartX || !e.changedTouches[0]) return;
+                const dx=e.changedTouches[0].clientX-touchStartX;
+                const dy=e.changedTouches[0].clientY-touchStartY;
+                if (dx < -55 && Math.abs(dx) > Math.abs(dy)*1.25) {
+                    setReplyState({id:msg.id,senderName:msg.senderName || msg.senderUsername,text:msg.text || 'Media'});
+                    wrapper.animate([{transform:'translateX(-12px)'},{transform:'translateX(0)'}],{duration:220});
+                }
+                touchStartX=0; touchStartY=0;
+            }, {passive:true});
 
             wrapper.querySelector('.vn-play-trigger')?.addEventListener('click', () => {
                 togglePlayVoiceNote(msg.id, msg.audioData, msg.durationSec);
@@ -4287,6 +4335,46 @@
 
         // --- INISIALISASI EVENT & STARTUP ---
         function initEventListeners() {
+            // Menu titik tiga ala aplikasi messenger: profil, pengaturan, dan developer.
+            const overflowMenu = document.createElement('div');
+            overflowMenu.id = 'app-overflow-menu';
+            overflowMenu.className = 'hidden';
+            overflowMenu.innerHTML = `<button type="button" data-menu="profile">👤 <span>Profil saya</span></button>
+                <button type="button" data-menu="settings">⚙️ <span>Pengaturan</span></button>
+                <div class="my-1 border-t border-slate-600/50"></div>
+                <a href="https://t.me/FTP_55L" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-3 rounded-xl text-sm hover:bg-white/10">✈️ <span>Telegram Developer</span></a>`;
+            document.body.appendChild(overflowMenu);
+            const settingsPanel = document.createElement('div');
+            settingsPanel.id = 'app-settings-panel';
+            settingsPanel.innerHTML = `<div class="settings-card">
+                <div class="flex items-center justify-between mb-4"><h2 class="font-bold text-base">Pengaturan</h2><button type="button" id="close-app-settings" class="rounded-lg px-3 py-1.5 bg-white/10">✕</button></div>
+                <div class="divide-y divide-slate-600/40">
+                    <button type="button" id="settings-theme-toggle" class="w-full text-left py-3 text-sm">🌗 Tampilan tema <span class="block text-xs opacity-60 mt-1">Beralih antara mode terang dan gelap</span></button>
+                    <button type="button" id="settings-notification-toggle" class="w-full text-left py-3 text-sm">🔔 Aktifkan notifikasi <span class="block text-xs opacity-60 mt-1">Izinkan pemberitahuan chat di perangkat</span></button>
+                    <a href="https://t.me/FTP_55L" target="_blank" rel="noopener noreferrer" class="block py-3 text-sm">✈️ Hubungi Telegram Developer — t.me/FTP_55L</a>
+                </div></div>`;
+            document.body.appendChild(settingsPanel);
+            const moreBtn = document.getElementById('app-more-menu-btn');
+            moreBtn?.addEventListener('click', (e) => { e.stopPropagation(); overflowMenu.classList.toggle('hidden'); });
+            overflowMenu.addEventListener('click', (e) => {
+                const item=e.target.closest('[data-menu]')?.dataset.menu;
+                if (!item) return;
+                overflowMenu.classList.add('hidden');
+                if (item === 'profile') dom.openProfileModalBtn?.click();
+                if (item === 'settings') settingsPanel.classList.add('open');
+            });
+            document.addEventListener('click', e => {
+                if (!overflowMenu.contains(e.target) && e.target !== moreBtn) overflowMenu.classList.add('hidden');
+            });
+            settingsPanel.querySelector('#close-app-settings').addEventListener('click',()=>settingsPanel.classList.remove('open'));
+            settingsPanel.addEventListener('click',e=>{if(e.target===settingsPanel)settingsPanel.classList.remove('open');});
+            settingsPanel.querySelector('#settings-theme-toggle').addEventListener('click',()=>document.getElementById('theme-toggle-btn')?.click());
+            settingsPanel.querySelector('#settings-notification-toggle').addEventListener('click',async()=>{
+                if (!('Notification' in window)) { alert('Browser ini tidak mendukung notifikasi.'); return; }
+                const permission=await Notification.requestPermission();
+                alert(permission==='granted'?'Notifikasi berhasil diizinkan.':'Izin notifikasi belum diberikan.');
+            });
+
             // Jam Realtime
             const updateClocks = () => {
                 const now = new Date();
@@ -4724,28 +4812,171 @@
                 });
             });
 
-            // Group Members Modal
-            dom.groupInfoBtn?.addEventListener('click', () => {
-                if (!state.activeGroupData) return;
+            // Group Members Modal: sistem admin seperti Telegram
+            function currentGroupIsAdmin() {
+                const me = state.currentUser?.username;
+                return !!(state.activeGroupData?.members?.[me] === 'admin');
+            }
+            function showGroupFeedback(message, isError = false) {
+                dom.manageGroupFeedback.textContent = message;
+                dom.manageGroupFeedback.classList.remove('hidden', 'text-emerald-500', 'text-red-500');
+                dom.manageGroupFeedback.classList.add(isError ? 'text-red-500' : 'text-emerald-500');
+            }
+            async function refreshGroupManagement() {
                 const g = state.activeGroupData;
+                if (!g || !state.activeChatId) return;
+                const admin = currentGroupIsAdmin();
+                const members = Object.keys(g.members || {});
                 dom.modalGroupTitle.textContent = g.name || 'Kelola Grup';
                 dom.manageGroupNameLabel.textContent = g.name || 'Grup';
                 dom.manageGroupAvatarPreview.innerHTML = renderAvatarContent(g.photoUrl, g.name);
-                const members = Object.keys(g.members || {});
+                dom.editGroupNameInput.value = g.name || '';
+                dom.groupAdminSettings.classList.toggle('hidden', !admin);
+                dom.triggerDeleteGroupBtn.classList.toggle('hidden', !admin);
+                dom.addMemberSearchInput.disabled = !admin;
+                dom.addMemberSearchInput.placeholder = admin ? 'Cari @username untuk ditambahkan...' : 'Hanya admin yang dapat menambah anggota';
                 dom.modalMembersCountLabel.textContent = `Anggota Saat Ini (${members.length})`;
-                dom.modalGroupMembersList.innerHTML = members
-                    .map((u) => {
-                        const info = state.allUsersMap[u] || { username: u, displayName: u };
-                        return `<div class="p-2.5 flex items-center justify-between text-xs">
-                            <div>
-                                <div class="font-semibold text-slate-900 dark:text-slate-100">${escapeHTML(info.displayName || u)}</div>
-                                <div class="text-[11px] text-slate-500">@${escapeHTML(u)}</div>
-                            </div>
-                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-500/15 text-blue-500">${g.members[u] === 'admin' ? 'Admin' : 'Anggota'}</span>
-                        </div>`;
-                    })
-                    .join('');
+                dom.modalGroupMembersList.innerHTML = members.map((u) => {
+                    const info = state.allUsersMap[u] || { username: u, displayName: u };
+                    const role = g.members[u] === 'admin' ? 'admin' : 'member';
+                    const protectedOwner = u === g.createdBy;
+                    const controls = admin && u !== state.currentUser.username && !protectedOwner
+                        ? `<div class="flex items-center gap-1">
+                            <button type="button" data-group-action="${role === 'admin' ? 'demote' : 'promote'}" data-user="${escapeHTML(u)}" class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-500 text-[10px] font-semibold">${role === 'admin' ? 'Jadikan anggota' : 'Jadikan admin'}</button>
+                            <button type="button" data-group-action="remove" data-user="${escapeHTML(u)}" class="px-2 py-1 rounded-lg bg-red-500/10 text-red-500 text-[10px] font-semibold">Keluarkan</button>
+                          </div>` : '';
+                    return `<div class="p-2.5 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0"><div class="font-semibold text-slate-900 dark:text-slate-100">${escapeHTML(info.displayName || u)} ${protectedOwner ? '<span class="text-[9px] text-amber-500">(Pembuat)</span>' : ''}</div>
+                        <div class="text-[11px] text-slate-500">@${escapeHTML(u)}</div></div>
+                        <div class="flex flex-col items-end gap-1 shrink-0"><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-500/15 text-blue-500">${role === 'admin' ? 'Admin' : 'Anggota'}</span>${controls}</div>
+                    </div>`;
+                }).join('') || '<div class="p-3 text-xs text-slate-400">Belum ada anggota.</div>';
+                dom.addMemberCandidatesList.innerHTML = '';
+                dom.manageGroupFeedback.classList.add('hidden');
+            }
+            dom.groupInfoBtn?.addEventListener('click', async () => {
+                if (!state.activeGroupData) return;
+                await refreshGroupManagement();
                 dom.groupMembersModal.classList.remove('hidden');
+            });
+            dom.addMemberSearchInput?.addEventListener('input', () => {
+                if (!currentGroupIsAdmin()) return;
+                const q = (dom.addMemberSearchInput.value || '').trim().toLowerCase().replace(/^@+/, '');
+                const existing = state.activeGroupData?.members || {};
+                const candidates = Object.values(state.allUsersMap).filter(u =>
+                    u?.username && !existing[u.username] && u.username !== state.currentUser?.username &&
+                    (!q || u.username.toLowerCase().includes(q) || (u.displayName || '').toLowerCase().includes(q))
+                ).slice(0, 12);
+                dom.addMemberCandidatesList.innerHTML = candidates.map(u =>
+                    `<div class="py-2 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><b>${escapeHTML(u.displayName || u.username)}</b><div class="text-slate-500">@${escapeHTML(u.username)}</div></div><button type="button" data-add-user="${escapeHTML(u.username)}" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-semibold">Tambah</button></div>`
+                ).join('') || '<div class="py-3 text-center text-xs text-slate-400">Tidak ada pengguna yang cocok.</div>';
+            });
+            dom.addMemberCandidatesList?.addEventListener('click', async (e) => {
+                const btn = e.target.closest('[data-add-user]');
+                if (!btn || !currentGroupIsAdmin()) return;
+                const username = btn.dataset.addUser;
+                const chatId = state.activeChatId;
+                const g = state.activeGroupData;
+                if (!g || g.members?.[username]) return;
+                const now = Date.now();
+                try {
+                    await update(ref(rtdb), {
+                        [`tg_app/groups/${chatId}/members/${username}`]: 'member',
+                        [`tg_app/user_chats/${username}/${chatId}`]: {
+                            type: 'group', title: g.name || 'Grup', photoUrl: g.photoUrl || '',
+                            lastMessage: 'Anda ditambahkan ke grup', lastSender: state.currentUser.username, updatedAt: now
+                        }
+                    });
+                    g.members[username] = 'member';
+                    await refreshGroupManagement();
+                    showGroupFeedback(`@${username} berhasil ditambahkan.`);
+                } catch (err) { showGroupFeedback('Gagal menambahkan anggota. Periksa koneksi dan izin database.', true); }
+            });
+            dom.modalGroupMembersList?.addEventListener('click', async (e) => {
+                const btn = e.target.closest('[data-group-action]');
+                if (!btn || !currentGroupIsAdmin()) return;
+                const username = btn.dataset.user;
+                const action = btn.dataset.groupAction;
+                const g = state.activeGroupData;
+                if (!g || username === g.createdBy || !g.members?.[username]) return;
+                try {
+                    if (action === 'remove') {
+                        if (!confirm(`Keluarkan @${username} dari grup?`)) return;
+                        await update(ref(rtdb), {
+                            [`tg_app/groups/${state.activeChatId}/members/${username}`]: null,
+                            [`tg_app/user_chats/${username}/${state.activeChatId}`]: null
+                        });
+                        delete g.members[username];
+                        showGroupFeedback(`@${username} dikeluarkan dari grup.`);
+                    } else {
+                        const role = action === 'promote' ? 'admin' : 'member';
+                        await set(ref(rtdb, `tg_app/groups/${state.activeChatId}/members/${username}`), role);
+                        g.members[username] = role;
+                        showGroupFeedback(`Peran @${username} diubah menjadi ${role === 'admin' ? 'admin' : 'anggota'}.`);
+                    }
+                    await refreshGroupManagement();
+                } catch (err) { showGroupFeedback('Perubahan gagal disimpan. Periksa izin database.', true); }
+            });
+            dom.saveGroupSettingsBtn?.addEventListener('click', async () => {
+                if (!currentGroupIsAdmin()) return;
+                const name = (dom.editGroupNameInput.value || '').trim();
+                if (!name) return showGroupFeedback('Nama grup tidak boleh kosong.', true);
+                const chatId = state.activeChatId;
+                const g = state.activeGroupData;
+                try {
+                    const updates = { [`tg_app/groups/${chatId}/name`]: name };
+                    Object.keys(g.members || {}).forEach(u => {
+                        updates[`tg_app/user_chats/${u}/${chatId}/title`] = name;
+                    });
+                    await update(ref(rtdb), updates);
+                    g.name = name;
+                    dom.roomTitle.textContent = name;
+                    if (state.activeChatMeta) state.activeChatMeta.title = name;
+                    dom.manageGroupNameLabel.textContent = name;
+                    showGroupFeedback('Pengaturan grup berhasil disimpan.');
+                } catch (err) { showGroupFeedback('Gagal menyimpan pengaturan grup.', true); }
+            });
+            dom.leaveGroupBtn?.addEventListener('click', async () => {
+                const g = state.activeGroupData;
+                const me = state.currentUser?.username;
+                if (!g || !me || !confirm('Yakin ingin keluar dari grup ini?')) return;
+                try {
+                    const members = Object.keys(g.members || {}).filter(u => u !== me);
+                    const updates = {
+                        [`tg_app/groups/${state.activeChatId}/members/${me}`]: null,
+                        [`tg_app/user_chats/${me}/${state.activeChatId}`]: null
+                    };
+                    if (g.members[me] === 'admin' && members.length && !members.some(u => g.members[u] === 'admin')) {
+                        updates[`tg_app/groups/${state.activeChatId}/members/${members[0]}`] = 'admin';
+                    }
+                    if (!members.length) updates[`tg_app/groups/${state.activeChatId}`] = null;
+                    await update(ref(rtdb), updates);
+                    dom.groupMembersModal.classList.add('hidden');
+                    state.activeGroupData = null;
+                    state.activeRoomUnsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+                    state.activeRoomUnsubscribers = [];
+                    state.activeChatId = null;
+                    state.activeChatMeta = null;
+                    dom.chatRoom?.classList.add('hidden');
+                    if (typeof renderChatHistory === 'function') renderChatHistory();
+
+                } catch (err) { showGroupFeedback('Gagal keluar dari grup. Coba lagi.', true); }
+            });
+            dom.triggerDeleteGroupBtn?.addEventListener('click', async () => {
+                if (!currentGroupIsAdmin() || !state.activeGroupData) return;
+                if (!confirm('Hapus grup untuk semua anggota? Tindakan ini tidak dapat dibatalkan.')) return;
+                const chatId = state.activeChatId;
+                const members = Object.keys(state.activeGroupData.members || {});
+                const updates = { [`tg_app/groups/${chatId}`]: null };
+                members.forEach(u => { updates[`tg_app/user_chats/${u}/${chatId}`] = null; });
+                try {
+                    await update(ref(rtdb), updates);
+                    dom.groupMembersModal.classList.add('hidden');
+                    state.activeGroupData = null;
+                    state.activeChatId = null;
+                    state.activeChatMeta = null;
+                    dom.chatRoom?.classList.add('hidden');
+                } catch (err) { showGroupFeedback('Gagal menghapus grup.', true); }
             });
             dom.closeMembersModalBtn?.addEventListener('click', () => dom.groupMembersModal.classList.add('hidden'));
             dom.doneMembersModalBtn?.addEventListener('click', () => dom.groupMembersModal.classList.add('hidden'));
