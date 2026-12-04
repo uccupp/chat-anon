@@ -333,6 +333,215 @@
         #app-settings-panel .settings-card{width:min(100%,420px);border:1px solid rgba(148,163,184,.22);border-radius:20px;background:#18202c;color:#e2e8f0;padding:18px;box-shadow:0 20px 55px rgba(0,0,0,.4)}
         @media(max-width:767px){.msg-action-menu{position:fixed;right:12px;top:auto;min-width:150px}}
 
+        /* Skeleton loading */
+        .skeleton-line {
+            height: 0.7rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.28) 50%, rgba(148,163,184,0.12) 75%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.2s ease-in-out infinite;
+        }
+        .skeleton-avatar {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.28) 50%, rgba(148,163,184,0.12) 75%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .skeleton-bubble {
+            height: 3.2rem;
+            border-radius: 1rem;
+            background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.28) 50%, rgba(148,163,184,0.12) 75%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.2s ease-in-out infinite;
+            max-width: 70%;
+        }
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Swipe chat list (arsip / hapus) */
+        .chat-swipe-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .chat-swipe-actions {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: flex-end;
+            align-items: stretch;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .chat-swipe-actions button {
+            pointer-events: auto;
+            width: 4.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            font-size: 10px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .chat-swipe-actions .btn-archive { background: #6366f1; }
+        .chat-swipe-actions .btn-delete-chat { background: #ef4444; }
+        .chat-swipe-actions .btn-pin { background: #0ea5e9; }
+        .chat-swipe-front {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.18s ease;
+            will-change: transform;
+            border-radius: 1rem;
+        }
+        .chat-history-item.is-pinned .pin-badge { display: inline-flex !important; }
+
+        /* Reaction bar on bubble */
+        .msg-reactions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 4px;
+        }
+        .msg-reaction-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            font-size: 11px;
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.25);
+            cursor: pointer;
+            user-select: none;
+        }
+        .msg-reaction-chip.mine {
+            background: rgba(59,130,246,0.28);
+            border-color: rgba(59,130,246,0.5);
+        }
+        .msg-react-picker {
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 4px;
+            padding: 6px;
+            border-radius: 9999px;
+            background: #18202c;
+            border: 1px solid rgba(148,163,184,0.25);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            z-index: 70;
+        }
+        .msg-react-picker button {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .msg-react-picker button:hover { background: rgba(148,163,184,0.15); }
+
+        /* Link preview card */
+        .link-preview-card {
+            margin-top: 6px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(148,163,184,0.2);
+            background: rgba(0,0,0,0.12);
+            max-width: 280px;
+        }
+        .link-preview-card a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .link-preview-card .lp-title {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 10px 2px;
+            color: #93c5fd;
+        }
+        .link-preview-card .lp-desc {
+            font-size: 11px;
+            opacity: 0.8;
+            padding: 0 10px 8px;
+            line-height: 1.35;
+        }
+        .link-preview-card .lp-host {
+            font-size: 10px;
+            opacity: 0.55;
+            padding: 0 10px 8px;
+        }
+
+        /* In-room message search */
+        #room-msg-search-bar {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(24,32,44,0.95);
+            border-bottom: 1px solid rgba(148,163,184,0.15);
+            z-index: 25;
+        }
+        #room-msg-search-bar.open { display: flex; }
+        #room-msg-search-bar input {
+            flex: 1;
+            min-width: 0;
+            background: rgba(148,163,184,0.1);
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 13px;
+            color: inherit;
+            outline: none;
+        }
+        #room-msg-search-bar input:focus { border-color: rgba(59,130,246,0.5); }
+        .msg-search-hit {
+            outline: 2px solid rgba(59,130,246,0.65);
+            outline-offset: 2px;
+        }
+
+        /* Empty state cards */
+        .empty-state-card {
+            text-align: center;
+            padding: 1.75rem 1rem;
+            border-radius: 1.25rem;
+            background: rgba(148,163,184,0.06);
+            border: 1px dashed rgba(148,163,184,0.25);
+        }
+        .empty-state-card .empty-icon {
+            width: 3rem;
+            height: 3rem;
+            margin: 0 auto 0.75rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: rgba(59,130,246,0.12);
+            color: #60a5fa;
+        }
+
+        /* Archived section toggle */
+        .archived-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .archived-section-header:hover { background: rgba(148,163,184,0.06); }
+
     </style>
 
     <style id="cross-device-responsive-fixes">
@@ -977,7 +1186,19 @@
                         <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Riwayat Obrolan</span>
                         <button type="button" id="quick-group-link" class="text-[11px] font-semibold text-blue-500 hover:underline">+ Buat Grup</button>
                     </div>
+                    <div id="chat-history-skeleton" class="hidden px-2 pb-4 space-y-2">
+                        <div class="flex items-center gap-3 p-2.5"><div class="skeleton-avatar"></div><div class="flex-1 space-y-2"><div class="skeleton-line w-2/3"></div><div class="skeleton-line w-1/2"></div></div></div>
+                        <div class="flex items-center gap-3 p-2.5"><div class="skeleton-avatar"></div><div class="flex-1 space-y-2"><div class="skeleton-line w-3/4"></div><div class="skeleton-line w-2/5"></div></div></div>
+                        <div class="flex items-center gap-3 p-2.5"><div class="skeleton-avatar"></div><div class="flex-1 space-y-2"><div class="skeleton-line w-1/2"></div><div class="skeleton-line w-3/5"></div></div></div>
+                    </div>
                     <div id="chat-history-list" class="px-2 pb-4 space-y-1"></div>
+                    <div id="archived-chats-section" class="hidden border-t border-slate-200 dark:border-tg-darkBorder mt-1">
+                        <div class="archived-section-header" id="toggle-archived-btn">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Arsip</span>
+                            <span id="archived-count-badge" class="text-[10px] font-bold text-slate-400">0</span>
+                        </div>
+                        <div id="archived-chats-list" class="hidden px-2 pb-4 space-y-1"></div>
+                    </div>
                 </div>
             </div>
 
@@ -997,6 +1218,12 @@
                         <span id="friends-total-count" class="text-[11px] font-bold text-emerald-500">0</span>
                     </div>
                     <div id="friends-list-container" class="space-y-1.5"></div>
+                </div>
+
+                <div id="friends-empty-state" class="hidden empty-state-card mt-2">
+                    <div class="empty-icon">👥</div>
+                    <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">Belum ada teman</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Cari @username di tab Obrolan, buka profil, lalu kirim permintaan berteman.</p>
                 </div>
             </div>
 
@@ -1194,8 +1421,21 @@
                         <button type="button" id="anon-stop-btn" class="hidden px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-500 transition-colors">
                             Akhiri
                         </button>
+                        <button type="button" id="room-search-toggle-btn" title="Cari pesan" class="hidden p-2 rounded-xl bg-slate-100 dark:bg-tg-darkInput text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                        <button type="button" id="export-chat-btn" title="Ekspor chat" class="hidden p-2 rounded-xl bg-slate-100 dark:bg-tg-darkInput text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        </button>
                     </div>
                 </header>
+
+                <!-- Cari pesan dalam room -->
+                <div id="room-msg-search-bar" class="shrink-0">
+                    <input type="text" id="room-msg-search-input" placeholder="Cari pesan di obrolan ini..." autocomplete="off">
+                    <span id="room-msg-search-count" class="text-[11px] text-slate-400 tabular-nums shrink-0">0</span>
+                    <button type="button" id="room-msg-search-close" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Tutup</button>
+                </div>
 
                 <!-- Banner Konfirmasi Hapus Chat -->
                 <div id="delete-chat-confirm-banner" class="hidden px-4 py-2.5 bg-red-500/10 border-b border-red-500/20 flex flex-wrap items-center justify-between gap-2 shrink-0 z-20">
@@ -1214,6 +1454,13 @@
                 </div>
 
                 <!-- Messages Container -->
+                <div id="messages-skeleton" class="hidden flex-1 overflow-hidden px-3 sm:px-6 py-4 space-y-3 flex flex-col">
+                    <div class="self-start skeleton-bubble w-48"></div>
+                    <div class="self-end skeleton-bubble w-56"></div>
+                    <div class="self-start skeleton-bubble w-40"></div>
+                    <div class="self-end skeleton-bubble w-64"></div>
+                    <div class="self-start skeleton-bubble w-52"></div>
+                </div>
                 <div id="messages-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-2.5 flex flex-col"></div>
 
                 <!-- Reply Preview Bar -->
@@ -1881,8 +2128,222 @@
             isMicMuted: false,
             isCamOff: false,
             incomingCallData: null,
-            ringtoneInterval: null
+            ringtoneInterval: null,
+            pinnedChatIds: new Set(),
+            archivedChatIds: new Set(),
+            showArchived: false,
+            hideLastSeen: false,
+            roomMessagesCache: [],
+            chatsListLoaded: false
         };
+
+        const REACTION_EMOJIS = ['👍', '😂', '❤️', '😮', '😢', '🔥'];
+        const URL_REGEX = /(https?:\/\/[^\s<>"']+)/gi;
+
+        function loadLocalChatPrefs() {
+            try {
+                const pin = JSON.parse(localStorage.getItem('tg_pinned_chats') || '[]');
+                const arch = JSON.parse(localStorage.getItem('tg_archived_chats') || '[]');
+                state.pinnedChatIds = new Set(Array.isArray(pin) ? pin : []);
+                state.archivedChatIds = new Set(Array.isArray(arch) ? arch : []);
+                state.hideLastSeen = localStorage.getItem('tg_hide_last_seen') === '1';
+            } catch (_) {}
+        }
+        function savePinnedChats() {
+            localStorage.setItem('tg_pinned_chats', JSON.stringify([...state.pinnedChatIds]));
+        }
+        function saveArchivedChats() {
+            localStorage.setItem('tg_archived_chats', JSON.stringify([...state.archivedChatIds]));
+        }
+        function togglePinChat(chatId) {
+            if (state.pinnedChatIds.has(chatId)) state.pinnedChatIds.delete(chatId);
+            else state.pinnedChatIds.add(chatId);
+            savePinnedChats();
+            renderChatHistoryList();
+        }
+        function toggleArchiveChat(chatId) {
+            if (state.archivedChatIds.has(chatId)) state.archivedChatIds.delete(chatId);
+            else {
+                state.archivedChatIds.add(chatId);
+                state.pinnedChatIds.delete(chatId);
+                savePinnedChats();
+            }
+            saveArchivedChats();
+            renderChatHistoryList();
+        }
+        function deleteChatLocally(chatId) {
+            if (!state.currentUser || !chatId) return;
+            remove(ref(rtdb, `tg_app/user_chats/${state.currentUser.username}/${chatId}`)).catch(() => {});
+            state.pinnedChatIds.delete(chatId);
+            state.archivedChatIds.delete(chatId);
+            savePinnedChats();
+            saveArchivedChats();
+            if (state.activeChatId === chatId) {
+                state.activeChatId = null;
+                state.activeChatMeta = null;
+                dom.activeRoomContainer?.classList.add('hidden');
+                dom.emptyChatPlaceholder?.classList.remove('hidden');
+            }
+        }
+
+        function showChatListSkeleton(show) {
+            const sk = document.getElementById('chat-history-skeleton');
+            if (!sk) return;
+            sk.classList.toggle('hidden', !show);
+            if (dom.chatHistoryList) dom.chatHistoryList.classList.toggle('hidden', show);
+        }
+        function showMessagesSkeleton(show) {
+            const sk = document.getElementById('messages-skeleton');
+            if (!sk) return;
+            sk.classList.toggle('hidden', !show);
+            if (show) sk.classList.add('flex');
+            else sk.classList.remove('flex');
+            if (dom.messagesContainer) dom.messagesContainer.classList.toggle('hidden', show);
+        }
+
+        function extractFirstUrl(text) {
+            if (!text) return null;
+            const m = text.match(URL_REGEX);
+            return m ? m[0] : null;
+        }
+        function buildLinkPreviewHtml(url) {
+            try {
+                const u = new URL(url);
+                const host = u.hostname.replace(/^www\./, '');
+                return `<div class="link-preview-card"><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><div class="lp-title">${escapeHTML(host)}</div><div class="lp-desc truncate">${escapeHTML(url)}</div><div class="lp-host">Buka tautan</div></a></div>`;
+            } catch (_) {
+                return '';
+            }
+        }
+
+        async function toggleMessageReaction(msgId, emoji) {
+            if (!state.currentUser || !state.activeChatId || !msgId || !emoji) return;
+            const me = state.currentUser.username;
+            const path = `tg_app/messages/${state.activeChatId}/${msgId}/reactions/${emoji}/${me}`;
+            const snap = await get(ref(rtdb, path)).catch(() => null);
+            if (snap && snap.exists()) {
+                await remove(ref(rtdb, path)).catch(() => {});
+            } else {
+                await set(ref(rtdb, path), Date.now()).catch(() => {});
+            }
+        }
+
+        function renderReactionsHtml(reactions, msgId) {
+            if (!reactions || typeof reactions !== 'object') return '';
+            const me = state.currentUser?.username;
+            const chips = [];
+            Object.entries(reactions).forEach(([emoji, users]) => {
+                if (!users || typeof users !== 'object') return;
+                const names = Object.keys(users);
+                if (!names.length) return;
+                const mine = me && users[me] ? 'mine' : '';
+                chips.push(`<button type="button" class="msg-reaction-chip ${mine}" data-react-emoji="${escapeHTML(emoji)}" data-msg-id="${escapeHTML(msgId)}">${emoji} <span>${names.length}</span></button>`);
+            });
+            if (!chips.length) return '';
+            return `<div class="msg-reactions">${chips.join('')}</div>`;
+        }
+
+        function filterRoomMessages(query) {
+            const q = (query || '').trim().toLowerCase();
+            const nodes = dom.messagesContainer?.querySelectorAll('[data-msg-id]') || [];
+            let hits = 0;
+            nodes.forEach((el) => {
+                el.classList.remove('msg-search-hit');
+                if (!q) return;
+                const text = (el.textContent || '').toLowerCase();
+                if (text.includes(q)) {
+                    el.classList.add('msg-search-hit');
+                    hits += 1;
+                    if (hits === 1) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+            const countEl = document.getElementById('room-msg-search-count');
+            if (countEl) countEl.textContent = q ? String(hits) : '0';
+        }
+
+        async function exportActiveChat(format) {
+            if (!state.activeChatId || !state.currentUser) return;
+            const snap = await get(ref(rtdb, `tg_app/messages/${state.activeChatId}`)).catch(() => null);
+            const raw = snap && snap.exists() ? snap.val() : {};
+            const sorted = Object.entries(raw)
+                .map(([id, m]) => ({ id, ...m }))
+                .sort((a, b) => (a.clientTime || 0) - (b.clientTime || 0));
+            const title = state.activeChatMeta?.title || state.activeChatId;
+            const filenameBase = `ucup-chat-${(title || 'export').replace(/[^\w\-]+/g, '_').slice(0, 40)}`;
+            let blob;
+            let filename;
+            if (format === 'json') {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    chatId: state.activeChatId,
+                    title,
+                    type: state.activeChatMeta?.type || 'private',
+                    messages: sorted.map((m) => ({
+                        id: m.id,
+                        sender: m.senderUsername,
+                        senderName: m.senderName,
+                        type: m.type || 'text',
+                        text: m.text || '',
+                        time: m.clientTime,
+                        edited: !!m.edited
+                    }))
+                };
+                blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                filename = `${filenameBase}.json`;
+            } else {
+                const lines = [
+                    `Ucup Messenger — Ekspor Chat`,
+                    `Judul: ${title}`,
+                    `Jenis: ${state.activeChatMeta?.type || 'private'}`,
+                    `Diekspor: ${new Date().toLocaleString('id-ID')}`,
+                    ''.padEnd(40, '-'),
+                    ...sorted.map((m) => {
+                        const t = m.clientTime ? new Date(m.clientTime).toLocaleString('id-ID') : '';
+                        const body = m.type === 'voice_note' ? '[Voice Note]' : m.type === 'timer_photo' ? '[Foto]' : m.type === 'file_attachment' ? `[File: ${m.fileName || 'dokumen'}]` : (m.text || '');
+                        return `[${t}] ${m.senderName || m.senderUsername}: ${body}`;
+                    })
+                ];
+                blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+                filename = `${filenameBase}.txt`;
+            }
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+
+        function bindChatSwipe(wrap, chatId) {
+            const front = wrap.querySelector('.chat-swipe-front');
+            if (!front) return;
+            let startX = 0, startY = 0, dx = 0, tracking = false;
+            const max = -170;
+            const onStart = (x, y) => { startX = x; startY = y; dx = 0; tracking = true; front.style.transition = 'none'; };
+            const onMove = (x, y) => {
+                if (!tracking) return;
+                const adx = x - startX;
+                const ady = y - startY;
+                if (Math.abs(ady) > Math.abs(adx) && Math.abs(ady) > 8) { tracking = false; front.style.transform = 'translateX(0)'; return; }
+                dx = Math.min(0, Math.max(max, adx));
+                front.style.transform = `translateX(${dx}px)`;
+            };
+            const onEnd = () => {
+                if (!tracking) return;
+                tracking = false;
+                front.style.transition = 'transform 0.18s ease';
+                front.style.transform = dx < -70 ? `translateX(${max}px)` : 'translateX(0)';
+            };
+            front.addEventListener('touchstart', (e) => { if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+            front.addEventListener('touchmove', (e) => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+            front.addEventListener('touchend', onEnd, { passive: true });
+            wrap.querySelector('.btn-pin')?.addEventListener('click', (e) => { e.stopPropagation(); togglePinChat(chatId); front.style.transform = 'translateX(0)'; });
+            wrap.querySelector('.btn-archive')?.addEventListener('click', (e) => { e.stopPropagation(); toggleArchiveChat(chatId); front.style.transform = 'translateX(0)'; });
+            wrap.querySelector('.btn-delete-chat')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (confirm('Hapus chat ini dari daftar Anda?')) deleteChatLocally(chatId);
+                front.style.transform = 'translateX(0)';
+            });
+        }
 
         // --- REFERENSI DOM ---
         const dom = {
@@ -3178,9 +3639,28 @@
         }
 
         async function initiateCall(callType) {
-            if (!state.currentUser || !state.activeChatMeta || state.activeChatMeta.type !== 'private') return;
-            const peerUsername = state.activeChatMeta.peerUsername;
-            if (!peerUsername || state.activeCallId) return;
+            if (!state.currentUser || !state.activeChatMeta || state.activeCallId) return;
+            let peerUsername = state.activeChatMeta.peerUsername;
+            // Grup: pilih satu anggota untuk panggilan 1:1 (WebRTC)
+            if (state.activeChatMeta.type === 'group') {
+                const g = state.activeGroupData;
+                const me = state.currentUser.username;
+                const members = Object.keys(g?.members || {}).filter((u) => u !== me);
+                if (!members.length) {
+                    appendSystemMessage('Tidak ada anggota lain di grup untuk dipanggil.');
+                    return;
+                }
+                const choice = prompt(`Panggil anggota grup (tulis @username):\n${members.map((u) => '@' + u).join(', ')}`);
+                if (!choice) return;
+                peerUsername = choice.replace(/^@+/, '').trim();
+                if (!members.includes(peerUsername)) {
+                    appendSystemMessage('Username tidak ada di anggota grup.');
+                    return;
+                }
+            } else if (state.activeChatMeta.type !== 'private') {
+                return;
+            }
+            if (!peerUsername) return;
 
             const me = state.currentUser;
             const callId = `call_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -3703,8 +4183,8 @@
         function setOnlinePresence(username) {
             if (!username) return;
             const presenceRef = ref(rtdb, `tg_app/presence/${username}`);
-            set(presenceRef, { online: true, lastSeen: serverTimestamp() }).catch(() => {});
-            onDisconnect(presenceRef).set({ online: false, lastSeen: serverTimestamp() }).catch(() => {});
+            set(presenceRef, { online: true, lastSeen: serverTimestamp(), hideLastSeen: !!state.hideLastSeen }).catch(() => {});
+            onDisconnect(presenceRef).set({ online: false, lastSeen: serverTimestamp(), hideLastSeen: !!state.hideLastSeen }).catch(() => {});
         }
 
         function enterMessengerWorkspace(userObj) {
@@ -3713,13 +4193,20 @@
                 displayName: userObj.displayName || userObj.username,
                 bio: userObj.bio || '',
                 photoUrl: userObj.photoUrl || '',
-                photoPrivacy: 'friends'
+                photoPrivacy: 'friends',
+                hideLastSeen: !!(userObj.hideLastSeen || state.hideLastSeen)
             };
+            if (typeof userObj.hideLastSeen === 'boolean') {
+                state.hideLastSeen = userObj.hideLastSeen;
+                localStorage.setItem('tg_hide_last_seen', state.hideLastSeen ? '1' : '0');
+            }
             sessionStorage.setItem('tg_logged_in_user', JSON.stringify(state.currentUser));
             loadHiddenMessagesSet();
+            loadLocalChatPrefs();
 
             renderMySidebarProfile();
             renderStoriesStrip();
+            showChatListSkeleton(true);
 
             if (dom.homeRobotWelcomeText) {
                 dom.homeRobotWelcomeText.textContent = `Halo ${state.currentUser.displayName}! Selamat datang 👋`;
@@ -3907,56 +4394,54 @@
             return item;
         }
 
-        function renderChatHistoryList() {
-            if (!dom.chatHistoryList) return;
-            const entries = Object.entries(state.userChatsMap || {})
-                .map(([chatId, raw]) => ({ chatId, ...normalizeChatEntry(chatId, raw) }))
-                .filter((item) => !(item.type === 'private' && item.peerUsername && isUserBlocked(item.peerUsername)))
-                .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        function buildChatListItemHtml(item, entries) {
+            const isActive = state.activeChatId === item.chatId;
+            const isPinned = state.pinnedChatIds.has(item.chatId);
+            const isArchived = state.archivedChatIds.has(item.chatId);
+            const peerUser = item.peerUsername ? state.allUsersMap[item.peerUsername] : null;
+            const avatarHtml =
+                item.type === 'group'
+                    ? renderAvatarContent(item.photoUrl, item.title)
+                    : renderUserAvatarWithPrivacy(peerUser || { username: item.peerUsername, displayName: item.title }, item.title);
 
-            if (entries.length === 0) {
-                dom.chatHistoryList.innerHTML = `
-                    <div class="px-3 py-8 text-center text-xs text-slate-400">
-                        Belum ada riwayat obrolan.<br>Cari <span class="text-blue-500 font-semibold">@username</span> di atas untuk mulai chat!
+            const activeClass = isActive
+                ? 'bg-blue-600/15 dark:bg-tg-darkActive border border-blue-500/30'
+                : 'bg-white dark:bg-tg-darkSidebar hover:bg-slate-100 dark:hover:bg-tg-darkHover border border-transparent';
+            const pinLabel = isPinned ? 'Lepas pin' : 'Pin';
+            const archLabel = isArchived ? 'Batal arsip' : 'Arsip';
+
+            return `
+                <div class="chat-swipe-wrap" data-chat-id="${escapeHTML(item.chatId)}">
+                    <div class="chat-swipe-actions">
+                        <button type="button" class="btn-pin">${pinLabel}</button>
+                        <button type="button" class="btn-archive">${archLabel}</button>
+                        <button type="button" class="btn-delete-chat">Hapus</button>
                     </div>
-                `;
-                return;
-            }
-
-            dom.chatHistoryList.innerHTML = entries
-                .map((item) => {
-                    const isActive = state.activeChatId === item.chatId;
-                    const peerUser = item.peerUsername ? state.allUsersMap[item.peerUsername] : null;
-                    const avatarHtml =
-                        item.type === 'group'
-                            ? renderAvatarContent(item.photoUrl, item.title)
-                            : renderUserAvatarWithPrivacy(peerUser || { username: item.peerUsername, displayName: item.title }, item.title);
-
-                    const activeClass = isActive
-                        ? 'bg-blue-600/15 dark:bg-tg-darkActive border border-blue-500/30'
-                        : 'hover:bg-slate-100 dark:hover:bg-tg-darkHover border border-transparent';
-
-                    return `
-                        <button type="button" data-chat-id="${escapeHTML(item.chatId)}" class="chat-history-item w-full p-2.5 rounded-2xl flex items-center gap-3 text-left transition-colors ${activeClass}">
-                            <div class="w-11 h-11 rounded-full ${item.type === 'group' ? 'bg-emerald-600' : 'bg-blue-600'} text-white font-semibold text-sm flex items-center justify-center overflow-hidden shrink-0">
-                                ${avatarHtml}
+                    <button type="button" data-chat-id="${escapeHTML(item.chatId)}" class="chat-history-item chat-swipe-front w-full p-2.5 rounded-2xl flex items-center gap-3 text-left transition-colors ${activeClass} ${isPinned ? 'is-pinned' : ''}">
+                        <div class="w-11 h-11 rounded-full ${item.type === 'group' ? 'bg-emerald-600' : 'bg-blue-600'} text-white font-semibold text-sm flex items-center justify-center overflow-hidden shrink-0">
+                            ${avatarHtml}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate flex items-center gap-1">
+                                    <span class="pin-badge hidden text-[10px] text-sky-400">📌</span>
+                                    ${escapeHTML(item.title)}
+                                </span>
+                                <span class="text-[10px] text-slate-400 shrink-0">${formatTime(item.updatedAt)}</span>
                             </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHTML(item.title)}</span>
-                                    <span class="text-[10px] text-slate-400 shrink-0">${formatTime(item.updatedAt)}</span>
-                                </div>
-                                <div class="flex items-center gap-1.5 mt-0.5">
-                                    ${item.type === 'group' ? '<span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 shrink-0">GRUP</span>' : ''}
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHTML(item.lastMessage)}</p>
-                                </div>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                ${item.type === 'group' ? '<span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 shrink-0">GRUP</span>' : ''}
+                                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHTML(item.lastMessage)}</p>
                             </div>
-                        </button>
-                    `;
-                })
-                .join('');
+                        </div>
+                    </button>
+                </div>
+            `;
+        }
 
-            dom.chatHistoryList.querySelectorAll('.chat-history-item').forEach((btn) => {
+        function wireChatListClicks(container, entries) {
+            if (!container) return;
+            container.querySelectorAll('.chat-history-item').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     const chatId = btn.getAttribute('data-chat-id');
                     const found = entries.find((e) => e.chatId === chatId);
@@ -3971,6 +4456,62 @@
                     }
                 });
             });
+            container.querySelectorAll('.chat-swipe-wrap').forEach((wrap) => {
+                bindChatSwipe(wrap, wrap.getAttribute('data-chat-id'));
+            });
+        }
+
+        function renderChatHistoryList() {
+            if (!dom.chatHistoryList) return;
+            showChatListSkeleton(false);
+            state.chatsListLoaded = true;
+
+            const entries = Object.entries(state.userChatsMap || {})
+                .map(([chatId, raw]) => ({ chatId, ...normalizeChatEntry(chatId, raw) }))
+                .filter((item) => !(item.type === 'private' && item.peerUsername && isUserBlocked(item.peerUsername)))
+                .sort((a, b) => {
+                    const ap = state.pinnedChatIds.has(a.chatId) ? 1 : 0;
+                    const bp = state.pinnedChatIds.has(b.chatId) ? 1 : 0;
+                    if (ap !== bp) return bp - ap;
+                    return (b.updatedAt || 0) - (a.updatedAt || 0);
+                });
+
+            const active = entries.filter((e) => !state.archivedChatIds.has(e.chatId));
+            const archived = entries.filter((e) => state.archivedChatIds.has(e.chatId));
+
+            if (active.length === 0) {
+                dom.chatHistoryList.innerHTML = `
+                    <div class="empty-state-card mx-1 my-3">
+                        <div class="empty-icon">💬</div>
+                        <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">Belum ada obrolan</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Cari <span class="text-blue-500 font-semibold">@username</span> di atas untuk mulai chat pribadi, atau buat grup baru.</p>
+                    </div>
+                `;
+            } else {
+                dom.chatHistoryList.innerHTML = active.map((item) => buildChatListItemHtml(item, entries)).join('');
+                wireChatListClicks(dom.chatHistoryList, entries);
+            }
+
+            const archSec = document.getElementById('archived-chats-section');
+            const archList = document.getElementById('archived-chats-list');
+            const archBadge = document.getElementById('archived-count-badge');
+            if (archSec && archList) {
+                if (archived.length === 0) {
+                    archSec.classList.add('hidden');
+                    archList.innerHTML = '';
+                } else {
+                    archSec.classList.remove('hidden');
+                    if (archBadge) archBadge.textContent = String(archived.length);
+                    if (state.showArchived) {
+                        archList.classList.remove('hidden');
+                        archList.innerHTML = archived.map((item) => buildChatListItemHtml(item, entries)).join('');
+                        wireChatListClicks(archList, entries);
+                    } else {
+                        archList.classList.add('hidden');
+                        archList.innerHTML = '';
+                    }
+                }
+            }
         }
 
         function handleUserSearchInput() {
@@ -4059,6 +4600,11 @@
             dom.incomingRequestsCount.textContent = String(incomingKeys.length);
             dom.friendsTotalCount.textContent = String(friendKeys.length);
 
+            const friendsEmpty = document.getElementById('friends-empty-state');
+            if (friendsEmpty) {
+                friendsEmpty.classList.toggle('hidden', friendKeys.length > 0 || incomingKeys.length > 0);
+            }
+
             if (incomingKeys.length === 0) {
                 dom.incomingRequestsList.innerHTML = `<div class="text-xs text-slate-400 py-2">Tidak ada permintaan pertemanan baru.</div>`;
             } else {
@@ -4089,7 +4635,7 @@
             }
 
             if (friendKeys.length === 0) {
-                dom.friendsListContainer.innerHTML = `<div class="text-xs text-slate-400 py-2">Belum ada teman. Buka profil pengguna di obrolan untuk menambahkan teman.</div>`;
+                dom.friendsListContainer.innerHTML = '';
             } else {
                 dom.friendsListContainer.innerHTML = friendKeys
                     .map((fUsername) => {
@@ -4193,9 +4739,13 @@
             state.activeChatId = meta.chatId;
             state.activeChatMeta = meta;
             state.renderedMessageIds.clear();
+            state.roomMessagesCache = [];
             clearReplyState();
             clearEditState();
             dom.deleteChatConfirmBanner.classList.add('hidden');
+            document.getElementById('room-msg-search-bar')?.classList.remove('open');
+            const searchInput = document.getElementById('room-msg-search-input');
+            if (searchInput) searchInput.value = '';
 
             dom.emptyChatPlaceholder.classList.add('hidden');
             dom.activeRoomContainer.classList.remove('hidden');
@@ -4209,6 +4759,7 @@
 
             dom.messagesContainer.innerHTML = '';
             initialMessagesSnapshotDone = false;
+            showMessagesSkeleton(true);
 
             [
                 dom.startVoiceCallBtn,
@@ -4222,7 +4773,9 @@
                 dom.anonStopBtn,
                 dom.roomTypeBadge,
                 dom.roomOnlineDot
-            ].forEach((el) => el.classList.add('hidden'));
+            ].forEach((el) => el && el.classList.add('hidden'));
+            document.getElementById('room-search-toggle-btn')?.classList.add('hidden');
+            document.getElementById('export-chat-btn')?.classList.add('hidden');
 
             dom.roomTitle.textContent = meta.title || 'Obrolan';
 
@@ -4231,10 +4784,17 @@
                 dom.startVideoCallBtn.classList.remove('hidden');
                 dom.peerProfileBtn.classList.remove('hidden');
                 dom.deletePrivateChatBtn.classList.remove('hidden');
+                document.getElementById('room-search-toggle-btn')?.classList.remove('hidden');
+                document.getElementById('export-chat-btn')?.classList.remove('hidden');
                 updatePrivateHeaderFriendAndAvatar();
             } else if (meta.type === 'group') {
                 dom.roomTypeBadge.classList.remove('hidden');
                 dom.groupInfoBtn.classList.remove('hidden');
+                // Panggilan suara/video di grup: pilih anggota (1:1 via WebRTC)
+                dom.startVoiceCallBtn.classList.remove('hidden');
+                dom.startVideoCallBtn.classList.remove('hidden');
+                document.getElementById('room-search-toggle-btn')?.classList.remove('hidden');
+                document.getElementById('export-chat-btn')?.classList.remove('hidden');
                 dom.roomAvatarText.innerHTML = renderAvatarContent(meta.photoUrl, meta.title);
                 dom.roomSubtitle.textContent = 'Grup Obrolan';
             } else if (meta.type === 'anonymous') {
@@ -4279,6 +4839,7 @@
             if (meta.type === 'private' && meta.peerUsername) {
                 const unsubPresence = onValue(ref(rtdb, `tg_app/presence/${meta.peerUsername}`), (snap) => {
                     const p = snap.val();
+                    const peerHides = !!(state.allUsersMap[meta.peerUsername]?.hideLastSeen);
                     if (p && p.online) {
                         dom.roomOnlineDot.classList.remove('hidden');
                         const sub = 'online';
@@ -4286,7 +4847,9 @@
                         if (dom.roomSubtitle?.dataset.typingActive !== '1') dom.roomSubtitle.textContent = sub;
                     } else {
                         dom.roomOnlineDot.classList.add('hidden');
-                        const sub = p && p.lastSeen ? `terakhir dilihat ${formatTime(p.lastSeen)}` : `@${meta.peerUsername}`;
+                        let sub = `@${meta.peerUsername}`;
+                        if (!peerHides && p && p.lastSeen) sub = `terakhir dilihat ${formatTime(p.lastSeen)}`;
+                        else if (peerHides) sub = 'terakhir dilihat disembunyikan';
                         state._lastPresenceSubtitle = sub;
                         if (dom.roomSubtitle?.dataset.typingActive !== '1') dom.roomSubtitle.textContent = sub;
                     }
@@ -4313,6 +4876,8 @@
                 const sorted = Object.entries(rawMsgs)
                     .map(([id, m]) => ({ id, ...m }))
                     .sort((a, b) => (a.clientTime || 0) - (b.clientTime || 0));
+                state.roomMessagesCache = sorted;
+                showMessagesSkeleton(false);
 
                 const currentIds = new Set(sorted.map((m) => m.id));
                 dom.messagesContainer.querySelectorAll('[data-msg-id]').forEach((el) => {
@@ -4441,9 +5006,14 @@
                     </a>
                 `;
             } else {
-                bodyHtml = `<div class="msg-text-content text-sm leading-relaxed whitespace-pre-wrap">${escapeHTML(msg.text || '')}</div>`;
+                const rawText = msg.text || '';
+                const url = extractFirstUrl(rawText);
+                let linked = escapeHTML(rawText).replace(URL_REGEX, (u) => `<a href="${escapeHTML(u)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline break-all">${escapeHTML(u)}</a>`);
+                const preview = url ? (msg.linkPreviewHtml || buildLinkPreviewHtml(url)) : '';
+                bodyHtml = `<div class="msg-text-content text-sm leading-relaxed whitespace-pre-wrap">${linked}</div>${preview}`;
             }
 
+            const reactionsHtml = renderReactionsHtml(msg.reactions, msg.id);
             const editedTag = msg.edited ? `<span class="msg-edited-tag text-[10px] opacity-60 mr-1">(diedit)</span>` : '';
             const readTick = isMine
                 ? `<span class="msg-read-tick text-[10px] ml-1 ${msg.read ? 'text-sky-300' : 'opacity-60'}">${msg.read ? '✓✓' : '✓'}</span>`
@@ -4455,12 +5025,14 @@
                     ${senderHeader}
                     ${replyBlock}
                     ${bodyHtml}
+                    ${reactionsHtml}
                     <div class="flex items-center justify-end gap-1 mt-1 text-[10px] opacity-70">
                         ${editedTag}
                         <span>${formatTime(msg.clientTime)}</span>
                         ${readTick}
                     </div>
-                    <div class="flex justify-end mt-1">
+                    <div class="flex justify-end mt-1 gap-1">
+                        <button type="button" class="msg-react-btn text-[13px] opacity-60 hover:opacity-100 px-1" title="Reaksi">☺</button>
                         <button type="button" class="msg-more-btn" aria-label="Aksi pesan" title="Balas, edit, atau hapus">⋮</button>
                     </div>
                 </div>
@@ -4468,9 +5040,11 @@
 
             const openMessageActions = () => {
                 document.querySelectorAll('.msg-action-menu').forEach(menu => menu.remove());
+                document.querySelectorAll('.msg-react-picker').forEach(p => p.remove());
                 const menu = document.createElement('div');
                 menu.className = 'msg-action-menu';
                 menu.innerHTML = `<button type="button" data-action="reply">↩ Balas</button>
+                    <button type="button" data-action="react">☺ Reaksi</button>
                     ${isMine && (!msg.type || msg.type === 'text') ? '<button type="button" data-action="edit">✎ Edit pesan</button>' : ''}
                     <button type="button" data-action="delete" style="color:#f87171">⌫ Hapus</button>`;
                 wrapper.querySelector('.msg-more-btn').parentElement.style.position = 'relative';
@@ -4482,12 +5056,39 @@
                     if (action === 'reply') setReplyState({id:msg.id,senderName:msg.senderName || msg.senderUsername,text:msg.text || 'Media'});
                     if (action === 'edit') setEditState(msg);
                     if (action === 'delete') openDeleteSingleMessageModal(msg);
+                    if (action === 'react') openReactPicker();
                 });
                 setTimeout(() => document.addEventListener('click', function closeMenu(e) {
                     if (!menu.contains(e.target)) { menu.remove(); document.removeEventListener('click', closeMenu); }
                 }, {once:true}), 0);
             };
+            const openReactPicker = () => {
+                document.querySelectorAll('.msg-react-picker').forEach(p => p.remove());
+                document.querySelectorAll('.msg-action-menu').forEach(m => m.remove());
+                const picker = document.createElement('div');
+                picker.className = 'msg-react-picker';
+                picker.innerHTML = REACTION_EMOJIS.map((em) => `<button type="button" data-emoji="${em}">${em}</button>`).join('');
+                const host = wrapper.querySelector('.group.relative') || wrapper;
+                host.style.position = 'relative';
+                host.appendChild(picker);
+                picker.addEventListener('click', (ev) => {
+                    const em = ev.target.closest('button')?.dataset.emoji;
+                    if (!em) return;
+                    picker.remove();
+                    toggleMessageReaction(msg.id, em);
+                });
+                setTimeout(() => document.addEventListener('click', function closePicker(e) {
+                    if (!picker.contains(e.target)) { picker.remove(); document.removeEventListener('click', closePicker); }
+                }, { once: true }), 0);
+            };
             wrapper.querySelector('.msg-more-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openMessageActions(); });
+            wrapper.querySelector('.msg-react-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openReactPicker(); });
+            wrapper.querySelectorAll('.msg-reaction-chip').forEach((chip) => {
+                chip.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleMessageReaction(msg.id, chip.getAttribute('data-react-emoji'));
+                });
+            });
 
             // Geser bubble ke kiri untuk langsung membalas, nyaman di layar sentuh.
             let touchStartX = 0, touchStartY = 0;
@@ -4521,13 +5122,34 @@
             if (!el) return;
             const textEl = el.querySelector('.msg-text-content');
             if (textEl && (!msg.type || msg.type === 'text')) {
-                textEl.textContent = msg.text || '';
+                const rawText = msg.text || '';
+                textEl.innerHTML = escapeHTML(rawText).replace(URL_REGEX, (u) => `<a href="${escapeHTML(u)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline break-all">${escapeHTML(u)}</a>`);
             }
             const tickEl = el.querySelector('.msg-read-tick');
             if (tickEl && msg.read) {
                 tickEl.textContent = '✓✓';
                 tickEl.classList.remove('opacity-60');
                 tickEl.classList.add('text-sky-300');
+            }
+            // Refresh reactions
+            const bubble = el.querySelector('.group.relative') || el;
+            let reactBar = bubble.querySelector('.msg-reactions');
+            const html = renderReactionsHtml(msg.reactions, msg.id);
+            if (html) {
+                if (reactBar) reactBar.outerHTML = html;
+                else {
+                    const timeRow = bubble.querySelector('.flex.items-center.justify-end');
+                    if (timeRow) timeRow.insertAdjacentHTML('beforebegin', html);
+                    else bubble.insertAdjacentHTML('beforeend', html);
+                }
+                bubble.querySelectorAll('.msg-reaction-chip').forEach((chip) => {
+                    chip.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleMessageReaction(msg.id, chip.getAttribute('data-react-emoji'));
+                    });
+                });
+            } else if (reactBar) {
+                reactBar.remove();
             }
         }
 
@@ -4890,6 +5512,8 @@
                 <div class="divide-y divide-slate-600/40">
                     <button type="button" id="settings-theme-toggle" class="w-full text-left py-3 text-sm">🌗 Tampilan tema <span class="block text-xs opacity-60 mt-1">Beralih antara mode terang dan gelap</span></button>
                     <button type="button" id="settings-notification-toggle" class="w-full text-left py-3 text-sm">🔔 Aktifkan notifikasi <span class="block text-xs opacity-60 mt-1">Izinkan pemberitahuan chat di perangkat</span></button>
+                    <button type="button" id="settings-hide-lastseen" class="w-full text-left py-3 text-sm">👁 Sembunyikan terakhir dilihat <span class="block text-xs opacity-60 mt-1" id="settings-hide-lastseen-status">Status: ${state.hideLastSeen ? 'Aktif' : 'Nonaktif'}</span></button>
+                    <button type="button" id="settings-export-all" class="w-full text-left py-3 text-sm">📦 Ekspor chat aktif <span class="block text-xs opacity-60 mt-1">Unduh riwayat sebagai teks atau JSON</span></button>
                     <a href="https://t.me/FTP_55L" target="_blank" rel="noopener noreferrer" class="block py-3 text-sm">✈️ Hubungi Telegram Developer — t.me/FTP_55L</a>
                 </div></div>`;
             document.body.appendChild(settingsPanel);
@@ -4912,6 +5536,51 @@
                 if (!('Notification' in window)) { alert('Browser ini tidak mendukung notifikasi.'); return; }
                 const permission=await Notification.requestPermission();
                 alert(permission==='granted'?'Notifikasi berhasil diizinkan.':'Izin notifikasi belum diberikan.');
+            });
+            settingsPanel.querySelector('#settings-hide-lastseen')?.addEventListener('click', async () => {
+                state.hideLastSeen = !state.hideLastSeen;
+                localStorage.setItem('tg_hide_last_seen', state.hideLastSeen ? '1' : '0');
+                const st = document.getElementById('settings-hide-lastseen-status');
+                if (st) st.textContent = `Status: ${state.hideLastSeen ? 'Aktif' : 'Nonaktif'}`;
+                if (state.currentUser) {
+                    const me = state.currentUser.username;
+                    await update(ref(rtdb, `tg_app/users/${me}`), { hideLastSeen: state.hideLastSeen }).catch(() => {});
+                    await update(ref(rtdb, `tg_app/presence/${me}`), { hideLastSeen: state.hideLastSeen }).catch(() => {});
+                }
+                alert(state.hideLastSeen ? 'Terakhir dilihat disembunyikan.' : 'Terakhir dilihat ditampilkan lagi.');
+            });
+            settingsPanel.querySelector('#settings-export-all')?.addEventListener('click', async () => {
+                if (!state.activeChatId) {
+                    alert('Buka sebuah obrolan dulu untuk mengekspor.');
+                    return;
+                }
+                const fmt = confirm('OK = JSON, Batal = Teks biasa') ? 'json' : 'txt';
+                await exportActiveChat(fmt);
+            });
+
+            // Cari pesan dalam room
+            document.getElementById('room-search-toggle-btn')?.addEventListener('click', () => {
+                const bar = document.getElementById('room-msg-search-bar');
+                if (!bar) return;
+                bar.classList.toggle('open');
+                if (bar.classList.contains('open')) document.getElementById('room-msg-search-input')?.focus();
+            });
+            document.getElementById('room-msg-search-close')?.addEventListener('click', () => {
+                document.getElementById('room-msg-search-bar')?.classList.remove('open');
+                const inp = document.getElementById('room-msg-search-input');
+                if (inp) inp.value = '';
+                filterRoomMessages('');
+            });
+            document.getElementById('room-msg-search-input')?.addEventListener('input', (e) => {
+                filterRoomMessages(e.target.value);
+            });
+            document.getElementById('export-chat-btn')?.addEventListener('click', async () => {
+                const fmt = confirm('OK = JSON, Batal = Teks biasa') ? 'json' : 'txt';
+                await exportActiveChat(fmt);
+            });
+            document.getElementById('toggle-archived-btn')?.addEventListener('click', () => {
+                state.showArchived = !state.showArchived;
+                renderChatHistoryList();
             });
 
             // Jam Realtime
@@ -5916,12 +6585,14 @@
         });
 
         // Bootstrap Aplikasi
+        loadLocalChatPrefs();
         if (localStorage.getItem('tg_theme') === 'light') {
             dom.html.classList.remove('dark');
         } else if (!localStorage.getItem('tg_theme') && window.matchMedia?.('(prefers-color-scheme: light)').matches) {
             dom.html.classList.remove('dark');
         }
         initEventListeners();
+        showChatListSkeleton(true);
 
         // Service worker ringan untuk notifikasi (bukan FCM penuh — butuh VAPID key di Firebase Console)
         if ('serviceWorker' in navigator) {
