@@ -808,7 +808,11 @@
 
                     <div>
                         <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Password</label>
-                        <input type="password" id="auth-password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-tg-darkInput text-sm text-slate-900 dark:text-slate-100 border border-transparent focus:border-blue-500 focus:outline-none">
+                        <div class="relative flex items-center">
+                            <input type="password" id="auth-password" required autocomplete="current-password" placeholder="••••••••" minlength="6" class="w-full px-3.5 py-2.5 pr-12 rounded-xl bg-slate-100 dark:bg-tg-darkInput text-sm text-slate-900 dark:text-slate-100 border border-transparent focus:border-blue-500 focus:outline-none">
+                            <button type="button" id="toggle-password-visibility" class="absolute right-2 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-blue-500" title="Tampilkan/sembunyikan password">Lihat</button>
+                        </div>
+                        <p class="mt-1 text-[10px] text-slate-400">Minimal 6 karakter. Jangan pakai password yang sama dengan akun lain.</p>
                     </div>
 
                     <div id="auth-error-box" class="hidden p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs font-medium text-red-500"></div>
@@ -1263,6 +1267,18 @@
                 </div>
 
                 <!-- Input Area -->
+                <!-- Progress upload media -->
+                <div id="media-upload-progress" class="hidden px-4 py-2 bg-white dark:bg-tg-darkHeader border-t border-slate-200 dark:border-tg-darkBorder shrink-0 z-20">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span id="media-upload-label" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Mengunggah media...</span>
+                        <span id="media-upload-pct" class="text-[11px] font-bold text-blue-500 tabular-nums">0%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-slate-200 dark:bg-tg-darkInput overflow-hidden">
+                        <div id="media-upload-bar" class="h-full w-0 bg-blue-600 transition-all duration-150 rounded-full"></div>
+                    </div>
+                    <p id="media-upload-error" class="hidden mt-1 text-[11px] font-medium text-red-500"></p>
+                </div>
+
                 <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-slate-200 dark:border-tg-darkBorder flex items-end gap-1.5 sm:gap-2 shrink-0 z-20 relative">
                     <input type="file" id="photo-file-input" accept="image/*,image/gif" class="hidden">
                     <input type="file" id="chat-doc-file-input" class="hidden">
@@ -1634,6 +1650,12 @@
                 <button type="button" id="peer-modal-friend-btn" class="material-btn-primary w-full py-2.5 rounded-xl text-white text-xs font-semibold transition-colors">
                     + Tambah Teman
                 </button>
+                <button type="button" id="peer-modal-block-btn" class="w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 text-xs font-semibold transition-colors">
+                    Blokir Pengguna
+                </button>
+                <button type="button" id="peer-modal-report-btn" class="w-full py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-xs font-semibold transition-colors">
+                    Laporkan Pengguna
+                </button>
                 <button type="button" id="close-peer-profile-btn" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-tg-darkInput hover:bg-slate-200 dark:hover:bg-tg-darkHover text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors">
                     Tutup
                 </button>
@@ -1780,6 +1802,12 @@
             onDisconnect,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+        import {
+            getStorage,
+            ref as storageRef,
+            uploadBytesResumable,
+            getDownloadURL
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAChj3YJzGNk3ZLMoDl-wmk-GTNi92jggM",
@@ -1794,6 +1822,7 @@
 
         const app = initializeApp(firebaseConfig);
         const rtdb = getDatabase(app);
+        const storage = getStorage(app);
 
         // --- STATE APLIKASI ---
         const state = {
@@ -1823,6 +1852,10 @@
             storyViewTimer: null,
             isTypingSent: false,
             typingTimeout: null,
+            typingClearTimer: null,
+            blockedMap: {},
+            blockedByMap: {},
+            uploadInProgress: false,
             globalUnsubscribers: [],
             activeRoomUnsubscribers: [],
             anonStatus: 'idle',
@@ -2587,6 +2620,206 @@
             }
 
             return dataUrl;
+        }
+
+
+        function showUploadProgress(label = 'Mengunggah media...') {
+            const box = document.getElementById('media-upload-progress');
+            const bar = document.getElementById('media-upload-bar');
+            const pct = document.getElementById('media-upload-pct');
+            const lab = document.getElementById('media-upload-label');
+            const err = document.getElementById('media-upload-error');
+            if (!box) return;
+            box.classList.remove('hidden');
+            if (err) { err.classList.add('hidden'); err.textContent = ''; }
+            if (lab) lab.textContent = label;
+            if (bar) bar.style.width = '0%';
+            if (pct) pct.textContent = '0%';
+        }
+
+        function updateUploadProgress(ratio) {
+            const bar = document.getElementById('media-upload-bar');
+            const pct = document.getElementById('media-upload-pct');
+            const p = Math.max(0, Math.min(100, Math.round((ratio || 0) * 100)));
+            if (bar) bar.style.width = `${p}%`;
+            if (pct) pct.textContent = `${p}%`;
+        }
+
+        function hideUploadProgress(delayMs = 400) {
+            setTimeout(() => {
+                document.getElementById('media-upload-progress')?.classList.add('hidden');
+            }, delayMs);
+        }
+
+        function showUploadError(message) {
+            const box = document.getElementById('media-upload-progress');
+            const err = document.getElementById('media-upload-error');
+            if (box) box.classList.remove('hidden');
+            if (err) {
+                err.textContent = message || 'Gagal mengunggah media.';
+                err.classList.remove('hidden');
+            }
+        }
+
+        function dataURLToBlob(dataUrl) {
+            const parts = String(dataUrl).split(',');
+            const header = parts[0] || '';
+            const data = parts[1] || '';
+            const mimeMatch = header.match(/data:(.*?);/);
+            const mime = (mimeMatch && mimeMatch[1]) || 'application/octet-stream';
+            const binary = atob(data);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+            return new Blob([bytes], { type: mime });
+        }
+
+        function extensionForMime(mime) {
+            const m = (mime || '').toLowerCase();
+            if (m.includes('gif')) return 'gif';
+            if (m.includes('png')) return 'png';
+            if (m.includes('webp')) return 'webp';
+            if (m.includes('webm')) return 'webm';
+            if (m.includes('ogg')) return 'ogg';
+            if (m.includes('mp4')) return 'mp4';
+            if (m.includes('jpeg') || m.includes('jpg')) return 'jpg';
+            return 'bin';
+        }
+
+        /**
+         * Upload Blob/File/DataURL ke Firebase Storage.
+         * Mengembalikan download URL. onProgress(0..1) opsional.
+         */
+        async function uploadMediaToStorage(source, folder, onProgress) {
+            const me = state.currentUser?.username || 'anon';
+            let blob;
+            if (typeof source === 'string' && source.startsWith('data:')) {
+                blob = dataURLToBlob(source);
+            } else if (source instanceof Blob) {
+                blob = source;
+            } else {
+                throw new Error('Sumber media tidak valid');
+            }
+            const ext = extensionForMime(blob.type);
+            const objectPath = `tg_app/${folder}/${me}/${Date.now()}_${Math.random().toString(36).slice(2, 9)}.${ext}`;
+            const sRef = storageRef(storage, objectPath);
+            const task = uploadBytesResumable(sRef, blob, {
+                contentType: blob.type || 'application/octet-stream',
+                customMetadata: { uploadedBy: me }
+            });
+            return new Promise((resolve, reject) => {
+                task.on(
+                    'state_changed',
+                    (snap) => {
+                        if (snap.totalBytes > 0) onProgress?.(snap.bytesTransferred / snap.totalBytes);
+                    },
+                    (err) => reject(err),
+                    async () => {
+                        try {
+                            const url = await getDownloadURL(task.snapshot.ref);
+                            resolve(url);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    }
+                );
+            });
+        }
+
+        function isUserBlocked(username) {
+            if (!username) return false;
+            return Boolean(state.blockedMap[username] || state.blockedByMap[username]);
+        }
+
+        async function blockUser(targetUsername) {
+            if (!state.currentUser || !targetUsername) return;
+            const me = state.currentUser.username;
+            const now = Date.now();
+            await update(ref(rtdb), {
+                [`tg_app/blocks/${me}/${targetUsername}`]: now,
+                [`tg_app/blocked_by/${targetUsername}/${me}`]: now
+            });
+        }
+
+        async function unblockUser(targetUsername) {
+            if (!state.currentUser || !targetUsername) return;
+            const me = state.currentUser.username;
+            await update(ref(rtdb), {
+                [`tg_app/blocks/${me}/${targetUsername}`]: null,
+                [`tg_app/blocked_by/${targetUsername}/${me}`]: null
+            });
+        }
+
+        async function reportUser(targetUsername, reason) {
+            if (!state.currentUser || !targetUsername) return;
+            const reportRef = push(ref(rtdb, 'tg_app/reports'));
+            await set(reportRef, {
+                reporter: state.currentUser.username,
+                target: targetUsername,
+                reason: (reason || 'Tidak disebutkan').slice(0, 300),
+                chatId: state.activeChatId || null,
+                createdAt: Date.now()
+            });
+        }
+
+        function setTypingStatus(isTyping) {
+            if (!state.currentUser || !state.activeChatId) return;
+            if (state.activeChatMeta?.type === 'anonymous') return;
+            const tRef = ref(rtdb, `tg_app/typing/${state.activeChatId}/${state.currentUser.username}`);
+            if (isTyping) {
+                set(tRef, Date.now()).catch(() => {});
+                onDisconnect(tRef).remove().catch(() => {});
+                state.isTypingSent = true;
+                clearTimeout(state.typingClearTimer);
+                state.typingClearTimer = setTimeout(() => {
+                    remove(tRef).catch(() => {});
+                    state.isTypingSent = false;
+                }, 2500);
+            } else if (state.isTypingSent) {
+                remove(tRef).catch(() => {});
+                state.isTypingSent = false;
+                clearTimeout(state.typingClearTimer);
+            }
+        }
+
+        function subscribeTypingIndicator(chatId) {
+            if (!chatId || !state.currentUser) return;
+            const unsub = onValue(ref(rtdb, `tg_app/typing/${chatId}`), (snap) => {
+                const map = snap.val() || {};
+                const me = state.currentUser.username;
+                const now = Date.now();
+                const others = Object.entries(map)
+                    .filter(([u, ts]) => u !== me && typeof ts === 'number' && now - ts < 4000)
+                    .map(([u]) => u);
+                if (!others.length) {
+                    // restore subtitle from presence/group if not typing
+                    if (state.activeChatMeta?.type === 'private' && state._lastPresenceSubtitle != null) {
+                        if (dom.roomSubtitle && !dom.roomSubtitle.dataset.typingLock) {
+                            // only clear typing text
+                        }
+                    }
+                    if (dom.roomSubtitle?.dataset.typingActive === '1') {
+                        dom.roomSubtitle.dataset.typingActive = '0';
+                        if (state._lastPresenceSubtitle != null) {
+                            dom.roomSubtitle.textContent = state._lastPresenceSubtitle;
+                        }
+                    }
+                    return;
+                }
+                const names = others.map((u) => state.allUsersMap[u]?.displayName || u);
+                let label;
+                if (names.length === 1) label = `${names[0]} sedang mengetik...`;
+                else if (names.length === 2) label = `${names[0]} dan ${names[1]} sedang mengetik...`;
+                else label = `${names.length} orang sedang mengetik...`;
+                if (dom.roomSubtitle) {
+                    if (dom.roomSubtitle.dataset.typingActive !== '1') {
+                        state._lastPresenceSubtitle = dom.roomSubtitle.textContent;
+                    }
+                    dom.roomSubtitle.dataset.typingActive = '1';
+                    dom.roomSubtitle.textContent = label;
+                }
+            });
+            state.activeRoomUnsubscribers.push(unsub);
         }
 
         function renderAvatarContent(photoUrl, name) {
@@ -3627,6 +3860,19 @@
                 renderChatHistoryList();
             });
             state.globalUnsubscribers.push(unsubChats);
+
+            const unsubBlocks = onValue(ref(rtdb, `tg_app/blocks/${me.username}`), (snap) => {
+                state.blockedMap = snap.val() || {};
+                renderChatHistoryList();
+                renderFriendsPanel();
+            });
+            state.globalUnsubscribers.push(unsubBlocks);
+
+            const unsubBlockedBy = onValue(ref(rtdb, `tg_app/blocked_by/${me.username}`), (snap) => {
+                state.blockedByMap = snap.val() || {};
+                renderChatHistoryList();
+            });
+            state.globalUnsubscribers.push(unsubBlockedBy);
         }
 
         function getPrivateChatId(userA, userB) {
@@ -3665,6 +3911,7 @@
             if (!dom.chatHistoryList) return;
             const entries = Object.entries(state.userChatsMap || {})
                 .map(([chatId, raw]) => ({ chatId, ...normalizeChatEntry(chatId, raw) }))
+                .filter((item) => !(item.type === 'private' && item.peerUsername && isUserBlocked(item.peerUsername)))
                 .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
             if (entries.length === 0) {
@@ -4034,10 +4281,14 @@
                     const p = snap.val();
                     if (p && p.online) {
                         dom.roomOnlineDot.classList.remove('hidden');
-                        dom.roomSubtitle.textContent = 'online';
+                        const sub = 'online';
+                        state._lastPresenceSubtitle = sub;
+                        if (dom.roomSubtitle?.dataset.typingActive !== '1') dom.roomSubtitle.textContent = sub;
                     } else {
                         dom.roomOnlineDot.classList.add('hidden');
-                        dom.roomSubtitle.textContent = p && p.lastSeen ? `terakhir dilihat ${formatTime(p.lastSeen)}` : `@${meta.peerUsername}`;
+                        const sub = p && p.lastSeen ? `terakhir dilihat ${formatTime(p.lastSeen)}` : `@${meta.peerUsername}`;
+                        state._lastPresenceSubtitle = sub;
+                        if (dom.roomSubtitle?.dataset.typingActive !== '1') dom.roomSubtitle.textContent = sub;
                     }
                 });
                 state.activeRoomUnsubscribers.push(unsubPresence);
@@ -4094,6 +4345,7 @@
                 dom.messagesContainer.scrollTop = dom.messagesContainer.scrollHeight;
             });
             state.activeRoomUnsubscribers.push(unsubMsgs);
+            if (meta.type !== 'anonymous') subscribeTypingIndicator(chatId);
         }
 
         function appendSystemMessage(text) {
@@ -4166,7 +4418,7 @@
                         </div>
                     </div>
                 `;
-            } else if (msg.type === 'timer_photo' && msg.imageData) {
+            } else if (msg.type === 'timer_photo' && (msg.imageData || msg.imageUrl)) {
                 const sec = msg.timerSeconds || 2;
                 bodyHtml = `
                     <button type="button" class="open-timer-photo-btn flex items-center gap-2.5 px-3 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-left transition-colors">
@@ -4177,9 +4429,10 @@
                         </div>
                     </button>
                 `;
-            } else if (msg.type === 'file_attachment' && msg.fileData) {
+            } else if (msg.type === 'file_attachment' && (msg.fileData || msg.fileUrl)) {
+                const href = msg.fileUrl || msg.fileData;
                 bodyHtml = `
-                    <a href="${msg.fileData}" download="${escapeHTML(msg.fileName || 'file')}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-colors">
+                    <a href="${href}" download="${escapeHTML(msg.fileName || 'file')}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-colors">
                         <span class="text-lg">📎</span>
                         <div class="min-w-0">
                             <div class="text-xs font-semibold truncate">${escapeHTML(msg.fileName || 'Dokumen')}</div>
@@ -4394,11 +4647,12 @@
 
         // --- FOTO BER-TIMER (VIEW ONCE) ---
         function openViewOncePhoto(msg) {
-            if (!msg || !msg.imageData) return;
+            const src = msg?.imageUrl || msg?.imageData;
+            if (!msg || !src) return;
             const totalSec = Math.min(30, msg.timerSeconds || 2);
             let remaining = totalSec;
 
-            dom.viewOnceImg.src = msg.imageData;
+            dom.viewOnceImg.src = src;
             dom.viewOnceDurationText.textContent = String(totalSec);
             dom.viewOnceRemainingText.textContent = String(remaining);
             dom.viewOnceCountdownBadge.textContent = String(remaining);
@@ -4759,10 +5013,28 @@
                 }
             });
 
-            // Chat Form & Reply/Edit
-            dom.chatInputForm?.addEventListener('submit', handleSendTextMessage);
+            // Chat Form & Reply/Edit + typing indicator
+            dom.chatInputForm?.addEventListener('submit', (e) => {
+                setTypingStatus(false);
+                handleSendTextMessage(e);
+            });
+            dom.messageInput?.addEventListener('input', () => {
+                const val = (dom.messageInput.value || '').trim();
+                if (val) setTypingStatus(true);
+                else setTypingStatus(false);
+            });
+            dom.messageInput?.addEventListener('blur', () => setTypingStatus(false));
             dom.cancelReplyBtn?.addEventListener('click', clearReplyState);
             dom.cancelEditBtn?.addEventListener('click', clearEditState);
+
+            document.getElementById('toggle-password-visibility')?.addEventListener('click', () => {
+                const input = dom.authPassword;
+                const btn = document.getElementById('toggle-password-visibility');
+                if (!input) return;
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                if (btn) btn.textContent = show ? 'Sembunyi' : 'Lihat';
+            });
 
             // Voice Note
             dom.recordVnBtn?.addEventListener('click', startVoiceNoteRecording);
@@ -4804,48 +5076,91 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file || !state.activeChatId || !state.currentUser) return;
+                if (state.uploadInProgress) {
+                    appendSystemMessage('Tunggu unggahan sebelumnya selesai.');
+                    return;
+                }
                 try {
+                    state.uploadInProgress = true;
+                    showUploadProgress(isAnimatedGifFile(file) ? 'Mengompres & mengunggah GIF...' : 'Mengompres & mengunggah foto...');
                     const imageData = await prepareImageDataURL(file, IMAGE_COMPRESS_LIMIT, {
                         maxDim: isAnimatedGifFile(file) ? 360 : 1280,
                         forceCompress: file.size > IMAGE_COMPRESS_LIMIT
                     });
+                    updateUploadProgress(0.35);
+                    let mediaUrl = imageData;
+                    try {
+                        mediaUrl = await uploadMediaToStorage(imageData, 'chat_photos', (r) => updateUploadProgress(0.35 + r * 0.65));
+                    } catch (upErr) {
+                        console.warn('Storage gagal, fallback data URL:', upErr);
+                        // fallback base64 jika rules Storage belum diizinkan
+                    }
+                    updateUploadProgress(1);
                     const now = Date.now();
                     const newMsgRef = push(ref(rtdb, `tg_app/messages/${state.activeChatId}`));
-                    await set(newMsgRef, {
+                    const payload = {
                         type: 'timer_photo',
                         senderUsername: state.currentUser.username,
                         senderName: state.currentUser.displayName,
                         text: isAnimatedGifFile(file) ? '🎞️ GIF Ber-timer' : '📷 Foto Ber-timer',
-                        imageData,
                         timerSeconds: state.selectedPhotoTimer,
                         read: false,
                         clientTime: now
-                    });
+                    };
+                    if (typeof mediaUrl === 'string' && mediaUrl.startsWith('http')) {
+                        payload.imageUrl = mediaUrl;
+                        payload.imageData = null;
+                    } else {
+                        payload.imageData = mediaUrl;
+                    }
+                    await set(newMsgRef, payload);
                     await syncChatHistoryForParticipants(
                         state.activeChatId,
                         isAnimatedGifFile(file) ? '🎞️ GIF Ber-timer' : '📷 Foto Ber-timer',
                         now
                     );
+                    hideUploadProgress();
                 } catch (err) {
                     console.error('Gagal mengirim foto:', err);
+                    showUploadError(err?.message || 'Gagal memproses foto/GIF.');
                     appendSystemMessage('Gagal memproses foto/GIF. Coba lagi.');
+                } finally {
+                    state.uploadInProgress = false;
                 }
             });
             dom.closeViewOnceBtn?.addEventListener('click', () => closeViewOncePhoto(null));
 
             // File Attachment
             dom.attachDocBtn?.addEventListener('click', () => dom.chatDocFileInput.click());
-            dom.chatDocFileInput?.addEventListener('change', (e) => {
+            dom.chatDocFileInput?.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file || !state.activeChatId || !state.currentUser) return;
-                if (file.size > 1024 * 1024) {
-                    appendSystemMessage('Ukuran file maksimal 1 MB.');
+                if (file.size > 5 * 1024 * 1024) {
+                    appendSystemMessage('Ukuran file maksimal 5 MB.');
                     return;
                 }
-                const reader = new FileReader();
-                reader.onload = async (ev) => {
-                    const now = Date.now();
+                if (state.uploadInProgress) {
+                    appendSystemMessage('Tunggu unggahan sebelumnya selesai.');
+                    return;
+                }
+                try {
+                    state.uploadInProgress = true;
+                    showUploadProgress(`Mengunggah ${file.name}...`);
                     const kb = Math.max(1, Math.round(file.size / 1024));
+                    let fileUrl = null;
+                    let fileData = null;
+                    try {
+                        fileUrl = await uploadMediaToStorage(file, 'chat_files', updateUploadProgress);
+                    } catch (upErr) {
+                        console.warn('Storage gagal, fallback data URL:', upErr);
+                        if (file.size > 1024 * 1024) {
+                            throw new Error('Storage belum siap. File >1MB membutuhkan Firebase Storage rules.');
+                        }
+                        fileData = await fileToDataURL(file);
+                        updateUploadProgress(1);
+                    }
+                    const now = Date.now();
                     const newMsgRef = push(ref(rtdb, `tg_app/messages/${state.activeChatId}`));
                     await set(newMsgRef, {
                         type: 'file_attachment',
@@ -4854,14 +5169,20 @@
                         text: `📎 ${file.name}`,
                         fileName: file.name,
                         fileSizeLabel: `${kb} KB`,
-                        fileData: ev.target.result,
+                        fileUrl: fileUrl || null,
+                        fileData: fileData || null,
                         read: false,
                         clientTime: now
                     });
                     await syncChatHistoryForParticipants(state.activeChatId, `📎 ${file.name}`, now);
-                };
-                reader.readAsDataURL(file);
-                e.target.value = '';
+                    hideUploadProgress();
+                } catch (err) {
+                    console.error('Gagal kirim file:', err);
+                    showUploadError(err?.message || 'Gagal mengunggah file.');
+                    appendSystemMessage(err?.message || 'Gagal mengunggah file.');
+                } finally {
+                    state.uploadInProgress = false;
+                }
             });
 
             // Emoji Popover
@@ -4898,6 +5219,10 @@
                         : status === 'incoming'
                         ? 'Terima Pertemanan'
                         : '+ Tambah Teman';
+                const blockBtn = document.getElementById('peer-modal-block-btn');
+                if (blockBtn) {
+                    blockBtn.textContent = state.blockedMap[peerUsername] ? 'Buka Blokir' : 'Blokir Pengguna';
+                }
                 dom.viewPeerProfileModal.classList.remove('hidden');
             });
 
@@ -4909,6 +5234,39 @@
                 else if (status === 'incoming') await acceptFriendRequest(peerUsername);
                 else if (status === 'friends') await removeFriend(peerUsername);
                 dom.viewPeerProfileModal.classList.add('hidden');
+            });
+            document.getElementById('peer-modal-block-btn')?.addEventListener('click', async () => {
+                const peerUsername = state.activeChatMeta?.peerUsername;
+                if (!peerUsername) return;
+                const already = Boolean(state.blockedMap[peerUsername]);
+                if (already) {
+                    if (!confirm(`Buka blokir @${peerUsername}?`)) return;
+                    await unblockUser(peerUsername);
+                    alert(`@${peerUsername} tidak lagi diblokir.`);
+                } else {
+                    if (!confirm(`Blokir @${peerUsername}? Pesan dari pengguna ini akan disembunyikan.`)) return;
+                    await blockUser(peerUsername);
+                    alert(`@${peerUsername} diblokir.`);
+                    dom.viewPeerProfileModal.classList.add('hidden');
+                    dom.activeRoomContainer?.classList.add('hidden');
+                    dom.emptyChatPlaceholder?.classList.remove('hidden');
+                    state.activeChatId = null;
+                    state.activeChatMeta = null;
+                }
+                renderChatHistoryList();
+            });
+            document.getElementById('peer-modal-report-btn')?.addEventListener('click', async () => {
+                const peerUsername = state.activeChatMeta?.peerUsername;
+                if (!peerUsername) return;
+                const reason = prompt(`Laporkan @${peerUsername}.\nTulis alasan singkat (spam, pelecehan, penipuan, dll):`);
+                if (reason === null) return;
+                try {
+                    await reportUser(peerUsername, reason.trim() || 'Tidak disebutkan');
+                    alert('Laporan terkirim. Terima kasih.');
+                    dom.viewPeerProfileModal.classList.add('hidden');
+                } catch (err) {
+                    alert('Gagal mengirim laporan. Coba lagi.');
+                }
             });
             dom.closePeerProfileBtn?.addEventListener('click', () => dom.viewPeerProfileModal.classList.add('hidden'));
 
@@ -5042,7 +5400,17 @@
                 const me = state.currentUser.username;
                 const newDisplay = (dom.profileDisplayNameInput.value || '').trim() || me;
                 const newBio = (dom.profileBioInput.value || '').trim();
-                const newPhoto = state.draftProfilePhoto ?? state.currentUser.photoUrl ?? '';
+                let newPhoto = state.draftProfilePhoto ?? state.currentUser.photoUrl ?? '';
+                if (newPhoto && String(newPhoto).startsWith('data:')) {
+                    try {
+                        showUploadProgress('Mengunggah foto profil...');
+                        newPhoto = await uploadMediaToStorage(newPhoto, 'avatars', updateUploadProgress);
+                        hideUploadProgress();
+                    } catch (upErr) {
+                        console.warn('Upload avatar Storage gagal, simpan data URL:', upErr);
+                        hideUploadProgress(0);
+                    }
+                }
                 await update(ref(rtdb, `tg_app/users/${me}`), {
                     displayName: newDisplay,
                     bio: newBio,
@@ -5550,8 +5918,26 @@
         // Bootstrap Aplikasi
         if (localStorage.getItem('tg_theme') === 'light') {
             dom.html.classList.remove('dark');
+        } else if (!localStorage.getItem('tg_theme') && window.matchMedia?.('(prefers-color-scheme: light)').matches) {
+            dom.html.classList.remove('dark');
         }
         initEventListeners();
+
+        // Service worker ringan untuk notifikasi (bukan FCM penuh — butuh VAPID key di Firebase Console)
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                self.addEventListener('notificationclick', (event) => {
+                    event.notification.close();
+                    event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+                        for (const c of list) { if ('focus' in c) return c.focus(); }
+                        if (clients.openWindow) return clients.openWindow('/');
+                    }));
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
 
         const savedSession = sessionStorage.getItem('tg_logged_in_user');
         if (savedSession) {
