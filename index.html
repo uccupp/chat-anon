@@ -1264,7 +1264,7 @@
 
                 <!-- Input Area -->
                 <form id="chat-input-form" class="p-2.5 sm:p-3 bg-white dark:bg-tg-darkHeader border-t border-slate-200 dark:border-tg-darkBorder flex items-end gap-1.5 sm:gap-2 shrink-0 z-20 relative">
-                    <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+                    <input type="file" id="photo-file-input" accept="image/*,image/gif" class="hidden">
                     <input type="file" id="chat-doc-file-input" class="hidden">
 
                     <!-- Popover Timer Foto -->
@@ -1436,7 +1436,7 @@
                 <div id="create-group-avatar-preview" class="w-16 h-16 rounded-full bg-emerald-600 text-white font-bold text-lg flex items-center justify-center overflow-hidden shrink-0">
                     GR
                 </div>
-                <input type="file" id="create-group-photo-input" accept="image/*" class="hidden">
+                <input type="file" id="create-group-photo-input" accept="image/*,image/gif" class="hidden">
                 <div class="space-y-1.5">
                     <div class="flex items-center gap-2">
                         <button type="button" id="select-create-group-photo-btn" class="px-3 py-1.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-semibold transition-colors">
@@ -1493,7 +1493,7 @@
                 </div>
                 <div class="min-w-0 flex-1 space-y-1.5">
                     <div id="manage-group-name-label" class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">Nama Grup</div>
-                    <input type="file" id="manage-group-photo-input" accept="image/*" class="hidden">
+                    <input type="file" id="manage-group-photo-input" accept="image/*,image/gif" class="hidden">
                     <div class="flex flex-wrap items-center gap-1.5">
                         <button type="button" id="change-group-photo-btn" class="px-2.5 py-1 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-[11px] font-semibold transition-colors">
                             Ubah Foto
@@ -2298,10 +2298,295 @@
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
+
         function escapeHTML(str) {
             const div = document.createElement('div');
             div.textContent = str ?? '';
             return div.innerHTML;
+        }
+
+        // --- KOMPRESI FOTO / GIF (GIF tetap animasi) ---
+        // Target ketat agar aman disimpan di Firebase (base64 membengkak ~33%).
+        const IMAGE_COMPRESS_LIMIT = 512 * 1024; // 512 KB target hasil kompresi
+        const IMAGE_HARD_LIMIT = 900 * 1024; // batas absolut ~0.9 MB biner
+
+        function blobToDataURL(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function fileToDataURL(file) {
+            return blobToDataURL(file);
+        }
+
+        function dataURLByteSize(dataUrl) {
+            if (!dataUrl || typeof dataUrl !== 'string') return 0;
+            const comma = dataUrl.indexOf(',');
+            const b64 = comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl;
+            return Math.ceil(b64.length * 0.75);
+        }
+
+        function isAnimatedGifFile(file) {
+            if (!file) return false;
+            const type = (file.type || '').toLowerCase();
+            const name = (file.name || '').toLowerCase();
+            return type === 'image/gif' || name.endsWith('.gif');
+        }
+
+        async function compressStaticImageToDataURL(file, maxBytes = IMAGE_COMPRESS_LIMIT, maxDimCap = 1280) {
+            let bitmap;
+            try {
+                bitmap = await createImageBitmap(file);
+            } catch (_) {
+                return fileToDataURL(file);
+            }
+            const origW = bitmap.width;
+            const origH = bitmap.height;
+            const maxDims = [maxDimCap, 960, 720, 560, 420, 320, 240, 180, 128].filter((v, i, a) => a.indexOf(v) === i && v > 0);
+            const qualities = [0.82, 0.72, 0.62, 0.52, 0.42, 0.32, 0.22];
+            let bestBlob = null;
+
+            for (const maxDim of maxDims) {
+                const scale = Math.min(1, maxDim / Math.max(origW, origH, 1));
+                const w = Math.max(1, Math.round(origW * scale));
+                const h = Math.max(1, Math.round(origH * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(bitmap, 0, 0, w, h);
+
+                for (const q of qualities) {
+                    // Coba WebP dulu (lebih kecil), fallback JPEG
+                    let blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', q));
+                    if (!blob || blob.size === 0 || blob.type !== 'image/webp') {
+                        blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', q));
+                    }
+                    if (!blob) continue;
+                    if (!bestBlob || blob.size < bestBlob.size) bestBlob = blob;
+                    if (blob.size <= maxBytes) {
+                        bitmap.close?.();
+                        return blobToDataURL(blob);
+                    }
+                }
+            }
+            bitmap.close?.();
+            if (bestBlob) return blobToDataURL(bestBlob);
+            return fileToDataURL(file);
+        }
+
+        async function compressAnimatedGifToDataURL(file, maxBytes = IMAGE_COMPRESS_LIMIT, maxDimCap = 360) {
+            let parseGIF, decompressFrames, GIFEncoder, quantize, applyPalette;
+            try {
+                const gifuct = await import('https://esm.sh/gifuct-js@2.1.2');
+                parseGIF = gifuct.parseGIF;
+                decompressFrames = gifuct.decompressFrames;
+                const gifenc = await import('https://esm.sh/gifenc@1.0.3');
+                GIFEncoder = gifenc.GIFEncoder;
+                quantize = gifenc.quantize;
+                applyPalette = gifenc.applyPalette;
+            } catch (err) {
+                console.warn('Modul kompresi GIF gagal dimuat:', err);
+                // Fallback: ambil frame pertama sebagai JPEG agar tetap bisa diunggah
+                return compressStaticImageToDataURL(file, maxBytes, maxDimCap);
+            }
+
+            const buffer = await file.arrayBuffer();
+            let frames;
+            try {
+                const gif = parseGIF(buffer);
+                frames = decompressFrames(gif, true);
+            } catch (err) {
+                console.warn('Parse GIF gagal:', err);
+                return compressStaticImageToDataURL(file, maxBytes, maxDimCap);
+            }
+            if (!frames || !frames.length) {
+                return compressStaticImageToDataURL(file, maxBytes, maxDimCap);
+            }
+
+            let fullW = 0;
+            let fullH = 0;
+            frames.forEach((f) => {
+                fullW = Math.max(fullW, (f.dims?.left || 0) + (f.dims?.width || 0));
+                fullH = Math.max(fullH, (f.dims?.top || 0) + (f.dims?.height || 0));
+            });
+            if (!fullW || !fullH) {
+                fullW = frames[0].dims.width || 1;
+                fullH = frames[0].dims.height || 1;
+            }
+
+            // Batasi jumlah frame agar GIF panjang tidak meledak ukurannya
+            const maxFramesList = [48, 36, 24, 18, 12, 8];
+
+            const presets = [
+                { scale: 0.7, maxColors: 96, maxDim: Math.min(maxDimCap, 320) },
+                { scale: 0.55, maxColors: 64, maxDim: Math.min(maxDimCap, 280) },
+                { scale: 0.45, maxColors: 48, maxDim: Math.min(maxDimCap, 240) },
+                { scale: 0.35, maxColors: 32, maxDim: Math.min(maxDimCap, 200) },
+                { scale: 0.28, maxColors: 24, maxDim: Math.min(maxDimCap, 160) },
+                { scale: 0.22, maxColors: 16, maxDim: Math.min(maxDimCap, 128) },
+                { scale: 0.16, maxColors: 12, maxDim: 96 }
+            ];
+
+            let bestBytes = null;
+
+            for (const maxFrames of maxFramesList) {
+                // Sample frame merata sepanjang GIF
+                const step = Math.max(1, Math.ceil(frames.length / maxFrames));
+                const sampled = [];
+                for (let i = 0; i < frames.length; i += step) {
+                    sampled.push({ frame: frames[i], index: i, span: step });
+                }
+                // Pastikan frame terakhir ikut jika belum
+                if (sampled.length && sampled[sampled.length - 1].index !== frames.length - 1) {
+                    const lastIdx = frames.length - 1;
+                    const prev = sampled[sampled.length - 1].index;
+                    sampled.push({ frame: frames[lastIdx], index: lastIdx, span: Math.max(1, lastIdx - prev) });
+                }
+
+                for (const preset of presets) {
+                    const dimCap = preset.maxDim;
+                    const scaleFromCap = Math.min(1, dimCap / Math.max(fullW, fullH, 1));
+                    const scale = Math.min(preset.scale, scaleFromCap);
+                    const outW = Math.max(1, Math.round(fullW * scale));
+                    const outH = Math.max(1, Math.round(fullH * scale));
+
+                    const frameCanvas = document.createElement('canvas');
+                    frameCanvas.width = fullW;
+                    frameCanvas.height = fullH;
+                    const frameCtx = frameCanvas.getContext('2d', { willReadFrequently: true, alpha: true });
+                    frameCtx.clearRect(0, 0, fullW, fullH);
+
+                    const outCanvas = document.createElement('canvas');
+                    outCanvas.width = outW;
+                    outCanvas.height = outH;
+                    const outCtx = outCanvas.getContext('2d', { willReadFrequently: true, alpha: true });
+
+                    // Bangun state frame penuh berurutan sampai tiap sample
+                    let cursor = 0;
+                    const encoder = GIFEncoder();
+                    let wrote = 0;
+
+                    // Composite semua frame dari awal agar disposal benar
+                    const buildCompositeUpTo = (targetIndex) => {
+                        while (cursor <= targetIndex && cursor < frames.length) {
+                            const fr = frames[cursor];
+                            const dims = fr.dims || { top: 0, left: 0, width: fullW, height: fullH };
+                            if (fr.disposalType === 2) {
+                                frameCtx.clearRect(dims.left, dims.top, dims.width, dims.height);
+                            }
+                            if (fr.patch) {
+                                const imageData = frameCtx.createImageData(dims.width, dims.height);
+                                imageData.data.set(fr.patch);
+                                frameCtx.putImageData(imageData, dims.left, dims.top);
+                            }
+                            cursor += 1;
+                        }
+                    };
+
+                    try {
+                        for (const item of sampled) {
+                            buildCompositeUpTo(item.index);
+                            outCtx.clearRect(0, 0, outW, outH);
+                            outCtx.drawImage(frameCanvas, 0, 0, fullW, fullH, 0, 0, outW, outH);
+                            const imageData = outCtx.getImageData(0, 0, outW, outH);
+                            const palette = quantize(imageData.data, preset.maxColors);
+                            const index = applyPalette(imageData.data, palette);
+
+                            // Jumlahkan delay frame yang di-skip
+                            let delay = 0;
+                            const startI = item.index;
+                            const endI = Math.min(frames.length, startI + item.span);
+                            for (let d = startI; d < endI; d++) {
+                                delay += frames[d].delay || 8;
+                            }
+                            delay = Math.max(4, Math.min(delay, 80));
+
+                            const frameOpts = { palette, delay };
+                            if (wrote === 0) frameOpts.repeat = 0;
+                            encoder.writeFrame(index, outW, outH, frameOpts);
+                            wrote += 1;
+                        }
+                        if (!wrote) continue;
+                        encoder.finish();
+                        const bytes = encoder.bytes();
+                        if (!bestBytes || bytes.byteLength < bestBytes.byteLength) {
+                            bestBytes = bytes;
+                        }
+                        if (bytes.byteLength <= maxBytes) {
+                            return blobToDataURL(new Blob([bytes], { type: 'image/gif' }));
+                        }
+                    } catch (encErr) {
+                        console.warn('Encode GIF gagal pada preset', preset, encErr);
+                    }
+                }
+
+                // Jika sudah dapat di bawah hard limit, lanjut ke frame lebih sedikit tidak perlu
+                if (bestBytes && bestBytes.byteLength <= IMAGE_HARD_LIMIT) {
+                    // tetap coba preset berikutnya di loop maxFrames untuk mengecilkan lagi jika belum maxBytes
+                }
+            }
+
+            if (bestBytes && bestBytes.byteLength <= IMAGE_HARD_LIMIT) {
+                return blobToDataURL(new Blob([bestBytes], { type: 'image/gif' }));
+            }
+
+            // Fallback terakhir: tetap animasi sangat kecil, atau frame diam jika gagal total
+            if (bestBytes) {
+                return blobToDataURL(new Blob([bestBytes], { type: 'image/gif' }));
+            }
+            return compressStaticImageToDataURL(file, maxBytes, maxDimCap);
+        }
+
+        /**
+         * Siapkan data URL gambar.
+         * - GIF > limit: dikompres agresif, tetap bergerak
+         * - Foto > limit: dikompres ke WebP/JPEG
+         * options.maxDim: batas sisi terpanjang (berguna untuk avatar)
+         */
+        async function prepareImageDataURL(file, maxBytes = IMAGE_COMPRESS_LIMIT, options = {}) {
+            if (!file) throw new Error('File kosong');
+            const maxDim = options.maxDim || (isAnimatedGifFile(file) ? 360 : 1280);
+
+            // Sudah kecil: pakai langsung, kecuali opsi forceCompress
+            if (file.size <= maxBytes && !options.forceCompress) {
+                return fileToDataURL(file);
+            }
+
+            let dataUrl;
+            if (isAnimatedGifFile(file)) {
+                try {
+                    dataUrl = await compressAnimatedGifToDataURL(file, maxBytes, maxDim);
+                } catch (err) {
+                    console.warn('Kompresi GIF gagal:', err);
+                    dataUrl = await compressStaticImageToDataURL(file, maxBytes, maxDim);
+                }
+            } else {
+                dataUrl = await compressStaticImageToDataURL(file, maxBytes, maxDim);
+            }
+
+            // Jika masih di atas target, coba sekali lagi lebih agresif
+            if (dataURLByteSize(dataUrl) > maxBytes) {
+                const tighter = Math.max(80 * 1024, Math.floor(maxBytes * 0.65));
+                const tighterDim = Math.max(96, Math.floor(maxDim * 0.6));
+                if (isAnimatedGifFile(file)) {
+                    try {
+                        const retry = await compressAnimatedGifToDataURL(file, tighter, tighterDim);
+                        if (dataURLByteSize(retry) < dataURLByteSize(dataUrl)) dataUrl = retry;
+                    } catch (_) {}
+                } else {
+                    try {
+                        const retry = await compressStaticImageToDataURL(file, tighter, tighterDim);
+                        if (dataURLByteSize(retry) < dataURLByteSize(dataUrl)) dataUrl = retry;
+                    } catch (_) {}
+                }
+            }
+
+            return dataUrl;
         }
 
         function renderAvatarContent(photoUrl, name) {
@@ -4515,27 +4800,36 @@
                 dom.photoTimerPopover.classList.add('hidden');
                 dom.photoFileInput.click();
             });
-            dom.photoFileInput?.addEventListener('change', (e) => {
+            dom.photoFileInput?.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file || !state.activeChatId || !state.currentUser) return;
-                const reader = new FileReader();
-                reader.onload = async (ev) => {
+                try {
+                    const imageData = await prepareImageDataURL(file, IMAGE_COMPRESS_LIMIT, {
+                        maxDim: isAnimatedGifFile(file) ? 360 : 1280,
+                        forceCompress: file.size > IMAGE_COMPRESS_LIMIT
+                    });
                     const now = Date.now();
                     const newMsgRef = push(ref(rtdb, `tg_app/messages/${state.activeChatId}`));
                     await set(newMsgRef, {
                         type: 'timer_photo',
                         senderUsername: state.currentUser.username,
                         senderName: state.currentUser.displayName,
-                        text: '📷 Foto Ber-timer',
-                        imageData: ev.target.result,
+                        text: isAnimatedGifFile(file) ? '🎞️ GIF Ber-timer' : '📷 Foto Ber-timer',
+                        imageData,
                         timerSeconds: state.selectedPhotoTimer,
                         read: false,
                         clientTime: now
                     });
-                    await syncChatHistoryForParticipants(state.activeChatId, '📷 Foto Ber-timer', now);
-                };
-                reader.readAsDataURL(file);
-                e.target.value = '';
+                    await syncChatHistoryForParticipants(
+                        state.activeChatId,
+                        isAnimatedGifFile(file) ? '🎞️ GIF Ber-timer' : '📷 Foto Ber-timer',
+                        now
+                    );
+                } catch (err) {
+                    console.error('Gagal mengirim foto:', err);
+                    appendSystemMessage('Gagal memproses foto/GIF. Coba lagi.');
+                }
             });
             dom.closeViewOnceBtn?.addEventListener('click', () => closeViewOncePhoto(null));
 
@@ -4688,22 +4982,55 @@
                 dom.profileBioCounter.textContent = `${dom.profileBioInput.value.length}/120`;
             });
             dom.changeProfilePhotoBtn?.addEventListener('click', () => dom.profilePhotoInput.click());
-            dom.profilePhotoInput?.addEventListener('change', (e) => {
+            dom.profilePhotoInput?.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file) return;
-                if (file.size > 1.5 * 1024 * 1024) {
-                    dom.profileModalStatus.textContent = 'Ukuran foto maksimal 1.5 MB.';
-                    dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-red-500';
+                try {
+                    const needCompress = file.size > IMAGE_COMPRESS_LIMIT || isAnimatedGifFile(file);
+                    dom.profileModalStatus.textContent = needCompress
+                        ? (isAnimatedGifFile(file) ? 'Mengompres GIF agar tetap bergerak...' : 'Mengompres foto...')
+                        : 'Memuat foto...';
+                    dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-blue-500';
                     dom.profileModalStatus.classList.remove('hidden');
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    state.draftProfilePhoto = ev.target.result;
-                    dom.profileModalAvatarPreview.innerHTML = `<img src="${ev.target.result}" class="w-full h-full object-cover">`;
+
+                    // Avatar cukup kecil: target 400KB, sisi max 280px (GIF animasi tetap)
+                    let dataUrl = await prepareImageDataURL(file, 400 * 1024, {
+                        maxDim: isAnimatedGifFile(file) ? 280 : 640,
+                        forceCompress: file.size > 400 * 1024
+                    });
+
+                    let size = dataURLByteSize(dataUrl);
+                    if (size > IMAGE_HARD_LIMIT) {
+                        dataUrl = await prepareImageDataURL(file, 200 * 1024, {
+                            maxDim: isAnimatedGifFile(file) ? 160 : 420,
+                            forceCompress: true
+                        });
+                        size = dataURLByteSize(dataUrl);
+                    }
+                    if (size > IMAGE_HARD_LIMIT) {
+                        // fallback terakhir: diam, tetap bisa diunggah
+                        dataUrl = await compressStaticImageToDataURL(file, 180 * 1024, 320);
+                        size = dataURLByteSize(dataUrl);
+                    }
+
+                    state.draftProfilePhoto = dataUrl;
+                    dom.profileModalAvatarPreview.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
                     dom.removeProfilePhotoBtn.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
+                    const kb = Math.max(1, Math.round(size / 1024));
+                    if (isAnimatedGifFile(file)) {
+                        dom.profileModalStatus.textContent = size <= IMAGE_HARD_LIMIT
+                            ? `GIF siap (${kb} KB, tetap bergerak).`
+                            : `GIF dikompres (${kb} KB).`;
+                    } else {
+                        dom.profileModalStatus.textContent = `Foto siap disimpan (${kb} KB).`;
+                    }
+                    dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-emerald-500';
+                } catch (err) {
+                    console.error('Gagal memproses foto profil:', err);
+                    dom.profileModalStatus.textContent = 'Gagal memproses foto/GIF. Coba file lain.';
+                    dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-red-500';
+                }
             });
             dom.removeProfilePhotoBtn?.addEventListener('click', () => {
                 state.draftProfilePhoto = '';
@@ -4747,16 +5074,22 @@
             dom.cancelGroupBtn?.addEventListener('click', () => dom.createGroupModal.classList.add('hidden'));
             dom.groupMemberFilter?.addEventListener('input', renderGroupUsersChecklist);
             dom.selectCreateGroupPhotoBtn?.addEventListener('click', () => dom.createGroupPhotoInput.click());
-            dom.createGroupPhotoInput?.addEventListener('change', (e) => {
+            dom.createGroupPhotoInput?.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    state.draftCreateGroupPhoto = ev.target.result;
-                    dom.createGroupAvatarPreview.innerHTML = `<img src="${ev.target.result}" class="w-full h-full object-cover">`;
+                try {
+                    const dataUrl = await prepareImageDataURL(file, 400 * 1024, {
+                        maxDim: isAnimatedGifFile(file) ? 280 : 640,
+                        forceCompress: file.size > 400 * 1024
+                    });
+                    state.draftCreateGroupPhoto = dataUrl;
+                    dom.createGroupAvatarPreview.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
                     dom.removeCreateGroupPhotoBtn.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
+                } catch (err) {
+                    console.error('Gagal memproses foto grup:', err);
+                    alert('Gagal memproses foto/GIF grup.');
+                }
             });
             dom.removeCreateGroupPhotoBtn?.addEventListener('click', () => {
                 state.draftCreateGroupPhoto = '';
@@ -4871,49 +5204,49 @@
                 }
                 dom.manageGroupPhotoInput?.click();
             });
-            dom.manageGroupPhotoInput?.addEventListener('change', (e) => {
+            dom.manageGroupPhotoInput?.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file) return;
-                if (!file.type.startsWith('image/')) {
+                if (!file.type.startsWith('image/') && !isAnimatedGifFile(file)) {
                     showGroupFeedback('Pilih berkas gambar yang valid.', true);
-                    e.target.value = '';
                     return;
                 }
-                if (file.size > 1.5 * 1024 * 1024) {
-                    showGroupFeedback('Ukuran foto maksimal 1.5 MB.', true);
-                    e.target.value = '';
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = async (ev) => {
-                    const photoUrl = ev.target?.result;
-                    const g = state.activeGroupData;
-                    const chatId = state.activeChatId;
-                    if (!photoUrl || !g || !chatId || !currentGroupIsAdmin()) return;
-                    try {
-                        const updates = { [`tg_app/groups/${chatId}/photoUrl`]: photoUrl };
-                        Object.keys(g.members || {}).forEach((u) => {
-                            updates[`tg_app/user_chats/${u}/${chatId}/photoUrl`] = photoUrl;
-                        });
-                        await update(ref(rtdb), updates);
-                        g.photoUrl = photoUrl;
-                        if (state.activeChatMeta) state.activeChatMeta.photoUrl = photoUrl;
-                        dom.manageGroupAvatarPreview.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
-                        dom.removeGroupPhotoBtn?.classList.remove('hidden');
-                        dom.roomAvatarText.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
-                        showGroupFeedback('Foto grup berhasil diperbarui.');
-                    } catch (err) {
-                        console.error('Update foto grup gagal:', err);
-                        showGroupFeedback('Foto gagal disimpan. Periksa koneksi, izin database, dan ukuran foto.', true);
-                    } finally {
-                        e.target.value = '';
+                const g = state.activeGroupData;
+                const chatId = state.activeChatId;
+                if (!g || !chatId || !currentGroupIsAdmin()) return;
+                try {
+                    if (file.size > IMAGE_COMPRESS_LIMIT) {
+                        showGroupFeedback(isAnimatedGifFile(file) ? 'Mengompres GIF grup...' : 'Mengompres foto grup...');
                     }
-                };
-                reader.onerror = () => {
-                    showGroupFeedback('Berkas foto tidak dapat dibaca.', true);
-                    e.target.value = '';
-                };
-                reader.readAsDataURL(file);
+                    let photoUrl = await prepareImageDataURL(file, 400 * 1024, {
+                        maxDim: isAnimatedGifFile(file) ? 280 : 640,
+                        forceCompress: file.size > 400 * 1024
+                    });
+                    if (dataURLByteSize(photoUrl) > IMAGE_HARD_LIMIT) {
+                        photoUrl = await prepareImageDataURL(file, 200 * 1024, {
+                            maxDim: isAnimatedGifFile(file) ? 160 : 420,
+                            forceCompress: true
+                        });
+                    }
+                    if (dataURLByteSize(photoUrl) > IMAGE_HARD_LIMIT) {
+                        photoUrl = await compressStaticImageToDataURL(file, 180 * 1024, 320);
+                    }
+                    const updates = { [`tg_app/groups/${chatId}/photoUrl`]: photoUrl };
+                    Object.keys(g.members || {}).forEach((u) => {
+                        updates[`tg_app/user_chats/${u}/${chatId}/photoUrl`] = photoUrl;
+                    });
+                    await update(ref(rtdb), updates);
+                    g.photoUrl = photoUrl;
+                    if (state.activeChatMeta) state.activeChatMeta.photoUrl = photoUrl;
+                    dom.manageGroupAvatarPreview.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
+                    dom.removeGroupPhotoBtn?.classList.remove('hidden');
+                    dom.roomAvatarText.innerHTML = renderAvatarContent(photoUrl, g.name || 'Grup');
+                    showGroupFeedback(isAnimatedGifFile(file) ? 'GIF grup berhasil diperbarui (tetap bergerak).' : 'Foto grup berhasil diperbarui.');
+                } catch (err) {
+                    console.error('Update foto grup gagal:', err);
+                    showGroupFeedback('Foto gagal disimpan. Periksa koneksi, izin database, dan ukuran foto.', true);
+                }
             });
             dom.removeGroupPhotoBtn?.addEventListener('click', async () => {
                 const g = state.activeGroupData;
@@ -5062,28 +5395,40 @@
             dom.closeCreateStoryBtn?.addEventListener('click', () => dom.createStoryModal.classList.add('hidden'));
             dom.cancelCreateStoryBtn?.addEventListener('click', () => dom.createStoryModal.classList.add('hidden'));
             dom.selectStoryMediaBtn?.addEventListener('click', () => dom.storyMediaInput.click());
-            dom.storyMediaInput?.addEventListener('change', (e) => {
+            dom.storyMediaInput?.addEventListener('change', async (e) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
+                try {
                     const isVideo = file.type.startsWith('video/');
+                    let mediaData;
+                    if (isVideo) {
+                        mediaData = await fileToDataURL(file);
+                    } else {
+                        mediaData = await prepareImageDataURL(file, IMAGE_COMPRESS_LIMIT, {
+                            maxDim: isAnimatedGifFile(file) ? 360 : 1080,
+                            forceCompress: file.size > IMAGE_COMPRESS_LIMIT
+                        });
+                    }
                     state.draftStoryMedia = {
                         mediaType: isVideo ? 'video' : 'image',
-                        mediaData: ev.target.result
+                        mediaData
                     };
                     dom.storyEmptyPlaceholder.classList.add('hidden');
                     if (isVideo) {
                         dom.storyPreviewImg.classList.add('hidden');
-                        dom.storyPreviewVideo.src = ev.target.result;
+                        dom.storyPreviewVideo.src = mediaData;
                         dom.storyPreviewVideo.classList.remove('hidden');
                     } else {
                         dom.storyPreviewVideo.classList.add('hidden');
-                        dom.storyPreviewImg.src = ev.target.result;
+                        dom.storyPreviewImg.src = mediaData;
                         dom.storyPreviewImg.classList.remove('hidden');
                     }
-                };
-                reader.readAsDataURL(file);
+                } catch (err) {
+                    console.error('Gagal memproses media status:', err);
+                    dom.storyModalError.textContent = 'Gagal memproses foto/GIF status.';
+                    dom.storyModalError.classList.remove('hidden');
+                }
             });
             dom.publishStoryBtn?.addEventListener('click', async () => {
                 if (!state.draftStoryMedia || !state.currentUser) {
