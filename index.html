@@ -320,10 +320,43 @@
         .typing-dot:nth-child(3) { animation: typingBounce 1.4s infinite ease-in-out 0.4s; }
 
         /* Menu percakapan dan swipe balas */
-        .msg-action-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:60;min-width:132px;padding:5px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:#18202c;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-        .msg-action-menu button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:12px;color:#e2e8f0}
+        .msg-action-menu{
+            position: fixed;
+            z-index: 200;
+            min-width: 168px;
+            max-width: min(240px, calc(100vw - 16px));
+            padding: 6px;
+            border: 1px solid rgba(148,163,184,.25);
+            border-radius: 14px;
+            background: #18202c;
+            box-shadow: 0 14px 36px rgba(0,0,0,.4);
+            color: #e2e8f0;
+            overflow: visible;
+        }
+        .msg-action-menu button{
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.3;
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
         .msg-action-menu button:hover{background:rgba(148,163,184,.15)}
-        .msg-more-btn{width:25px;height:25px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.08);font-size:17px;line-height:1}
+        .msg-more-btn,.msg-react-btn{
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,.08);
+            font-size: 16px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
         .msg-swipe-hint{transition:transform .18s ease}
         #app-overflow-menu{position:fixed;z-index:150;top:4.5rem;right:.75rem;width:220px;padding:7px;border:1px solid rgba(148,163,184,.2);border-radius:16px;background:#18202c;box-shadow:0 18px 45px rgba(0,0,0,.35);color:#e2e8f0}
         #app-overflow-menu button{display:flex;width:100%;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;text-align:left;font-size:13px}
@@ -331,7 +364,83 @@
         #app-settings-panel{position:fixed;inset:0;z-index:160;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,.72);backdrop-filter:blur(5px)}
         #app-settings-panel.open{display:flex}
         #app-settings-panel .settings-card{width:min(100%,420px);border:1px solid rgba(148,163,184,.22);border-radius:20px;background:#18202c;color:#e2e8f0;padding:18px;box-shadow:0 20px 55px rgba(0,0,0,.4)}
-        @media(max-width:767px){.msg-action-menu{position:fixed;right:12px;top:auto;min-width:150px}}
+
+        /* Unread badges */
+        .chat-unread-badge {
+            min-width: 1.15rem;
+            height: 1.15rem;
+            padding: 0 0.35rem;
+            border-radius: 9999px;
+            background: #3b82f6;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .chat-history-item.has-unread .chat-preview-text {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        html:not(.dark) .chat-history-item.has-unread .chat-preview-text {
+            color: #0f172a;
+        }
+
+        /* In-app toast popup for new chat */
+        #inapp-chat-toast {
+            position: fixed;
+            top: max(0.75rem, env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%) translateY(-120%);
+            z-index: 300;
+            width: min(22rem, calc(100vw - 1.25rem));
+            border-radius: 1rem;
+            border: 1px solid rgba(148,163,184,0.25);
+            background: #18202c;
+            color: #e2e8f0;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+            padding: 0.75rem 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease;
+        }
+        #inapp-chat-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #inapp-chat-toast .toast-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            background: #3b82f6;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        #inapp-chat-toast .toast-body { min-width: 0; flex: 1; }
+        #inapp-chat-toast .toast-title { font-size: 0.82rem; font-weight: 700; truncate; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #inapp-chat-toast .toast-text { font-size: 0.75rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #inapp-chat-toast .toast-close {
+            flex-shrink: 0;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        #inapp-chat-toast .toast-close:hover { background: rgba(148,163,184,0.12); color: #fff; }
 
         /* Skeleton loading */
         .skeleton-line {
@@ -1317,6 +1426,16 @@
     <!-- Efek deep cursor dekoratif, hanya aktif pada perangkat dengan pointer -->
     <div id="login-cursor-glow" aria-hidden="true"></div>
 
+    <!-- Popup toast pesan baru di dalam aplikasi -->
+    <div id="inapp-chat-toast" role="status" aria-live="polite">
+        <div class="toast-avatar" id="inapp-toast-avatar">UM</div>
+        <div class="toast-body">
+            <div class="toast-title" id="inapp-toast-title">Pesan baru</div>
+            <div class="toast-text" id="inapp-toast-text">Ada chat masuk</div>
+        </div>
+        <button type="button" class="toast-close" id="inapp-toast-close" aria-label="Tutup">✕</button>
+    </div>
+
     <!-- ==================== VIEW 2: MAIN MESSENGER WORKSPACE ==================== -->
     <div id="messenger-view" class="hidden w-full flex overflow-hidden">
         <!-- ========== LEFT PANEL: SIDEBAR ========== -->
@@ -1370,9 +1489,10 @@
             </div>
 
             <!-- Navigasi Tab Sidebar -->
-            <div class="p-2 grid grid-cols-3 gap-1 border-b border-slate-200 dark:border-tg-darkBorder shrink-0">
+            <div class="p-2 grid grid-cols-4 gap-1 border-b border-slate-200 dark:border-tg-darkBorder shrink-0">
                 <button type="button" id="nav-chats-tab" class="py-2 px-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition-all flex items-center justify-center gap-1">
-                    Obrolan
+                    <span>Obrolan</span>
+                    <span id="chats-unread-badge" class="hidden px-1.5 min-w-[18px] h-4 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
                 </button>
                 <button type="button" id="nav-friends-tab" class="py-2 px-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-tg-darkHover transition-all flex items-center justify-center gap-1">
                     <span>Teman</span>
@@ -1382,6 +1502,10 @@
                     <span>Anonim</span>
                     <span id="anon-searching-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                 </button>
+                <a href="https://ku-tele.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Buka Transfer File Online dan Offline" title="Transfer File Online dan Offline" class="py-2 px-1 rounded-xl text-[10px] sm:text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-tg-darkHover transition-all flex flex-col sm:flex-row items-center justify-center gap-1 text-center leading-tight">
+                    <span aria-hidden="true" class="text-base">📁</span>
+                    <span>Transfer File</span>
+                </a>
             </div>
 
             <!-- MODE 1: CHATS & PENCARIAN USERNAME -->
@@ -2056,7 +2180,7 @@
                         Hapus Foto
                     </button>
                 </div>
-                <p class="text-[10px] text-slate-400 mt-1.5">Mendukung gambar bergerak format .GIF (maks 1.5 MB)</p>
+                <p class="text-[10px] text-slate-400 mt-1.5">Mendukung foto/GIF asli tanpa kompresi (maks 3 MB)</p>
             </div>
 
             <div class="space-y-3.5">
@@ -3026,7 +3150,7 @@
         // --- KOMPRESI FOTO / GIF (GIF tetap animasi) ---
         // Target ketat agar aman disimpan di Firebase (base64 membengkak ~33%).
         const IMAGE_COMPRESS_LIMIT = 512 * 1024; // 512 KB target hasil kompresi
-        const IMAGE_HARD_LIMIT = 900 * 1024; // batas absolut ~0.9 MB biner
+        const IMAGE_HARD_LIMIT = 3 * 1024 * 1024; // batas absolut ~0.9 MB biner
 
         function blobToDataURL(blob) {
             return new Promise((resolve, reject) => {
@@ -3266,45 +3390,24 @@
          * - Foto > limit: dikompres ke WebP/JPEG
          * options.maxDim: batas sisi terpanjang (berguna untuk avatar)
          */
-        async function prepareImageDataURL(file, maxBytes = IMAGE_COMPRESS_LIMIT, options = {}) {
+        // Media selalu dikirim dalam bentuk asli, tanpa resize/re-encode/kompresi.
+        const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
+        async function prepareImageDataURL(file) {
             if (!file) throw new Error('File kosong');
-            const maxDim = options.maxDim || (isAnimatedGifFile(file) ? 360 : 1280);
-
-            // Sudah kecil: pakai langsung, kecuali opsi forceCompress
-            if (file.size <= maxBytes && !options.forceCompress) {
-                return fileToDataURL(file);
+            if (file.size > MAX_UPLOAD_BYTES) {
+                throw new Error('Ukuran maksimal foto/file adalah 3 MB. File asli tidak dikompres.');
             }
-
-            let dataUrl;
-            if (isAnimatedGifFile(file)) {
-                try {
-                    dataUrl = await compressAnimatedGifToDataURL(file, maxBytes, maxDim);
-                } catch (err) {
-                    console.warn('Kompresi GIF gagal:', err);
-                    dataUrl = await compressStaticImageToDataURL(file, maxBytes, maxDim);
-                }
-            } else {
-                dataUrl = await compressStaticImageToDataURL(file, maxBytes, maxDim);
+            return fileToDataURL(file);
+        }
+        function validateUploadSize(file) {
+            if (!file) return false;
+            if (file.size > MAX_UPLOAD_BYTES) {
+                const message = 'Ukuran maksimal foto profil atau file adalah 3 MB. File asli tidak dikompres.';
+                if (typeof appendSystemMessage === 'function' && state.activeChatId) appendSystemMessage(message);
+                else alert(message);
+                return false;
             }
-
-            // Jika masih di atas target, coba sekali lagi lebih agresif
-            if (dataURLByteSize(dataUrl) > maxBytes) {
-                const tighter = Math.max(80 * 1024, Math.floor(maxBytes * 0.65));
-                const tighterDim = Math.max(96, Math.floor(maxDim * 0.6));
-                if (isAnimatedGifFile(file)) {
-                    try {
-                        const retry = await compressAnimatedGifToDataURL(file, tighter, tighterDim);
-                        if (dataURLByteSize(retry) < dataURLByteSize(dataUrl)) dataUrl = retry;
-                    } catch (_) {}
-                } else {
-                    try {
-                        const retry = await compressStaticImageToDataURL(file, tighter, tighterDim);
-                        if (dataURLByteSize(retry) < dataURLByteSize(dataUrl)) dataUrl = retry;
-                    } catch (_) {}
-                }
-            }
-
-            return dataUrl;
+            return true;
         }
 
 
@@ -3611,9 +3714,96 @@
             }
         }
 
+        let inappToastTimer = null;
+        let pendingToastMeta = null;
+
+        function getChatUnreadCount(item) {
+            const n = Number(item?.unreadCount);
+            if (Number.isFinite(n) && n > 0) return Math.floor(n);
+            // fallback: pesan dari orang lain yang belum dibaca
+            if (item && item.lastSender && state.currentUser && item.lastSender !== state.currentUser.username) {
+                const lastRead = Number(item.lastReadAt) || 0;
+                const updated = Number(item.updatedAt) || 0;
+                if (updated > lastRead) return 1;
+            }
+            return 0;
+        }
+
+        function updateChatsUnreadBadge() {
+            const badge = document.getElementById('chats-unread-badge');
+            if (!badge) return;
+            const me = state.currentUser?.username;
+            let total = 0;
+            Object.entries(state.userChatsMap || {}).forEach(([chatId, raw]) => {
+                if (state.archivedChatIds.has(chatId)) return;
+                const item = normalizeChatEntry(chatId, raw);
+                if (item.type === 'private' && item.peerUsername && isUserBlocked(item.peerUsername)) return;
+                total += getChatUnreadCount(item);
+            });
+            if (total > 0) {
+                badge.textContent = total > 99 ? '99+' : String(total);
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+            // judul tab browser
+            try {
+                document.title = total > 0 ? `(${total}) Ucup Messenger` : 'Ucup Messenger - Private & Group Chat';
+            } catch (_) {}
+        }
+
+        function hideInAppChatToast() {
+            const toast = document.getElementById('inapp-chat-toast');
+            if (toast) toast.classList.remove('show');
+            pendingToastMeta = null;
+            if (inappToastTimer) {
+                clearTimeout(inappToastTimer);
+                inappToastTimer = null;
+            }
+        }
+
+        function showInAppChatToast({ title, body, chatId, type, peerUsername, photoUrl }) {
+            const toast = document.getElementById('inapp-chat-toast');
+            if (!toast) return;
+            const isSameActiveRoom = state.activeChatId === chatId && document.visibilityState === 'visible';
+            if (isSameActiveRoom) return;
+
+            pendingToastMeta = { chatId, type, title, peerUsername, photoUrl };
+            const av = document.getElementById('inapp-toast-avatar');
+            const tTitle = document.getElementById('inapp-toast-title');
+            const tText = document.getElementById('inapp-toast-text');
+            if (tTitle) tTitle.textContent = title || 'Pesan baru';
+            if (tText) tText.textContent = body || 'Ada chat masuk';
+            if (av) {
+                if (photoUrl) av.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover" alt="">`;
+                else av.textContent = getInitials(title || 'UM');
+            }
+            toast.classList.add('show');
+            if (inappToastTimer) clearTimeout(inappToastTimer);
+            inappToastTimer = setTimeout(() => hideInAppChatToast(), 5500);
+            try { playSoftTone(); } catch (_) {}
+        }
+
+        function openChatFromToast() {
+            const meta = pendingToastMeta;
+            hideInAppChatToast();
+            if (!meta || !meta.chatId || !state.currentUser) return;
+            if (meta.type === 'anonymous') {
+                switchSidebarTab('anon');
+                openChatRoom({ chatId: meta.chatId, type: 'anonymous', title: 'Partner Anonim' });
+            } else {
+                switchSidebarTab('chats');
+                openChatRoom({
+                    chatId: meta.chatId,
+                    type: meta.type || 'private',
+                    title: meta.title || meta.peerUsername || 'Obrolan',
+                    peerUsername: meta.peerUsername || null,
+                    photoUrl: meta.photoUrl || ''
+                });
+            }
+        }
+
         function showSystemChatNotification({ id, title, body, chatId, type, peerUsername, photoUrl }) {
-            if (!('Notification' in window)) return;
-            if (Notification.permission !== 'granted') return;
             if (!id || notifiedMessageIds.has(id)) return;
 
             const isTabVisible = document.visibilityState === 'visible' && document.hasFocus();
@@ -3621,8 +3811,13 @@
             if (isSameActiveRoom) return;
 
             notifiedMessageIds.add(id);
-
             const cleanBody = body && body.trim() ? body.trim() : 'Pesan baru';
+
+            // Popup di dalam aplikasi (selalu, kecuali room aktif)
+            showInAppChatToast({ title, body: cleanBody, chatId, type, peerUsername, photoUrl });
+
+            if (!('Notification' in window)) return;
+            if (Notification.permission !== 'granted') return;
             try {
                 const notif = new Notification(title || 'Ucup Messenger', {
                     body: cleanBody.length > 140 ? `${cleanBody.slice(0, 137)}...` : cleanBody,
@@ -3651,6 +3846,25 @@
                     }
                 };
             } catch (e) {}
+        }
+
+        async function clearChatUnread(chatId) {
+            if (!state.currentUser || !chatId) return;
+            const me = state.currentUser.username;
+            try {
+                await update(ref(rtdb, `tg_app/user_chats/${me}/${chatId}`), {
+                    unreadCount: 0,
+                    lastReadAt: Date.now()
+                });
+            } catch (_) {}
+            if (state.userChatsMap[chatId]) {
+                state.userChatsMap[chatId] = {
+                    ...state.userChatsMap[chatId],
+                    unreadCount: 0,
+                    lastReadAt: Date.now()
+                };
+            }
+            updateChatsUnreadBadge();
         }
 
         // ==================== FITUR VOICE NOTE ====================
@@ -4424,7 +4638,11 @@
                 state.hideLastSeen = userObj.hideLastSeen;
                 localStorage.setItem('tg_hide_last_seen', state.hideLastSeen ? '1' : '0');
             }
-            sessionStorage.setItem('tg_logged_in_user', JSON.stringify(state.currentUser));
+            const rememberUntil = Date.now() + 60 * 60 * 1000;
+            localStorage.setItem('tg_logged_in_user', JSON.stringify({
+                user: state.currentUser,
+                expiresAt: rememberUntil
+            }));
             loadHiddenMessagesSet();
             loadLocalChatPrefs();
 
@@ -4463,7 +4681,7 @@
             state.anonUnsubscribers.forEach((fn) => fn());
             state.anonUnsubscribers = [];
 
-            sessionStorage.removeItem('tg_logged_in_user');
+            localStorage.removeItem('tg_logged_in_user');
             state.currentUser = null;
             state.activeChatId = null;
             state.activeChatMeta = null;
@@ -4542,6 +4760,14 @@
                 const rawChats = snap.val() || {};
                 state.userChatsMap = rawChats;
 
+                // Jika sedang membuka room, jangan biarkan unread naik
+                if (state.activeChatId && rawChats[state.activeChatId]) {
+                    const activeItem = rawChats[state.activeChatId];
+                    if (Number(activeItem.unreadCount) > 0 || (activeItem.lastSender && activeItem.lastSender !== me.username)) {
+                        clearChatUnread(state.activeChatId);
+                    }
+                }
+
                 if (initialUserChatsSnapshotDone) {
                     Object.entries(rawChats).forEach(([chatId, item]) => {
                         if (!item || typeof item !== 'object') return;
@@ -4557,7 +4783,7 @@
                                 chatId,
                                 type: item.type || 'private',
                                 peerUsername: item.peerUsername || null,
-                                photoUrl: canViewUserPhoto(peerUser) ? peerUser.photoUrl : ''
+                                photoUrl: canViewUserPhoto(peerUser) ? (peerUser.photoUrl || '') : (item.photoUrl || '')
                             });
                         }
                     });
@@ -4615,6 +4841,7 @@
 
             item.lastMessage = item.lastMessage || 'Mulai percakapan...';
             item.updatedAt = item.updatedAt || 0;
+            item.unreadCount = getChatUnreadCount(item);
             return item;
         }
 
@@ -4622,6 +4849,7 @@
             const isActive = state.activeChatId === item.chatId;
             const isPinned = state.pinnedChatIds.has(item.chatId);
             const isArchived = state.archivedChatIds.has(item.chatId);
+            const unread = isActive ? 0 : getChatUnreadCount(item);
             const peerUser = item.peerUsername ? state.allUsersMap[item.peerUsername] : null;
             const avatarHtml =
                 item.type === 'group'
@@ -4633,6 +4861,9 @@
                 : 'bg-white dark:bg-tg-darkSidebar hover:bg-slate-100 dark:hover:bg-tg-darkHover border border-transparent';
             const pinLabel = isPinned ? 'Lepas pin' : 'Pin';
             const archLabel = isArchived ? 'Batal arsip' : 'Arsip';
+            const unreadBadge = unread > 0
+                ? `<span class="chat-unread-badge">${unread > 99 ? '99+' : unread}</span>`
+                : '';
 
             return `
                 <div class="chat-swipe-wrap" data-chat-id="${escapeHTML(item.chatId)}">
@@ -4641,8 +4872,8 @@
                         <button type="button" class="btn-archive">${archLabel}</button>
                         <button type="button" class="btn-delete-chat">Hapus</button>
                     </div>
-                    <button type="button" data-chat-id="${escapeHTML(item.chatId)}" class="chat-history-item chat-swipe-front w-full p-2.5 rounded-2xl flex items-center gap-3 text-left transition-colors ${activeClass} ${isPinned ? 'is-pinned' : ''}">
-                        <div class="w-11 h-11 rounded-full ${item.type === 'group' ? 'bg-emerald-600' : 'bg-blue-600'} text-white font-semibold text-sm flex items-center justify-center overflow-hidden shrink-0">
+                    <button type="button" data-chat-id="${escapeHTML(item.chatId)}" class="chat-history-item chat-swipe-front w-full p-2.5 rounded-2xl flex items-center gap-3 text-left transition-colors ${activeClass} ${isPinned ? 'is-pinned' : ''} ${unread > 0 ? 'has-unread' : ''}">
+                        <div class="w-11 h-11 rounded-full ${item.type === 'group' ? 'bg-emerald-600' : 'bg-blue-600'} text-white font-semibold text-sm flex items-center justify-center overflow-hidden shrink-0 relative">
                             ${avatarHtml}
                         </div>
                         <div class="min-w-0 flex-1">
@@ -4651,11 +4882,12 @@
                                     <span class="pin-badge hidden text-[10px] text-sky-400">📌</span>
                                     ${escapeHTML(item.title)}
                                 </span>
-                                <span class="text-[10px] text-slate-400 shrink-0">${formatTime(item.updatedAt)}</span>
+                                <span class="text-[10px] ${unread > 0 ? 'text-blue-500 font-semibold' : 'text-slate-400'} shrink-0">${formatTime(item.updatedAt)}</span>
                             </div>
                             <div class="flex items-center gap-1.5 mt-0.5">
                                 ${item.type === 'group' ? '<span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 shrink-0">GRUP</span>' : ''}
-                                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHTML(item.lastMessage)}</p>
+                                <p class="chat-preview-text text-xs text-slate-500 dark:text-slate-400 truncate flex-1">${escapeHTML(item.lastMessage)}</p>
+                                ${unreadBadge}
                             </div>
                         </div>
                     </button>
@@ -4736,6 +4968,7 @@
                     }
                 }
             }
+            updateChatsUnreadBadge();
         }
 
         function handleUserSearchInput() {
@@ -4970,6 +5203,9 @@
             document.getElementById('room-msg-search-bar')?.classList.remove('open');
             const searchInput = document.getElementById('room-msg-search-input');
             if (searchInput) searchInput.value = '';
+            hideInAppChatToast();
+            // tandai sudah dibaca
+            if (meta.type !== 'anonymous') clearChatUnread(meta.chatId);
 
             dom.emptyChatPlaceholder.classList.add('hidden');
             dom.activeRoomContainer.classList.remove('hidden');
@@ -5449,6 +5685,12 @@
 
             if (meta.type === 'private' && meta.peerUsername) {
                 const peer = state.allUsersMap[meta.peerUsername] || { username: meta.peerUsername, displayName: meta.title };
+                let peerUnread = 1;
+                try {
+                    const peerSnap = await get(ref(rtdb, `tg_app/user_chats/${meta.peerUsername}/${chatId}`));
+                    const prev = peerSnap.exists() ? peerSnap.val() : null;
+                    peerUnread = (Number(prev?.unreadCount) || 0) + 1;
+                } catch (_) {}
                 await update(ref(rtdb), {
                     [`tg_app/user_chats/${me.username}/${chatId}`]: {
                         type: 'private',
@@ -5456,7 +5698,9 @@
                         title: peer.displayName || meta.peerUsername,
                         lastMessage,
                         lastSender: me.username,
-                        updatedAt
+                        updatedAt,
+                        unreadCount: 0,
+                        lastReadAt: updatedAt
                     },
                     [`tg_app/user_chats/${meta.peerUsername}/${chatId}`]: {
                         type: 'private',
@@ -5464,21 +5708,36 @@
                         title: me.displayName || me.username,
                         lastMessage,
                         lastSender: me.username,
-                        updatedAt
+                        updatedAt,
+                        unreadCount: peerUnread
                     }
                 }).catch(() => {});
             } else if (meta.type === 'group' && state.activeGroupData?.members) {
                 const updates = {};
-                Object.keys(state.activeGroupData.members).forEach((memberUsername) => {
+                const memberNames = Object.keys(state.activeGroupData.members);
+                for (const memberUsername of memberNames) {
+                    const isMe = memberUsername === me.username;
+                    let unread = 0;
+                    if (!isMe) {
+                        try {
+                            const snap = await get(ref(rtdb, `tg_app/user_chats/${memberUsername}/${chatId}`));
+                            const prev = snap.exists() ? snap.val() : null;
+                            unread = (Number(prev?.unreadCount) || 0) + 1;
+                        } catch (_) {
+                            unread = 1;
+                        }
+                    }
                     updates[`tg_app/user_chats/${memberUsername}/${chatId}`] = {
                         type: 'group',
                         title: state.activeGroupData.name || meta.title,
                         photoUrl: state.activeGroupData.photoUrl || '',
                         lastMessage: `${me.displayName}: ${lastMessage}`,
                         lastSender: me.username,
-                        updatedAt
+                        updatedAt,
+                        unreadCount: unread,
+                        ...(isMe ? { lastReadAt: updatedAt } : {})
                     };
-                });
+                }
                 await update(ref(rtdb), updates).catch(() => {});
             }
         }
@@ -5789,6 +6048,16 @@
                 bar.classList.toggle('open');
                 if (bar.classList.contains('open')) document.getElementById('room-msg-search-input')?.focus();
             });
+
+            // Toast popup chat baru
+            document.getElementById('inapp-toast-close')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hideInAppChatToast();
+            });
+            document.getElementById('inapp-chat-toast')?.addEventListener('click', (e) => {
+                if (e.target.closest('#inapp-toast-close')) return;
+                openChatFromToast();
+            });
             document.getElementById('room-msg-search-close')?.addEventListener('click', () => {
                 document.getElementById('room-msg-search-bar')?.classList.remove('open');
                 const inp = document.getElementById('room-msg-search-input');
@@ -5969,13 +6238,14 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file || !state.activeChatId || !state.currentUser) return;
+                if (!validateUploadSize(file)) return;
                 if (state.uploadInProgress) {
                     appendSystemMessage('Tunggu unggahan sebelumnya selesai.');
                     return;
                 }
                 try {
                     state.uploadInProgress = true;
-                    showUploadProgress(isAnimatedGifFile(file) ? 'Mengompres & mengunggah GIF...' : 'Mengompres & mengunggah foto...');
+                    showUploadProgress(isAnimatedGifFile(file) ? 'Mengunggah GIF asli...' : 'Mengunggah foto asli...');
                     const imageData = await prepareImageDataURL(file, IMAGE_COMPRESS_LIMIT, {
                         maxDim: isAnimatedGifFile(file) ? 360 : 1280,
                         forceCompress: file.size > IMAGE_COMPRESS_LIMIT
@@ -6029,8 +6299,8 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file || !state.activeChatId || !state.currentUser) return;
-                if (file.size > 5 * 1024 * 1024) {
-                    appendSystemMessage('Ukuran file maksimal 5 MB.');
+                if (file.size > MAX_UPLOAD_BYTES) {
+                    appendSystemMessage('Ukuran file maksimal 3 MB. File asli tidak dikompres.');
                     return;
                 }
                 if (state.uploadInProgress) {
@@ -6237,10 +6507,11 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file) return;
+                if (!validateUploadSize(file)) return;
                 try {
-                    const needCompress = file.size > IMAGE_COMPRESS_LIMIT || isAnimatedGifFile(file);
+                    const needCompress = false;
                     dom.profileModalStatus.textContent = needCompress
-                        ? (isAnimatedGifFile(file) ? 'Mengompres GIF agar tetap bergerak...' : 'Mengompres foto...')
+                        ? (isAnimatedGifFile(file) ? 'Memuat GIF asli...' : 'Memuat foto asli...')
                         : 'Memuat foto...';
                     dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-blue-500';
                     dom.profileModalStatus.classList.remove('hidden');
@@ -6251,19 +6522,7 @@
                         forceCompress: file.size > 400 * 1024
                     });
 
-                    let size = dataURLByteSize(dataUrl);
-                    if (size > IMAGE_HARD_LIMIT) {
-                        dataUrl = await prepareImageDataURL(file, 200 * 1024, {
-                            maxDim: isAnimatedGifFile(file) ? 160 : 420,
-                            forceCompress: true
-                        });
-                        size = dataURLByteSize(dataUrl);
-                    }
-                    if (size > IMAGE_HARD_LIMIT) {
-                        // fallback terakhir: diam, tetap bisa diunggah
-                        dataUrl = await compressStaticImageToDataURL(file, 180 * 1024, 320);
-                        size = dataURLByteSize(dataUrl);
-                    }
+                    const size = dataURLByteSize(dataUrl);
 
                     state.draftProfilePhoto = dataUrl;
                     dom.profileModalAvatarPreview.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
@@ -6271,10 +6530,10 @@
                     const kb = Math.max(1, Math.round(size / 1024));
                     if (isAnimatedGifFile(file)) {
                         dom.profileModalStatus.textContent = size <= IMAGE_HARD_LIMIT
-                            ? `GIF siap (${kb} KB, tetap bergerak).`
+                            ? `GIF asli siap (${kb} KB, tetap bergerak).`
                             : `GIF dikompres (${kb} KB).`;
                     } else {
-                        dom.profileModalStatus.textContent = `Foto siap disimpan (${kb} KB).`;
+                        dom.profileModalStatus.textContent = `Foto asli siap disimpan (${kb} KB).`;
                     }
                     dom.profileModalStatus.className = 'mt-3 text-xs font-medium text-emerald-500';
                 } catch (err) {
@@ -6312,7 +6571,11 @@
                 state.currentUser.displayName = newDisplay;
                 state.currentUser.bio = newBio;
                 state.currentUser.photoUrl = newPhoto;
-                sessionStorage.setItem('tg_logged_in_user', JSON.stringify(state.currentUser));
+                const rememberUntil = Date.now() + 60 * 60 * 1000;
+            localStorage.setItem('tg_logged_in_user', JSON.stringify({
+                user: state.currentUser,
+                expiresAt: rememberUntil
+            }));
                 renderMySidebarProfile();
                 dom.editProfileModal.classList.add('hidden');
             });
@@ -6339,6 +6602,7 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file) return;
+                if (!validateUploadSize(file)) return;
                 try {
                     const dataUrl = await prepareImageDataURL(file, 400 * 1024, {
                         maxDim: isAnimatedGifFile(file) ? 280 : 640,
@@ -6376,11 +6640,15 @@
                     members[u] = 'member';
                 });
                 const now = Date.now();
+                let groupPhotoUrl = state.draftCreateGroupPhoto || '';
+                if (groupPhotoUrl.startsWith('data:')) {
+                    groupPhotoUrl = await uploadMediaToStorage(groupPhotoUrl, 'group_photos');
+                }
                 const updates = {
                     [`tg_app/groups/${groupId}`]: {
                         id: groupId,
                         name,
-                        photoUrl: state.draftCreateGroupPhoto || '',
+                        photoUrl: groupPhotoUrl,
                         createdBy: me,
                         createdAt: now,
                         members
@@ -6390,7 +6658,7 @@
                     updates[`tg_app/user_chats/${m}/${groupId}`] = {
                         type: 'group',
                         title: name,
-                        photoUrl: state.draftCreateGroupPhoto || '',
+                        photoUrl: groupPhotoUrl,
                         lastMessage: 'Grup dibuat',
                         lastSender: me,
                         updatedAt: now
@@ -6402,7 +6670,7 @@
                     chatId: groupId,
                     type: 'group',
                     title: name,
-                    photoUrl: state.draftCreateGroupPhoto || ''
+                    photoUrl: groupPhotoUrl
                 });
             });
 
@@ -6469,6 +6737,7 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file) return;
+                if (!validateUploadSize(file)) return;
                 if (!file.type.startsWith('image/') && !isAnimatedGifFile(file)) {
                     showGroupFeedback('Pilih berkas gambar yang valid.', true);
                     return;
@@ -6478,21 +6747,10 @@
                 if (!g || !chatId || !currentGroupIsAdmin()) return;
                 try {
                     if (file.size > IMAGE_COMPRESS_LIMIT) {
-                        showGroupFeedback(isAnimatedGifFile(file) ? 'Mengompres GIF grup...' : 'Mengompres foto grup...');
+                        showGroupFeedback(isAnimatedGifFile(file) ? 'Mengunggah GIF grup asli...' : 'Mengunggah foto grup asli...');
                     }
-                    let photoUrl = await prepareImageDataURL(file, 400 * 1024, {
-                        maxDim: isAnimatedGifFile(file) ? 280 : 640,
-                        forceCompress: file.size > 400 * 1024
-                    });
-                    if (dataURLByteSize(photoUrl) > IMAGE_HARD_LIMIT) {
-                        photoUrl = await prepareImageDataURL(file, 200 * 1024, {
-                            maxDim: isAnimatedGifFile(file) ? 160 : 420,
-                            forceCompress: true
-                        });
-                    }
-                    if (dataURLByteSize(photoUrl) > IMAGE_HARD_LIMIT) {
-                        photoUrl = await compressStaticImageToDataURL(file, 180 * 1024, 320);
-                    }
+                    const photoDataUrl = await prepareImageDataURL(file);
+                    let photoUrl = await uploadMediaToStorage(photoDataUrl, 'group_photos');
                     const updates = { [`tg_app/groups/${chatId}/photoUrl`]: photoUrl };
                     Object.keys(g.members || {}).forEach((u) => {
                         updates[`tg_app/user_chats/${u}/${chatId}/photoUrl`] = photoUrl;
@@ -6660,6 +6918,7 @@
                 const file = e.target.files?.[0];
                 e.target.value = '';
                 if (!file) return;
+                if (!validateUploadSize(file)) return;
                 try {
                     const isVideo = file.type.startsWith('video/');
                     let mediaData;
@@ -6861,15 +7120,44 @@
             navigator.serviceWorker.register(swUrl).catch(() => {});
         }
 
-        const savedSession = sessionStorage.getItem('tg_logged_in_user');
+        // Ingat perangkat selama 1 jam sejak aktivitas terakhir. Logout manual tetap menghapus sesi.
+        const savedSession = localStorage.getItem('tg_logged_in_user');
         if (savedSession) {
             try {
-                const parsed = JSON.parse(savedSession);
-                if (parsed && parsed.username) {
-                    enterMessengerWorkspace(parsed);
+                const saved = JSON.parse(savedSession);
+                if (saved && saved.user && saved.user.username && Number(saved.expiresAt) > Date.now()) {
+                    enterMessengerWorkspace(saved.user);
+                } else {
+                    localStorage.removeItem('tg_logged_in_user');
                 }
-            } catch (e) {}
+            } catch (e) {
+                localStorage.removeItem('tg_logged_in_user');
+            }
         }
+        let lastSessionTouch = 0;
+        const refreshRememberedSession = () => {
+            if (!state.currentUser) return;
+            const now = Date.now();
+            if (now - lastSessionTouch < 30000) return;
+            lastSessionTouch = now;
+            localStorage.setItem('tg_logged_in_user', JSON.stringify({
+                user: state.currentUser,
+                expiresAt: now + 60 * 60 * 1000
+            }));
+        };
+        ['pointerdown','keydown','touchstart','input'].forEach((eventName) => {
+            window.addEventListener(eventName, refreshRememberedSession, { passive: true });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') refreshRememberedSession();
+        });
+        window.addEventListener('pagehide', refreshRememberedSession);
+        setInterval(() => {
+            if (state.currentUser && document.visibilityState !== 'hidden') {
+                lastSessionTouch = 0;
+                refreshRememberedSession();
+            }
+        }, 30000);
     </script>
 </body>
 </html>
